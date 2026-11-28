@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Privacy Policy — ObservedFlow, LLC</title>
+<meta name="description" content="How ObservedFlow, LLC collects, uses, and protects information across observedflow.com and its tools." />
+<link rel="icon" href="observedflow-tile.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --of-nav:#081A33; --of-nav-ink:#FFFFFF; --of-nav-muted:#B9C4D4;
+    --of-nav-kick:#3FB8AE; --of-nav-rule:rgba(255,255,255,.14);
+    --of-act:#0B6E69; --of-ink:#1B1C1D; --of-quiet:#606162; --of-dim:#8E8E8E;
+    --of-bg:#F3F5F8; --of-card:#FFFFFF; --of-rule:#E2E7EE; --of-wash:#E9F2F1;
+    --of-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --of-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
+    --of-r-md:12px; --of-r-lg:22px; --of-gut:32px; --of-wide:1280px;
+    --of-shadow:0 1px 2px rgba(0,0,0,.04);
+  }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body {
+    margin:0; background:var(--of-bg); color:var(--of-ink);
+    font-family:var(--of-sans); font-size:17px; line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap { max-width:var(--of-wide); margin:0 auto; padding:0 var(--of-gut); }
+  .measure { max-width:72ch; }
+
+  /* header */
+  header { background:var(--of-nav); color:var(--of-nav-ink); }
+  .bar { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:20px 0; flex-wrap:wrap; }
+  .brand { display:inline-flex; align-items:center; gap:12px; text-decoration:none; color:inherit; }
+  .brand img { display:block; border-radius:6px; }
+  .brand-rule { width:1px; height:26px; background:var(--of-nav-rule); }
+  .brand-word { font-weight:700; letter-spacing:-0.01em; font-size:17px; }
+  .brand-word span { font-weight:400; color:var(--of-nav-muted); }
+  .brand-word em { font-style:normal; font-family:var(--of-mono); font-size:10px; letter-spacing:.08em; color:var(--of-nav-muted); margin-left:7px; vertical-align:2px; }
+  .back { font-family:var(--of-mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--of-nav-muted); text-decoration:none; }
+  .back:hover { color:var(--of-nav-ink); }
+
+  .hero { background:var(--of-nav); color:var(--of-nav-ink); padding:30px 0 58px; border-bottom:1px solid var(--of-nav-rule); }
+  .kick { font-family:var(--of-mono); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--of-nav-kick); margin:0 0 14px; }
+  h1 { font-size:clamp(32px,5vw,46px); line-height:1.1; letter-spacing:-0.025em; margin:0 0 16px; font-weight:800; }
+  .hero p { color:var(--of-nav-muted); margin:0; font-size:17px; }
+  .hero p.dates { margin:24px 0 0; font-family:var(--of-mono); font-size:11.5px; letter-spacing:.04em; color:var(--of-nav-muted); }
+
+  main { padding:52px 0 72px; }
+  .summary { background:var(--of-wash); border:1px solid #CFE3E1; border-radius:var(--of-r-lg); padding:26px 30px; margin:0 0 50px; }
+  .summary h2 { margin:0 0 12px; font-size:16px; letter-spacing:-0.01em; }
+  .summary ul { margin:0; padding-left:20px; }
+  .summary li { margin:7px 0; color:#20403E; }
+
+  section { margin:0 0 44px; scroll-margin-top:24px; }
+  h2 { font-size:23px; letter-spacing:-0.02em; margin:0 0 14px; font-weight:700; }
+  h3 { font-size:17px; margin:26px 0 8px; font-weight:700; }
+  p, li { color:var(--of-ink); }
+  p { margin:0 0 15px; }
+  ul { margin:0 0 15px; padding-left:22px; }
+  li { margin:7px 0; }
+  a { color:var(--of-act); }
+  strong { font-weight:650; }
+  hr { border:0; border-top:1px solid var(--of-rule); margin:44px 0; }
+
+  table { width:100%; border-collapse:collapse; margin:4px 0 18px; font-size:15.5px; background:var(--of-card); border:1px solid var(--of-rule); border-radius:var(--of-r-md); overflow:hidden; }
+  th, td { text-align:left; padding:12px 15px; border-bottom:1px solid var(--of-rule); vertical-align:top; }
+  th { font-family:var(--of-mono); font-size:10.5px; letter-spacing:.07em; text-transform:uppercase; color:var(--of-quiet); background:#FAFBFC; font-weight:700; }
+  tr:last-child td { border-bottom:0; }
+  .tw { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+
+  footer { background:var(--of-nav); color:var(--of-nav-muted); padding:30px 0; font-size:13px; }
+  .fin { display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+  footer a { color:var(--of-nav-muted); }
+
+  @media (max-width:640px) {
+    :root { --of-gut:16px; }
+    body { font-size:16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/">
+        <img src="observedflow-mark-white.png" alt="" width="30" height="30" />
+        <span class="brand-rule"></span>
+        <span class="brand-word"><b>Observed</b><span>Flow</span><em>LLC</em></span>
+      </a>
+      <a class="back" href="/">&larr; Back to observedflow.com</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap measure">
+    <p class="kick">Legal</p>
+    <h1>Privacy Policy</h1>
+    <p>What we collect, why we collect it, and what we will never do with it.</p>
+    <p class="dates">Effective November 28, 2026 &nbsp;·&nbsp; Last updated November 28, 2026</p>
+  </div>
+</div>
+
+<main>
+<div class="wrap measure">
+
+  <div class="summary">
+    <h2>The short version</h2>
+    <ul>
+      <li>We collect what we need to run the tools, and nothing extra.</li>
+      <li>We do not sell your information, and we do not run advertising trackers.</li>
+      <li>Your work content is yours. We do not use it to train AI models.</li>
+      <li>Credentials you connect, like an n8n or Make API key, are used once and not stored.</li>
+      <li>You can ask us to delete your account and its data at any time.</li>
+    </ul>
+  </div>
+
+  <section id="who">
+    <h2>Who we are</h2>
+    <p>ObservedFlow, LLC is a research-led consulting practice based in the Research Triangle, North Carolina. This policy explains how we handle information on <strong>observedflow.com</strong> and in the tools we operate on its subdomains, including Meridian, WorkWright, Ledger, and Sounding.</p>
+    <p>Where this policy says "we" or "us," it means ObservedFlow, LLC. Where it says "the tools," it means those applications.</p>
+  </section>
+
+  <section id="collect">
+    <h2>What we collect</h2>
+
+    <h3>Account information</h3>
+    <p>When you create an account or sign in, our authentication provider collects your email address and, if you sign in with Google, your name and profile photo from your Google account. We receive these so we can tell accounts apart and keep your work attached to you. We do not receive your Google password.</p>
+    <p>Some tools use an access code instead of an account. An access code is not tied to your identity.</p>
+
+    <h3>What you put into the tools</h3>
+    <p>This is the substance of your work: workflow maps, interview notes, research recommendations, scores, job posting data, survey responses, uploaded files, and anything else you type or import. We store it so you can come back to it.</p>
+    <p>Some of this is stored in your browser rather than on our servers. WorkWright, for example, keeps a run in your browser as you work through it.</p>
+
+    <h3>Technical information</h3>
+    <p>Our hosting provider records standard server logs: IP address, browser and device type, pages requested, timestamps, and referring page. We use these to keep the service running, investigate errors, and detect abuse.</p>
+
+    <h3>What we do not collect</h3>
+    <p>We do not use advertising or cross-site tracking cookies. We do not buy personal information from data brokers. We do not ask for payment card numbers; if we ever take payment, a payment processor will handle it and we will not see the card number.</p>
+  </section>
+
+  <section id="use">
+    <h2>How we use it</h2>
+    <ul>
+      <li><strong>To run the tools</strong> — sign you in, save your work, return your results.</li>
+      <li><strong>To support you</strong> — answer questions and fix problems you report.</li>
+      <li><strong>To keep things working</strong> — monitor errors, performance, and abuse.</li>
+      <li><strong>To meet legal obligations</strong> — where the law requires it.</li>
+    </ul>
+    <p>We do not sell personal information. We do not share it with advertisers. We do not use your work content to train AI models, and we do not share it with other customers.</p>
+  </section>
+
+  <section id="ai">
+    <h2>AI features</h2>
+    <p>Several tools offer AI-assisted steps. When you use one, the text that step needs is sent from our server to <strong>Anthropic</strong>, which generates the result and returns it. Anthropic processes that text to produce your output. Under Anthropic's commercial API terms, content sent through the API is not used to train their models.</p>
+    <p>Not every analysis uses AI. WorkWright's scoring engine, for instance, runs on our own servers using fixed rules and does not call an AI model, which is why the same workflow always receives the same ratings. When a journey is scored, its steps are sent to our server, scored, and not retained.</p>
+    <p>AI output can be wrong. Treat it as a draft to review, not a decision to act on unchecked.</p>
+  </section>
+
+  <section id="credentials">
+    <h2>Credentials you connect</h2>
+    <p>Some tools can push a finished workflow into your own automation platform. To do that, WorkWright asks for an n8n or Make API key. <strong>That key is used once to create the workflow and is not kept.</strong> It is not written to our database and it is not logged.</p>
+    <p>If you would rather not hand over a key at all, you can export the workflow and import it yourself.</p>
+  </section>
+
+  <section id="processors">
+    <h2>Who else handles your data</h2>
+    <p>We use a small number of service providers to operate the tools. They process data on our instructions and are not permitted to use it for their own purposes.</p>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Provider</th><th>What it does</th><th>What it touches</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Vercel</td><td>Hosting and delivery</td><td>Server logs, IP address</td></tr>
+          <tr><td>Supabase</td><td>Database</td><td>Your saved work, account identifiers</td></tr>
+          <tr><td>Clerk</td><td>Accounts and sign-in</td><td>Email, name, profile photo</td></tr>
+          <tr><td>Anthropic</td><td>AI features</td><td>Only the text an AI step needs</td></tr>
+          <tr><td>Google</td><td>Sign in with Google, if you use it</td><td>Email, name, profile photo</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>These providers are based in the United States, and data is processed there. If you are outside the United States, using the tools means your information is transferred to and processed in the United States.</p>
+    <p>We may also disclose information if we are legally required to, or if we need to protect our rights or someone's safety. If ObservedFlow, LLC is ever acquired or merged, information may transfer as part of that transaction, and this policy will continue to apply until you are told otherwise.</p>
+  </section>
+
+  <section id="retention">
+    <h2>How long we keep it</h2>
+    <ul>
+      <li><strong>Your work content</strong> — until you delete it or ask us to close your account.</li>
+      <li><strong>Account records</strong> — for as long as the account is open, then removed within 30 days of a deletion request.</li>
+      <li><strong>Server logs</strong> — kept only for a short rolling window set by our hosting provider, then discarded automatically.</li>
+      <li><strong>Work stored in your browser</strong> — stays on your device until you clear it. Clearing your browser data removes it, and we cannot recover it.</li>
+    </ul>
+  </section>
+
+  <section id="rights">
+    <h2>Your choices and rights</h2>
+    <p>Whatever jurisdiction you are in, you can ask us to:</p>
+    <ul>
+      <li>tell you what information we hold about you,</li>
+      <li>correct it if it is wrong,</li>
+      <li>send you a copy of it,</li>
+      <li>delete it and close your account.</li>
+    </ul>
+    <p>Email us and we will respond within 30 days. We will not charge you for this and we will not treat you differently for asking.</p>
+    <p>Depending on where you live, you may have additional rights under laws such as the GDPR, the UK GDPR, or state privacy laws in the United States, including the right to object to certain processing and the right to complain to a supervisory authority. We honor those rights for everyone rather than checking your address first.</p>
+  </section>
+
+  <section id="storage">
+    <h2>Cookies and browser storage</h2>
+    <p>We use cookies and similar browser storage only for things the tools cannot work without: keeping you signed in, remembering an access code you entered, and saving a run in progress. We do not use them to build a profile of you or to follow you across other websites.</p>
+    <p>Blocking this storage will break sign-in and will stop your work from being saved between visits.</p>
+  </section>
+
+  <section id="security">
+    <h2>Security</h2>
+    <p>Traffic is encrypted in transit over HTTPS. Access to production systems is limited to people who need it. Database access is controlled by row-level security so accounts cannot read each other's rows.</p>
+    <p>No service can promise perfect security, and we will not pretend otherwise. If a breach affects your information, we will tell you and the relevant authorities as the law requires.</p>
+  </section>
+
+  <section id="children">
+    <h2>Children</h2>
+    <p>The tools are built for working professionals and are not directed at children. We do not knowingly collect information from anyone under 16. If you believe a child has given us information, email us and we will delete it.</p>
+  </section>
+
+  <section id="changes">
+    <h2>Changes to this policy</h2>
+    <p>We will update this page when our practices change, and we will move the "last updated" date at the top. If a change materially affects how we handle your information, we will give you notice in the product or by email before it takes effect.</p>
+  </section>
+
+  <hr />
+
+  <section id="contact">
+    <h2>Contact us</h2>
+    <p>Questions about this policy, or a request about your data:</p>
+    <p>
+      <strong>ObservedFlow, LLC</strong><br />
+      Wake Forest, North Carolina, United States<br />
+      <a href="mailto:privacy@observedflow.com">privacy@observedflow.com</a>
+    </p>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fin">
+      <span>© <span id="yr">2026</span> ObservedFlow, LLC. All rights reserved.</span>
+      <span><a href="/">observedflow.com</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

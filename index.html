@@ -276,6 +276,8 @@ const TOOLS = [
   .foot-col a, .foot-col span { display:block; font-size:14px; color:var(--of-nav-muted); margin-bottom:10px; transition:color var(--of-dur) var(--of-ease); }
   .foot-col a:hover { color:var(--of-nav-kick); }
   .foot-bottom { border-top:1px solid var(--of-nav-rule); display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; padding:18px 0 40px; font-size:12.5px; color:#7f93b0; }
+  .foot-bottom a { color:#7f93b0; text-decoration:none; }
+  .foot-bottom a:hover { color:#fff; text-decoration:underline; }
 
   /* dialog */
   .ov { position:fixed; inset:0; z-index:200; background:rgba(8,18,35,.55); display:flex; align-items:center; justify-content:center; padding:24px; }
@@ -497,7 +499,7 @@ const TOOLS = [
         </div>
       </div>
       <div class="foot-bottom">
-        <span>© <span id="yr"></span> ObservedFlow, LLC. All rights reserved.</span>
+        <span>© <span id="yr"></span> ObservedFlow, LLC. All rights reserved. &nbsp;·&nbsp; <a href="/privacy">Privacy</a></span>
         <span>Less busywork. Better decisions.</span>
       </div>
     </div>
