@@ -59,9 +59,9 @@ const PHASES = [
 ];
 
 const TOOLS = [
-  { name:"Ledger",    category:"Impact measurement",      blurb:"Track whether research recommendations get adopted, and turn that history into a single adoption score.", url:"https://ledger.observedflow.com", status:"live",    sym:"ledger",  phase:8, featured:true, shot:"ledger-shot.png" },
-  { name:"Meridian",  category:"Research intelligence",   blurb:"Job-market intelligence for UX research — benchmarks, skill gaps, and tailored application materials.", url:"https://meridian.observedflow.com/pilot", status:"pilot", sym:"compass", phase:0, featured:true, shot:"meridian-shot.png" },
-  { name:"Sounding",  category:"AI-moderated interviews", blurb:"An AI moderator that runs research interviews and captures the conversation so the researcher can focus.", url:"https://sounding.observedflow.com", status:"pilot", sym:"sound", phase:4, featured:true, shot:"sounding-shot.png" },
+  { name:"Ledger",    category:"Impact measurement",      blurb:"Track whether research recommendations get adopted, and turn that history into a single adoption score.", url:"https://ledger.observedflow.com", status:"live",    sym:"ledger",  phase:8, featured:true, shot:"ledger-og.png" },
+  { name:"Meridian",  category:"Research intelligence",   blurb:"Job-market intelligence for UX research — benchmarks, skill gaps, and tailored application materials.", url:"https://meridian.observedflow.com/pilot", status:"pilot", sym:"compass", phase:0, featured:true, shot:"meridian-og.png" },
+  { name:"Sounding",  category:"AI-moderated interviews", blurb:"An AI moderator that runs research interviews and captures the conversation so the researcher can focus.", url:"https://sounding.observedflow.com", status:"pilot", sym:"sound", phase:4, featured:true, shot:"sounding-og.png" },
   { name:"WorkWright", category:"AI workflow design",      blurb:"Map a workflow as it runs today, put a time and cost on every step, and show where AI belongs before anything gets built.", url:"https://workwright.observedflow.com", status:"live", sym:"route", phase:0, featured:false },
   { name:"Loupe",     category:"Usability evaluation",    blurb:"Structured PURE usability evaluation. Score problems by severity with a deterministic engine.", url:"#", status:"live", sym:"loupe", phase:5, featured:false },
   { name:"Quorum",    category:"Sample sizing",           blurb:"A deterministic sample-size calculator for qualitative and quantitative research.", url:"#", status:"live", sym:"pie", phase:3, featured:false },
@@ -213,7 +213,7 @@ const TOOLS = [
   .feat-cat { font-size:12.5px; color:var(--of-quiet); margin-top:2px; }
   .feat p { font-size:14.5px; line-height:1.6; color:var(--of-quiet); margin:0 0 16px; }
   .feat-open { font-weight:600; font-size:14px; color:var(--of-act); display:inline-flex; align-items:center; gap:7px; margin-bottom:20px; }
-  .feat-shot { margin-top:auto; border-radius:var(--of-r-md); overflow:hidden; border:1px solid var(--of-rule); height:150px; background:var(--of-paper); }
+  .feat-shot { margin-top:auto; border-radius:var(--of-r-md); overflow:hidden; border:1px solid var(--of-rule); aspect-ratio:1200/630; background:var(--of-nav); }
   .feat-shot img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
 
   .lib-controls { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:22px; }
@@ -373,9 +373,9 @@ const TOOLS = [
       <div class="wrap">
         <div class="sec-head">
           <div class="eyebrow">The research lifecycle</div>
-          <h2>Every study moves through the same eight stages.</h2>
+          <h2>Where each tool fits in the work of a study.</h2>
         </div>
-        <p class="lc-note">Every tool in the suite, placed on the stage it supports. Select a stage to see its key steps, the pains researchers feel, and where a tool can help.</p>
+        <p class="lc-note">These are the stages researchers commonly work through, though most studies don't touch every one. Each tool sits on the stage it supports. Select a stage to see its key steps, the pains researchers feel, and where a tool can help.</p>
         <div class="lc-legend">
           <span><i style="background:#2A7F4F"></i>Live &amp; pilot</span>
           <span><i style="background:#1B1C1D"></i>In development</span>
@@ -602,7 +602,7 @@ const TOOLS = [
           '<div class="feat-top">'+toolIcon(t.sym,46)+'<div><div class="feat-name">'+esc(t.name)+' '+tag(t.status)+'</div><div class="feat-cat">'+esc(t.category)+'</div></div></div>'+
           '<p>'+esc(t.blurb)+'</p>'+
           (open?'<span class="feat-open">Open '+esc(t.name)+' <span class="arw">&rarr;</span></span>':'')+
-          (t.shot?'<div class="feat-shot"><img src="'+esc(t.shot)+'" alt="'+esc(t.name)+' screenshot" /></div>':'')+
+          (t.shot?'<div class="feat-shot"><img src="'+esc(t.shot)+'" alt="'+esc(t.name)+' preview" /></div>':'')+
         '</'+(open?'a':'div')+'>');
     });
 
