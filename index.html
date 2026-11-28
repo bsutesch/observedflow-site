@@ -4,47 +4,97 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>ObservedFlow, LLC — Less busywork. Better decisions.</title>
-<meta name="description" content="ObservedFlow is a research-led consulting firm that helps organizations design better ways of working. We understand how work happens before we redesign it." />
+<meta name="description" content="ObservedFlow is a research-led consulting firm that helps organizations design better ways of working. We understand how work happens before we redesign it, and build focused research software along the way." />
 <link rel="icon" type="image/png" href="observedflow-tile.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
 <!-- ============================================================================
-  TOOLS — the Polite Robot product family, featured in the Tools section.
-    name, blurb, url, status ("live" | "pilot"), color, shot (screenshot file)
+  ONE PLACE TO EDIT.
+
+  PHASES — the eight research-lifecycle stages, each with key steps, pains,
+    and AI opportunities. Click a stage on the page to open its detail.
+
+  TOOLS — the product family (built under the Polite Robot system).
+    name, category, blurb, url ("#" = no public link yet), status
+    ("live" | "pilot" | "dev" | "planned"), sym (icon symbol key),
+    phase (lifecycle stage number, or 0 for a practice-wide tool),
+    featured (true shows a big card), shot (screenshot file for featured).
 ============================================================================ -->
 <script>
+const PHASES = [
+  { n:1, name:"Intake", sym:"bulb", desc:"Receive, triage, and prioritize a research request before any work starts.",
+    steps:["Capture the request and the decision at stake","Triage and clarify with the requester","Prioritize against the backlog","Name the intended impact"],
+    pains:["Vague requests with no clear decision","No consistent way to prioritize","Intended impact rarely stated, so it can't be measured later"],
+    ai:["Deterministic RICE or impact-effort scoring with written rationale","A structured intended-impact tag that seeds Ledger"] },
+  { n:2, name:"Plan", sym:"target", desc:"Choose a method and build the plan, screener, and discussion guide.",
+    steps:["Select the method for the question","Write objectives and scope","Draft screener criteria","Write the guide or survey","Share for sign-off"],
+    pains:["Choosing the right method under stakeholder pressure","Combining multiple data sources in scoping"],
+    ai:["A deterministic method selector from the question and constraints","Guides and objectives drafted from the intake brief"] },
+  { n:3, name:"Recruit", sym:"users", desc:"Recruit and schedule the right participants for the study.",
+    steps:["Build the screener","Define the target sample","Launch and screen for eligibility","Schedule, confirm, and remind"],
+    pains:["Recruiting outside the internal panel is slow","Scheduling and reschedules eat time","Sample-size decisions are guesswork"],
+    ai:["Deterministic sample-size calculation with written rationale","Automated eligibility scoring and reminders"] },
+  { n:4, name:"Field", sym:"chat", desc:"Run sessions and capture data, notes, and recordings.",
+    steps:["Configure the session tool","Read consent and privacy","Moderate the session","Log notes and archive recordings"],
+    pains:["Moderating and note-taking at once is taxing","Late observers miss the consent script"],
+    ai:["An AI moderator or live capture so the researcher can focus","Automated consent prompts and archival"] },
+  { n:5, name:"Analyze", sym:"bars", desc:"Clean, redact, and merge qualitative and quantitative data into one dataset.",
+    steps:["Transcribe and clean","Redact PII","Tag observations","Cluster into themes","Merge multi-source signals"],
+    pains:["Transcript cleanup, PII redaction, and tagging take hours","Reconciling survey, behavioral, and interview signals into one story"],
+    ai:["Deterministic PII detection and redaction, fully auditable","Multi-source reconciliation with agreement and confidence scores"] },
+  { n:6, name:"Synthesize", sym:"merge", desc:"Turn the data into themes and evidence-backed recommendations.",
+    steps:["Draft the theme map","Link evidence to each theme","Refine with peer review","Write recommendations with severity"],
+    pains:["Synthesis quality varies by researcher, with no shared bias check","Hard to know whether themes are strong enough to defend"],
+    ai:["Deterministic evidence-coverage and theme-confidence scoring","Severity scored by rule, with AI-written recommendation prose"] },
+  { n:7, name:"Deliver", sym:"send", desc:"Build and deliver the readout, then publish the findings.",
+    steps:["Build the deck from the template","Tailor per audience","Deliver the live readout","Publish to the library"],
+    pains:["Findings live in too many unsynced places","Reach depends on stakeholder pull"],
+    ai:["Decks generated from scored recommendations","Cross-system publishing and distribution"] },
+  { n:8, name:"Impact", sym:"trend", desc:"Log recommendations and track whether they get adopted over time.",
+    steps:["Log recommendations into Ledger","Assign owners","Publish the project page","Track adoption and update outcomes"],
+    pains:["Tracking adoption is entirely manual, with quarterly chasing","No automated way to see if anything was adopted"],
+    ai:["Recommendations flow straight into Ledger","Adoption states compute the score, with automated follow-ups"] },
+];
+
 const TOOLS = [
-  { name:"Ledger",   blurb:"Track whether research recommendations get adopted, and turn that history into a single adoption score.", url:"https://ledger-sigma-five.vercel.app", status:"live",  color:"#078650", shot:"ledger-shot.png" },
-  { name:"Meridian", blurb:"Job-market intelligence for UX research — benchmarks, skill gaps, and tailored application materials.",     url:"https://meridian.polite-robot.com/pilot", status:"pilot", color:"#1457E6", shot:"meridian-shot.png" },
+  { name:"Ledger",    category:"Impact measurement",      blurb:"Track whether research recommendations get adopted, and turn that history into a single adoption score.", url:"https://ledger-sigma-five.vercel.app", status:"live",    sym:"ledger",  phase:8, featured:true, shot:"ledger-shot.png" },
+  { name:"Meridian",  category:"Research intelligence",   blurb:"Job-market intelligence for UX research — benchmarks, skill gaps, and tailored application materials.", url:"https://meridian.polite-robot.com/pilot", status:"pilot", sym:"compass", phase:0, featured:true, shot:"meridian-shot.png" },
+  { name:"Sounding",  category:"AI-moderated interviews", blurb:"An AI moderator that runs research interviews and captures the conversation so the researcher can focus.", url:"#", status:"pilot", sym:"sound", phase:4, featured:false },
+  { name:"Tailor",    category:"Job application tools",   blurb:"Tailor a resume and cover letter to a specific role, powered by live Meridian market data.", url:"https://tailor.polite-robot.com", status:"live", sym:"tailor", phase:0, featured:false },
+  { name:"Loupe",     category:"Usability evaluation",    blurb:"Structured PURE usability evaluation. Score problems by severity with a deterministic engine.", url:"#", status:"live", sym:"loupe", phase:5, featured:false },
+  { name:"Quorum",    category:"Sample sizing",           blurb:"A deterministic sample-size calculator for qualitative and quantitative research.", url:"#", status:"live", sym:"pie", phase:3, featured:false },
+  { name:"Gauge",     category:"Metric scoring",          blurb:"Score standardized UX metrics — SUS, UMUX-Lite, SEQ, NPS, Raw TLX — every number computed and sourced.", url:"#", status:"live", sym:"gauge", phase:5, featured:false },
+  { name:"Tempo",     category:"Task timing",             blurb:"KLM-based task timing. Predict how long a task takes from the keystroke model, not a stopwatch.", url:"#", status:"live", sym:"clock", phase:4, featured:false },
+  { name:"Atlas",     category:"Research operations",     blurb:"AI-opportunity journey mapping. Map each step of a workflow, score AI fit, and surface where to invest.", url:"#", status:"dev", sym:"nodes", phase:1, featured:false },
+  { name:"Composite", category:"Persona builder",        blurb:"Build research-grounded personas from real participant data rather than assumptions.", url:"#", status:"dev", sym:"cards", phase:6, featured:false },
+  { name:"Sextant",   category:"Research advisor",        blurb:"Answer the question before the study: which method fits this question, timeline, and team?", url:"#", status:"dev", sym:"sextant", phase:2, featured:false },
+  { name:"Prism",     category:"RAS visualization",       blurb:"A read-only visualization of Recommendation Adoption Score data across a research portfolio.", url:"#", status:"dev", sym:"prism", phase:8, featured:false },
+  { name:"Assay",     category:"Synthesis scoring",       blurb:"Score theme confidence and recommendation severity from the evidence itself.", url:"#", status:"planned", sym:"flask", phase:6, featured:false },
+  { name:"Splice",    category:"Signal reconciliation",   blurb:"Reconcile interview, survey, and behavioral signals into one dataset with computed agreement scores.", url:"#", status:"planned", sym:"splice", phase:5, featured:false },
+  { name:"Docket",    category:"Intake & prioritization", blurb:"Score and prioritize incoming research requests, and name the intended impact Ledger will measure.", url:"#", status:"planned", sym:"docket", phase:1, featured:false },
+  { name:"Veil",      category:"PII redaction",           blurb:"Deterministic PII detection and redaction for transcripts, with an auditable record of every change.", url:"#", status:"planned", sym:"veil", phase:5, featured:false },
+  { name:"Herald",    category:"Readout & distribution",  blurb:"Generate the readout from scored recommendations and publish it everywhere findings need to live.", url:"#", status:"planned", sym:"herald", phase:7, featured:false },
+  { name:"Sieve",     category:"Screener scoring",        blurb:"Score screener responses against criteria and fill quotas with ranked, defensible selections.", url:"#", status:"planned", sym:"sieve", phase:3, featured:false },
+  { name:"Corpus",    category:"Evidence repository",     blurb:"A shared evidence store so confidence can be computed across studies, not just within one.", url:"#", status:"planned", sym:"layers", phase:0, featured:false },
+  { name:"Plumb",     category:"Practice health",         blurb:"A scored health check for a research practice, from intake discipline to adoption rate.", url:"#", status:"planned", sym:"plumb", phase:0, featured:false },
 ];
 </script>
 
 <style>
   :root {
-    /* Structure */
     --of-nav:#081A33; --of-nav-ink:#FFFFFF; --of-nav-muted:#B9C4D4; --of-nav-rule:rgba(255,255,255,.14); --of-nav-kick:#3FB8AE;
-    /* Surfaces */
     --of-bg:#F3F5F8; --of-paper:#F4F5F6; --of-card:#FFFFFF; --of-track:#EEF1F5;
-    /* Text */
     --of-ink:#1B1C1D; --of-quiet:#606162; --of-dim:#8E8E8E;
-    /* Lines */
     --of-rule:#E2E7EE; --of-rule2:#D6D6D6;
-    /* Accent */
     --of-act:#0B6E69; --of-act-ink:#FFFFFF; --of-act-soft:rgba(11,110,105,.09); --of-wash:#E9F2F1;
-    /* Status */
     --of-good:#2A7F4F; --of-warn:#9A5A00; --of-warn-fill:#FBAB2C; --of-bad:#B3363F;
-    /* Type */
     --of-sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
     --of-mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,monospace;
-    /* Shape */
     --of-r-lg:22px; --of-r-md:12px; --of-r-sm:8px; --of-r-pill:9999px;
-    --of-shadow:0 1px 2px rgba(0,0,0,.04);
-    --of-shadow2:0 1px 2px rgba(0,0,0,.04), 0 2px 6px rgba(0,0,0,.03);
-    /* Layout */
-    --of-wide:1280px; --of-gut:32px;
-    --of-dur:180ms; --of-ease:cubic-bezier(.2,0,0,1);
+    --of-shadow:0 1px 2px rgba(0,0,0,.04); --of-shadow2:0 1px 2px rgba(0,0,0,.04), 0 2px 6px rgba(0,0,0,.03);
+    --of-wide:1280px; --of-gut:32px; --of-dur:180ms; --of-ease:cubic-bezier(.2,0,0,1);
   }
   * { box-sizing:border-box; }
   html,body { margin:0; padding:0; }
@@ -55,53 +105,52 @@ const TOOLS = [
   .eyebrow { font-family:var(--of-mono); font-weight:700; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--of-act); }
   :focus-visible { outline:2px solid var(--of-act); outline-offset:2px; border-radius:4px; }
 
-  /* ── header ── */
+  /* header */
   .nav { position:sticky; top:0; z-index:100; height:60px; background:var(--of-nav); border-bottom:1px solid var(--of-nav-rule); }
-  .nav-in { height:60px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+  .nav-in { height:60px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
   .brand { display:inline-flex; align-items:center; gap:13px; }
   .brand img { width:30px; height:30px; display:block; }
   .brand-rule { width:1px; height:26px; background:var(--of-nav-rule); }
-  .brand-word { display:flex; align-items:baseline; gap:0; font-size:17px; letter-spacing:-0.02em; color:#fff; line-height:1; }
+  .brand-word { display:flex; align-items:baseline; font-size:17px; letter-spacing:-0.02em; color:#fff; line-height:1; }
   .brand-word b { font-weight:800; } .brand-word span { font-weight:400; }
   .brand-word em { font-style:normal; font-weight:500; font-size:11px; color:var(--of-nav-muted); margin-left:5px; letter-spacing:0; }
-  .nav-links { display:flex; align-items:center; gap:28px; }
+  .nav-links { display:flex; align-items:center; gap:24px; }
   .nav-links a { font-size:14px; font-weight:500; color:var(--of-nav-muted); transition:color var(--of-dur) var(--of-ease); }
   .nav-links a:hover { color:#fff; }
-  .nav-cta { display:inline-flex; align-items:center; gap:7px; background:var(--of-act); color:#fff; font-weight:600; font-size:14px; padding:9px 16px; border-radius:var(--of-r-sm); transition:background var(--of-dur) var(--of-ease), transform var(--of-dur) var(--of-ease); }
+  .nav-cta { display:inline-flex; align-items:center; gap:7px; background:var(--of-act); color:#fff; font-weight:600; font-size:14px; padding:9px 16px; border-radius:var(--of-r-sm); transition:background var(--of-dur) var(--of-ease); }
   .nav-cta:hover { background:#095d58; }
-  .nav-cta .arw { transition:transform var(--of-dur) var(--of-ease); }
+  .nav-cta .arw, .btn .arw, .tool-open .arw, .lnk .arw { transition:transform var(--of-dur) var(--of-ease); }
   .nav-cta:hover .arw { transform:translateX(3px); }
 
-  /* ── hero ── */
-  .hero { padding:96px 0 80px; position:relative; overflow:hidden; }
-  .hero h1 { font-weight:800; font-size:clamp(40px,5.6vw,60px); line-height:1.02; letter-spacing:-0.02em; color:var(--of-ink); margin:0; max-width:17ch; }
-  .hero .lede { font-size:clamp(17px,1.5vw,19px); line-height:1.6; color:var(--of-quiet); max-width:60ch; margin:24px 0 0; }
-  .hero .tagline { margin:20px 0 0; font-size:17px; font-weight:600; color:var(--of-act); }
-  .hero-actions { display:flex; align-items:center; gap:14px; margin-top:36px; flex-wrap:wrap; }
+  /* buttons */
   .btn { display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:15px; padding:12px 20px; border-radius:var(--of-r-sm); transition:all var(--of-dur) var(--of-ease); cursor:pointer; }
-  .btn .arw { transition:transform var(--of-dur) var(--of-ease); }
   .btn:hover .arw { transform:translateX(3px); }
   .btn-pri { background:var(--of-act); color:#fff; border:1px solid var(--of-act); }
   .btn-pri:hover { background:#095d58; }
   .btn-sec { background:transparent; color:var(--of-nav); border:1px solid var(--of-rule2); }
   .btn-sec:hover { background:var(--of-paper); }
-  /* flow paths decoration */
-  .flow-paths { position:absolute; top:-40px; right:-60px; width:420px; height:420px; pointer-events:none; opacity:.9; }
 
-  /* ── sections ── */
+  /* hero */
+  .hero { padding:92px 0 76px; position:relative; overflow:hidden; }
+  .hero h1 { font-weight:800; font-size:clamp(40px,5.6vw,60px); line-height:1.02; letter-spacing:-0.02em; color:var(--of-ink); margin:0; max-width:17ch; }
+  .hero .lede { font-size:clamp(17px,1.5vw,19px); line-height:1.6; color:var(--of-quiet); max-width:60ch; margin:24px 0 0; }
+  .hero .tagline { margin:20px 0 0; font-size:17px; font-weight:600; color:var(--of-act); }
+  .hero-actions { display:flex; align-items:center; gap:14px; margin-top:36px; flex-wrap:wrap; }
+  .flow-paths { position:absolute; top:-40px; right:-60px; width:420px; height:420px; pointer-events:none; }
+
+  /* sections */
   section { scroll-margin-top:76px; }
   .sec { padding:80px 0; border-top:1px solid var(--of-rule); }
-  .sec-head { max-width:62ch; margin-bottom:44px; }
+  .sec-head { max-width:64ch; margin-bottom:44px; }
   .sec-head h2 { font-weight:800; font-size:clamp(28px,3vw,40px); line-height:1.1; letter-spacing:-0.02em; color:var(--of-ink); margin:14px 0 0; }
   .sec-head p { font-size:17px; line-height:1.6; color:var(--of-quiet); margin:16px 0 0; }
 
   /* approach */
   .approach-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
-  .step { }
+  .step .bar { height:3px; width:40px; background:var(--of-act); border-radius:2px; margin-bottom:18px; }
   .step-n { font-family:var(--of-mono); font-weight:700; font-size:12px; letter-spacing:0.08em; color:var(--of-act); }
   .step h3 { font-weight:700; font-size:20px; letter-spacing:-0.01em; color:var(--of-ink); margin:12px 0 8px; }
   .step p { font-size:15px; line-height:1.6; color:var(--of-quiet); margin:0; }
-  .step .bar { height:3px; width:40px; background:var(--of-act); border-radius:2px; margin-bottom:18px; }
 
   /* services */
   .svc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
@@ -111,32 +160,91 @@ const TOOLS = [
   .card h3 { font-weight:700; font-size:19px; letter-spacing:-0.01em; color:var(--of-ink); margin:0 0 9px; }
   .card p { font-size:14.5px; line-height:1.6; color:var(--of-quiet); margin:0; }
 
+  /* lifecycle */
+  .lc-note { font-size:14px; color:var(--of-quiet); margin:-28px 0 18px; }
+  .lc-legend { display:flex; gap:20px; flex-wrap:wrap; margin:0 0 22px; }
+  .lc-legend span { display:inline-flex; align-items:center; gap:7px; font-family:var(--of-mono); font-size:11px; letter-spacing:0.04em; color:var(--of-quiet); }
+  .lc-legend i { width:11px; height:11px; border-radius:3px; flex:none; }
+  .lc-scroll { overflow-x:auto; padding:14px 0 10px; }
+  .lc-rail { display:grid; grid-template-columns:repeat(8,1fr); min-width:920px; position:relative; }
+  .lc-rail::before { content:""; position:absolute; top:28px; left:calc(100%/16); right:calc(100%/16); height:2px; background:var(--of-nav); }
+  .lc-end { position:absolute; top:24px; width:9px; height:9px; border-radius:50%; background:var(--of-act); }
+  .lc-end.l { left:calc(100%/16 - 4px); } .lc-end.r { right:calc(100%/16 - 4px); }
+  .lc-col { padding:0 8px; text-align:center; }
+  .lc-head { display:block; width:100%; background:none; border:0; padding:0; cursor:pointer; font-family:inherit; }
+  .lc-ico { width:56px; height:56px; border-radius:50%; background:var(--of-card); border:2px solid var(--of-nav); display:flex; align-items:center; justify-content:center; margin:0 auto; position:relative; z-index:2; transition:background var(--of-dur) var(--of-ease); }
+  .lc-ico svg { width:23px; height:23px; stroke:var(--of-nav); fill:none; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; transition:stroke var(--of-dur) var(--of-ease); }
+  .lc-head.on .lc-ico { background:var(--of-nav); }
+  .lc-head.on .lc-ico svg { stroke:#fff; }
+  .lc-head:hover .lc-ico { border-color:var(--of-act); }
+  .lc-name { font-family:var(--of-mono); font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--of-nav); margin:12px 0 16px; }
+  .lc-tools { display:flex; flex-direction:column; gap:8px; }
+  .lc-chip { display:inline-flex; align-items:center; gap:8px; text-align:left; background:var(--of-card); border:1px solid var(--of-rule); border-radius:var(--of-r-sm); padding:7px 9px; transition:border-color var(--of-dur) var(--of-ease); }
+  a.lc-chip:hover { border-color:var(--of-act); }
+  .lc-chip .ic { width:22px; height:22px; flex:none; }
+  .lc-chip b { font-size:12px; font-weight:600; color:var(--of-nav); }
+  .lc-chip.soft { opacity:.6; }
+  .lc-across { margin-top:22px; padding-top:22px; border-top:1px solid var(--of-rule); }
+  .lc-across .lab { display:block; font-family:var(--of-mono); font-size:11px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--of-nav); margin-bottom:13px; }
+  .lc-across .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .lc-detail { margin-top:32px; background:var(--of-card); border:1px solid var(--of-rule); border-radius:var(--of-r-lg); box-shadow:var(--of-shadow2); padding:30px 32px; }
+  .lc-d-head { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .lc-d-num { font-family:var(--of-mono); font-weight:700; font-size:13px; color:var(--of-act); }
+  .lc-d-name { font-weight:700; font-size:23px; letter-spacing:-0.01em; color:var(--of-ink); }
+  .lc-d-desc { font-size:15px; line-height:1.6; color:var(--of-quiet); margin:8px 0 24px; max-width:74ch; }
+  .lc-cols { display:grid; grid-template-columns:repeat(3,1fr); gap:30px; }
+  .lc-col-h { font-family:var(--of-mono); font-weight:700; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--of-quiet); margin-bottom:14px; display:flex; align-items:center; gap:8px; }
+  .lc-col-h i { width:9px; height:9px; border-radius:50%; display:inline-block; }
+  .lc-list { list-style:none; margin:0; padding:0; }
+  .lc-list li { position:relative; padding-left:18px; font-size:14px; line-height:1.55; color:var(--of-quiet); margin-bottom:11px; }
+  .lc-list li::before { content:""; position:absolute; left:0; top:7px; width:6px; height:6px; border-radius:50%; }
+  .c-steps .lc-col-h i, .c-steps li::before { background:var(--of-nav); }
+  .c-pains .lc-col-h i, .c-pains li::before { background:var(--of-warn-fill); }
+  .c-ai .lc-col-h i, .c-ai li::before { background:var(--of-act); }
+
   /* tools */
-  .tools-sec { background:var(--of-nav); border-top:1px solid var(--of-nav-rule); color:#fff; }
-  .tools-sec .sec-head h2 { color:#fff; }
-  .tools-sec .sec-head p { color:var(--of-nav-muted); }
-  .tools-sec .eyebrow { color:var(--of-nav-kick); }
-  .tool-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
-  .tool { background:#0c223f; border:1px solid var(--of-nav-rule); border-radius:var(--of-r-lg); padding:26px; display:flex; flex-direction:column; transition:transform var(--of-dur) var(--of-ease), border-color var(--of-dur) var(--of-ease); }
-  a.tool:hover { transform:translateY(-3px); border-color:rgba(63,184,174,.5); }
-  .tool-top { display:flex; align-items:center; gap:13px; margin-bottom:14px; }
-  .tool-ic { width:46px; height:46px; border-radius:11px; display:flex; align-items:center; justify-content:center; flex:none; }
-  .tool-ic svg { width:24px; height:24px; stroke:#fff; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-  .tool-name { font-weight:700; font-size:20px; letter-spacing:-0.01em; color:#fff; display:flex; align-items:center; gap:10px; }
-  .tag { font-family:var(--of-mono); font-weight:700; font-size:10px; letter-spacing:0.06em; text-transform:uppercase; padding:3px 9px; border-radius:var(--of-r-pill); }
-  .tag-live { background:rgba(63,184,174,.16); color:var(--of-nav-kick); }
-  .tag-pilot { background:rgba(251,171,44,.18); color:#FBAB2C; }
-  .tool p { font-size:14.5px; line-height:1.6; color:var(--of-nav-muted); margin:0 0 18px; }
-  .tool-open { font-weight:600; font-size:14px; color:var(--of-nav-kick); display:inline-flex; align-items:center; gap:7px; margin-bottom:20px; }
-  .tool-open .arw { transition:transform var(--of-dur) var(--of-ease); }
-  a.tool:hover .tool-open .arw { transform:translateX(3px); }
-  .tool-shot { margin-top:auto; border-radius:var(--of-r-md); overflow:hidden; border:1px solid var(--of-nav-rule); background:#0a1b33; height:150px; }
-  .tool-shot img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
+  .tool-ic { border-radius:11px; background:var(--of-nav); display:inline-flex; align-items:center; justify-content:center; flex:none; }
+  .tool-ic svg { stroke:#fff; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+  .feat-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; margin-bottom:48px; }
+  .feat { background:var(--of-card); border:1px solid var(--of-rule); border-radius:var(--of-r-lg); padding:26px; box-shadow:var(--of-shadow2); display:flex; flex-direction:column; }
+  .feat-top { display:flex; align-items:center; gap:13px; margin-bottom:14px; }
+  .feat-top .tool-ic { width:46px; height:46px; } .feat-top .tool-ic svg { width:24px; height:24px; }
+  .feat-name { font-weight:700; font-size:20px; letter-spacing:-0.01em; color:var(--of-ink); display:flex; align-items:center; gap:10px; }
+  .feat-cat { font-size:12.5px; color:var(--of-quiet); margin-top:2px; }
+  .feat p { font-size:14.5px; line-height:1.6; color:var(--of-quiet); margin:0 0 16px; }
+  .feat-open { font-weight:600; font-size:14px; color:var(--of-act); display:inline-flex; align-items:center; gap:7px; margin-bottom:20px; }
+  .feat-shot { margin-top:auto; border-radius:var(--of-r-md); overflow:hidden; border:1px solid var(--of-rule); height:150px; background:var(--of-paper); }
+  .feat-shot img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
+
+  .lib-controls { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; margin-bottom:22px; }
+  .lib-tabs { display:flex; gap:8px; flex-wrap:wrap; }
+  .tab { font-family:inherit; border:1px solid var(--of-rule2); background:var(--of-card); color:var(--of-quiet); font-size:13px; font-weight:600; padding:7px 14px; border-radius:var(--of-r-pill); cursor:pointer; transition:all var(--of-dur) var(--of-ease); }
+  .tab:hover { border-color:var(--of-nav); color:var(--of-nav); }
+  .tab.on { background:var(--of-nav); color:#fff; border-color:var(--of-nav); }
+  .lib-search { display:flex; align-items:center; gap:8px; border:1px solid var(--of-rule2); border-radius:var(--of-r-pill); padding:8px 14px; min-width:220px; background:var(--of-card); }
+  .lib-search input { border:0; outline:0; background:transparent; font-family:inherit; font-size:14px; color:var(--of-ink); width:100%; }
+  .lib-search svg { width:15px; height:15px; stroke:var(--of-dim); fill:none; stroke-width:2; flex:none; }
+  .lib-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:18px; }
+  .lib-card { background:var(--of-card); border:1px solid var(--of-rule); border-radius:var(--of-r-md); padding:20px; box-shadow:var(--of-shadow2); display:flex; flex-direction:column; transition:border-color var(--of-dur) var(--of-ease), transform var(--of-dur) var(--of-ease); }
+  a.lib-card:hover { border-color:var(--of-act); transform:translateY(-2px); }
+  .lib-card .tool-ic { width:40px; height:40px; margin-bottom:14px; } .lib-card .tool-ic svg { width:21px; height:21px; }
+  .lib-name { font-weight:700; font-size:15.5px; color:var(--of-ink); display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .lib-cat { font-size:12px; color:var(--of-quiet); margin:3px 0 10px; }
+  .lib-desc { font-size:13px; line-height:1.55; color:var(--of-quiet); margin:0; }
+  .lib-empty { grid-column:1/-1; text-align:center; color:var(--of-quiet); font-size:14px; padding:30px 0; }
+  .tag { font-family:var(--of-mono); font-weight:700; font-size:9.5px; letter-spacing:0.04em; text-transform:uppercase; padding:2px 8px; border-radius:var(--of-r-pill); white-space:nowrap; }
+  .tag-live { background:rgba(42,127,79,.12); color:var(--of-good); }
+  .tag-pilot { background:rgba(154,90,0,.12); color:var(--of-warn); }
+  .tag-dev { background:var(--of-track); color:var(--of-quiet); }
+  .tag-planned { background:var(--of-paper); color:var(--of-dim); }
+
+  .lib-req { text-align:center; margin-top:40px; padding-top:34px; border-top:1px solid var(--of-rule); }
+  .lib-req p { font-size:15px; font-weight:600; color:var(--of-quiet); margin:0 0 14px; }
 
   /* perspectives */
   .persp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
-  .persp { background:var(--of-card); border:1px solid var(--of-rule); border-radius:var(--of-r-lg); padding:26px; box-shadow:var(--of-shadow2); display:block; transition:transform var(--of-dur) var(--of-ease), border-color var(--of-dur) var(--of-ease); }
-  a.persp:hover { transform:translateY(-3px); border-color:var(--of-rule2); }
+  .persp { background:var(--of-card); border:1px solid var(--of-rule); border-radius:var(--of-r-lg); padding:26px; box-shadow:var(--of-shadow2); display:block; transition:border-color var(--of-dur) var(--of-ease), transform var(--of-dur) var(--of-ease); }
+  a.persp:hover { border-color:var(--of-act); transform:translateY(-2px); }
   .persp .kicker { font-family:var(--of-mono); font-weight:500; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--of-dim); }
   .persp h3 { font-weight:700; font-size:18px; line-height:1.3; letter-spacing:-0.01em; color:var(--of-ink); margin:12px 0 10px; }
   .persp p { font-size:14px; line-height:1.6; color:var(--of-quiet); margin:0; }
@@ -151,7 +259,6 @@ const TOOLS = [
   .founder p { font-size:14px; line-height:1.6; color:var(--of-quiet); margin:0; }
 
   /* contact */
-  .contact-sec { }
   .contact-card { background:var(--of-nav); border-radius:var(--of-r-lg); padding:clamp(32px,5vw,56px); color:#fff; position:relative; overflow:hidden; }
   .contact-card h2 { font-weight:800; font-size:clamp(26px,3vw,36px); letter-spacing:-0.02em; margin:0; max-width:18ch; }
   .contact-card p { font-size:17px; line-height:1.6; color:var(--of-nav-muted); margin:16px 0 28px; max-width:52ch; }
@@ -164,7 +271,7 @@ const TOOLS = [
   .foot-in { display:flex; align-items:flex-start; justify-content:space-between; gap:40px; flex-wrap:wrap; padding:48px 0 20px; }
   .foot-brand .brand { margin-bottom:14px; }
   .foot-brand p { font-size:13.5px; line-height:1.6; max-width:30ch; margin:0; }
-  .foot-cols { display:flex; gap:56px; flex-wrap:wrap; }
+  .foot-cols { display:flex; gap:52px; flex-wrap:wrap; }
   .foot-col h4 { font-family:var(--of-mono); font-weight:700; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:#7f93b0; margin:2px 0 14px; }
   .foot-col a, .foot-col span { display:block; font-size:14px; color:var(--of-nav-muted); margin-bottom:10px; transition:color var(--of-dur) var(--of-ease); }
   .foot-col a:hover { color:var(--of-nav-kick); }
@@ -186,7 +293,7 @@ const TOOLS = [
 
   @media (max-width:900px) {
     .nav-links { display:none; }
-    .approach-grid, .svc-grid, .persp-grid, .tool-grid, .founders-grid { grid-template-columns:1fr; }
+    .approach-grid, .svc-grid, .persp-grid, .feat-grid, .founders-grid, .lc-cols { grid-template-columns:1fr; }
     .flow-paths { display:none; }
   }
   @media (prefers-reduced-motion:reduce) { *, *::before, *::after { transition-duration:.01ms !important; animation:none !important; } html { scroll-behavior:auto; } }
@@ -203,8 +310,8 @@ const TOOLS = [
       <nav class="nav-links">
         <a href="#approach">Approach</a>
         <a href="#services">Services</a>
+        <a href="#lifecycle">Lifecycle</a>
         <a href="#tools">Tools</a>
-        <a href="#perspectives">Perspectives</a>
         <a href="#founders">Founders</a>
       </nav>
       <a class="nav-cta" href="#contact">Request a conversation <span class="arw">&rarr;</span></a>
@@ -225,7 +332,7 @@ const TOOLS = [
         <p class="tagline">Less busywork. Better decisions.</p>
         <div class="hero-actions">
           <a class="btn btn-pri" href="#contact">Request a conversation <span class="arw">&rarr;</span></a>
-          <a class="btn btn-sec" href="#approach">See how we work</a>
+          <a class="btn btn-sec" href="#lifecycle">See the research lifecycle</a>
         </div>
       </div>
     </section>
@@ -253,33 +360,59 @@ const TOOLS = [
           <p>We bring the three together to understand how work happens, find where technology can make a real difference, and measure whether the change holds.</p>
         </div>
         <div class="svc-grid">
-          <div class="card">
-            <div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
-            <h3>Workflow research</h3>
-            <p>Field studies and interviews that map how work actually gets done, where the time goes, and what quietly breaks along the way.</p>
-          </div>
-          <div class="card">
-            <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div>
-            <h3>AI and automation strategy</h3>
-            <p>A clear-eyed read on where automation earns its place and where it does not, so investment goes to the work that will actually improve.</p>
-          </div>
-          <div class="card">
-            <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18V8M10 18V4M16 18v-7M22 18H2"/></svg></div>
-            <h3>Impact measurement</h3>
-            <p>Methods that measure whether a change was adopted and whether it moved the outcome, built on peer-reviewed research, not anecdote.</p>
-          </div>
+          <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><h3>Workflow research</h3><p>Field studies and interviews that map how work actually gets done, where the time goes, and what quietly breaks along the way.</p></div>
+          <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div><h3>AI and automation strategy</h3><p>A clear-eyed read on where automation earns its place and where it does not, so investment goes to the work that will actually improve.</p></div>
+          <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18V8M10 18V4M16 18v-7M22 18H2"/></svg></div><h3>Impact measurement</h3><p>Methods that measure whether a change was adopted and whether it moved the outcome, built on peer-reviewed research, not anecdote.</p></div>
         </div>
       </div>
     </section>
 
-    <section class="sec tools-sec" id="tools">
+    <section class="sec" id="lifecycle">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">The research lifecycle</div>
+          <h2>Every study moves through the same eight stages.</h2>
+        </div>
+        <p class="lc-note">Every tool in the suite, placed on the stage it supports. Select a stage to see its key steps, the pains researchers feel, and where a tool can help.</p>
+        <div class="lc-legend">
+          <span><i style="background:#2A7F4F"></i>Live &amp; pilot</span>
+          <span><i style="background:#1B1C1D"></i>In development</span>
+          <span><i style="background:#8E8E8E"></i>Planned</span>
+        </div>
+        <div class="lc-scroll">
+          <div class="lc-rail" id="lcRail"><span class="lc-end l"></span><span class="lc-end r"></span></div>
+        </div>
+        <div class="lc-across" id="lcAcross"></div>
+        <div class="lc-detail" id="lcDetail"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="tools">
       <div class="wrap">
         <div class="sec-head">
           <div class="eyebrow">Tools</div>
           <h2>Software we built for the work.</h2>
-          <p>Along the way we build focused research tools, part of the Polite Robot product family. Every number they report is computed and auditable.</p>
+          <p>Studying the lifecycle, we build focused research tools for the steps that still run by hand. Every number they report is computed by a deterministic engine and is yours to audit; the AI writes only the words around it.</p>
         </div>
-        <div class="tool-grid" id="toolGrid"></div>
+        <div class="feat-grid" id="featGrid"></div>
+        <div class="lib-controls">
+          <div class="lib-tabs" id="libTabs">
+            <button class="tab on" data-f="all">All tools</button>
+            <button class="tab" data-f="live">Live</button>
+            <button class="tab" data-f="pilot">Pilot</button>
+            <button class="tab" data-f="dev">In development</button>
+            <button class="tab" data-f="planned">Planned</button>
+          </div>
+          <label class="lib-search">
+            <svg viewBox="0 0 24 24" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input id="libSearch" type="search" placeholder="Search tools..." aria-label="Search tools" />
+          </label>
+        </div>
+        <div class="lib-grid" id="libGrid"></div>
+        <div class="lib-req">
+          <p>Don't see what you need?</p>
+          <button class="btn btn-sec" id="openReq">Request a tool <span class="arw">&rarr;</span></button>
+        </div>
       </div>
     </section>
 
@@ -320,25 +453,17 @@ const TOOLS = [
         <div class="founders-grid">
           <div class="founder">
             <img class="photo" src="brian.png" alt="Brian Utesch" width="76" height="76" />
-            <div>
-              <h3>Brian Utesch, Ph.D.</h3>
-              <div class="role">Founder and Principal</div>
-              <p>Over two decades of UX research leadership. Co-created UMUX-Lite and invented the Recommendation Adoption Score, published through Nielsen Norman Group.</p>
-            </div>
+            <div><h3>Brian Utesch, Ph.D.</h3><div class="role">Founder and Principal</div><p>Over two decades of UX research leadership. Co-created UMUX-Lite and invented the Recommendation Adoption Score, published through Nielsen Norman Group.</p></div>
           </div>
           <div class="founder">
             <div class="mono-ph" aria-hidden="true">TF</div>
-            <div>
-              <h3>Tammi Fitzwater, Ph.D.</h3>
-              <div class="role">Founder and Principal</div>
-              <p>A psychologist and research leader who has spent her career studying how people work inside large organizations and turning that into better ways of working.</p>
-            </div>
+            <div><h3>Tammi Fitzwater, Ph.D.</h3><div class="role">Founder and Principal</div><p>A psychologist and research leader who has spent her career studying how people work inside large organizations and turning that into better ways of working.</p></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="sec contact-sec" id="contact">
+    <section class="sec" id="contact">
       <div class="wrap">
         <div class="contact-card">
           <svg class="contact-flow" viewBox="0 0 340 340" fill="none" aria-hidden="true">
@@ -366,23 +491,9 @@ const TOOLS = [
           <p>Research-led consulting for better work. Research Triangle, North Carolina.</p>
         </div>
         <div class="foot-cols">
-          <div class="foot-col">
-            <h4>Firm</h4>
-            <a href="#approach">Approach</a>
-            <a href="#services">Services</a>
-            <a href="#perspectives">Perspectives</a>
-            <a href="#founders">Founders</a>
-          </div>
-          <div class="foot-col">
-            <h4>Tools</h4>
-            <a href="https://ledger-sigma-five.vercel.app" target="_blank" rel="noopener">Ledger</a>
-            <a href="https://meridian.polite-robot.com/pilot" target="_blank" rel="noopener">Meridian</a>
-          </div>
-          <div class="foot-col">
-            <h4>Contact</h4>
-            <a href="#contact">Request a conversation</a>
-            <span>Wake Forest, NC</span>
-          </div>
+          <div class="foot-col"><h4>Firm</h4><a href="#approach">Approach</a><a href="#services">Services</a><a href="#lifecycle">Lifecycle</a><a href="#perspectives">Perspectives</a><a href="#founders">Founders</a></div>
+          <div class="foot-col" id="footApps"><h4>Tools</h4></div>
+          <div class="foot-col"><h4>Contact</h4><a href="#contact">Request a conversation</a><span>Wake Forest, NC</span></div>
         </div>
       </div>
       <div class="foot-bottom">
@@ -396,8 +507,8 @@ const TOOLS = [
     <div class="dlg" role="dialog" aria-labelledby="dlgT" aria-modal="true">
       <button class="dlg-x" id="dlgX" aria-label="Close">&times;</button>
       <h3 id="dlgT">Request a conversation</h3>
-      <p class="sub">Tell us what you are trying to change. We read every note.</p>
-      <div class="fld"><label for="cNeed">What are you working on? <span style="color:var(--of-bad)">*</span></label><textarea id="cNeed" rows="4" placeholder="The change you're trying to make, and where you're stuck..." required></textarea></div>
+      <p class="sub" id="dlgSub">Tell us what you are trying to change. We read every note.</p>
+      <div class="fld"><label for="cNeed" id="cNeedL">What are you working on? <span style="color:var(--of-bad)">*</span></label><textarea id="cNeed" rows="4" placeholder="The change you're trying to make, and where you're stuck..." required></textarea></div>
       <div class="fld"><label for="cEmail">Your email <span class="opt">(so we can reply)</span></label><input id="cEmail" type="email" placeholder="you@company.com" /></div>
       <button class="btn btn-pri" id="cSend">Send <span class="arw">&rarr;</span></button>
       <p class="dlg-ok" id="cOk" hidden>Sent. Thank you, we'll be in touch.</p>
@@ -407,41 +518,131 @@ const TOOLS = [
 <script>
   (function(){
     const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-    const SYM = {
-      Ledger:'<path d="M4 7h9M4 12h9M4 17h6"/><path d="M15 15.4l2 2 4-4.2"/>',
-      Meridian:'<circle cx="12" cy="12" r="9"/><path d="M12 6l2.4 5.6L12 14l-2.4-2.4z" fill="#fff" stroke="none"/><path d="M12 14v4"/>'
+    const canOpen = t => t.url && t.url !== "#";
+
+    const STAGE = {
+      bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.3 1 2.5h6c0-1.2.2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',
+      target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/>',
+      users:'<circle cx="9" cy="8" r="3"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="8.5" r="2.6"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/>',
+      chat:'<path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/>',
+      bars:'<path d="M5 20V10M12 20V4M19 20v-7"/>',
+      merge:'<path d="M6 4v4a4 4 0 0 0 4 4h8M6 20v-4a4 4 0 0 1 4-4M18 12l3-3M18 12l3 3"/>',
+      send:'<path d="M21 3L3 10.5l6.5 2.5M21 3l-7.5 18-2.9-7.9M21 3l-11.4 9.9"/>',
+      trend:'<path d="M3 17l6-6 4 4 8-8M21 7v5M21 7h-5"/>'
     };
-    const tag = s => s==="live" ? '<span class="tag tag-live">Live</span>' : '<span class="tag tag-pilot">Pilot</span>';
-    const grid = document.getElementById("toolGrid");
-    TOOLS.forEach(t=>{
-      grid.insertAdjacentHTML("beforeend",
-        '<a class="tool" href="'+esc(t.url)+'" target="_blank" rel="noopener" aria-label="Open '+esc(t.name)+'">'+
-          '<div class="tool-top"><span class="tool-ic" style="background:'+t.color+'"><svg viewBox="0 0 24 24">'+(SYM[t.name]||'')+'</svg></span>'+
-            '<span class="tool-name">'+esc(t.name)+' '+tag(t.status)+'</span></div>'+
+    const stageSVG = k => '<svg viewBox="0 0 24 24">'+(STAGE[k]||'')+'</svg>';
+
+    const SYM = {
+      ledger:'<path d="M4 7h9M4 12h9M4 17h6"/><path d="M15 15.4l2 2 4-4.2"/>',
+      compass:'<circle cx="12" cy="12" r="9"/><path d="M12 6l2.4 5.6L12 14l-2.4-2.4z" fill="#fff" stroke="none"/><path d="M12 14v4"/>',
+      sound:'<path d="M3 10v4M7 7v10M11 4v16M15 8v8M19 11v2"/>',
+      tailor:'<circle cx="7" cy="7" r="2.5"/><circle cx="7" cy="17" r="2.5"/><path d="M9 8.5L20 19M9 15.5L20 5"/>',
+      loupe:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
+      pie:'<circle cx="12" cy="12" r="8.5"/><path d="M12 12V3.5M12 12l6 6"/>',
+      gauge:'<path d="M4 17a8 8 0 0 1 16 0"/><path d="M12 17l4.5-4.5"/><circle cx="12" cy="17" r="1.3" fill="#fff" stroke="none"/>',
+      clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.5l3.5 2"/>',
+      nodes:'<circle cx="6" cy="7" r="2.2" fill="#fff" stroke="none"/><circle cx="18" cy="7" r="2.2" fill="#fff" stroke="none"/><circle cx="12" cy="17.5" r="2.2" fill="#fff" stroke="none"/><path d="M7.6 8.4l3 7M16.4 8.4l-3 7M8 7h8"/>',
+      cards:'<rect x="4" y="8" width="12" height="11" rx="2"/><path d="M8 8V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/>',
+      sextant:'<path d="M12 3v9M12 12l7 8M12 12L5 20M5 20h14"/><circle cx="12" cy="3" r="1.6" fill="#fff" stroke="none"/>',
+      prism:'<path d="M12 3L3 20h18z"/><path d="M10 11l-4 9M14 11l4 9"/>',
+      flask:'<path d="M10 3h4M11 3v6l-5 9a2 2 0 0 0 1.8 3h8.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8.5 15h7"/>',
+      splice:'<path d="M4 6c6 0 6 12 12 12h4M4 18c6 0 6-12 12-12h4"/>',
+      docket:'<path d="M4 13l2.5-8h11L20 13v6H4z"/><path d="M4 13h5l1.5 2.5h3L15 13h5"/>',
+      veil:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4.5"/>',
+      herald:'<path d="M4 10v4a1.5 1.5 0 0 0 1.5 1.5H7l3 5h1.5v-5"/><path d="M10 15.5V8.5l10-5v17z"/>',
+      sieve:'<path d="M4 5h16l-6 7v6l-4 2v-8z"/>',
+      layers:'<path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/>',
+      plumb:'<path d="M6 4h12M12 4v8"/><path d="M9 12h6l-3 7z" fill="#fff" stroke="none"/>'
+    };
+    const toolIcon = (sym,px) => '<span class="tool-ic" style="width:'+px+'px;height:'+px+'px"><svg width="'+Math.round(px*0.52)+'" height="'+Math.round(px*0.52)+'" viewBox="0 0 24 24">'+(SYM[sym]||'')+'</svg></span>';
+    const tag = s => s==="live" ? '<span class="tag tag-live">Live</span>' : s==="pilot" ? '<span class="tag tag-pilot">Pilot</span>' : s==="dev" ? '<span class="tag tag-dev">In development</span>' : '<span class="tag tag-planned">Planned</span>';
+
+    // lifecycle
+    const statusColor = s => (s==="live"||s==="pilot") ? "#2A7F4F" : s==="dev" ? "#1B1C1D" : "#8E8E8E";
+    const railIcon = (sym,px,color) => '<span class="tool-ic" style="width:'+px+'px;height:'+px+'px;background:'+color+'"><svg width="'+Math.round(px*0.52)+'" height="'+Math.round(px*0.52)+'" viewBox="0 0 24 24">'+(SYM[sym]||'')+'</svg></span>';
+    const chipHTML = t => {
+      const open=canOpen(t), el=open?"a":"span";
+      return '<'+el+' class="lc-chip"'+(open?' href="'+esc(t.url)+'" target="_blank" rel="noopener" aria-label="Open '+esc(t.name)+'"':'')+'>'+railIcon(t.sym,22,statusColor(t.status))+'<b>'+esc(t.name)+'</b></'+el+'>';
+    };
+    const byPhase = {}; const across = [];
+    TOOLS.forEach(t=>{ if(t.phase===0){ across.push(t); } else if(t.phase){ (byPhase[t.phase]=byPhase[t.phase]||[]).push(t); } });
+    const rail = document.getElementById("lcRail");
+    PHASES.forEach(ph=>{
+      const col=document.createElement("div"); col.className="lc-col";
+      const chips=(byPhase[ph.n]||[]).map(chipHTML).join("");
+      col.innerHTML='<button class="lc-head" data-n="'+ph.n+'" aria-label="Show '+esc(ph.name)+' details"><span class="lc-ico">'+stageSVG(ph.sym)+'</span><span class="lc-name">'+esc(ph.name)+'</span></button><div class="lc-tools">'+chips+'</div>';
+      rail.appendChild(col);
+    });
+    if(across.length){
+      document.getElementById("lcAcross").innerHTML='<span class="lab">Across the practice</span><div class="chips">'+across.map(chipHTML).join("")+'</div>';
+    }
+    const detail=document.getElementById("lcDetail");
+    const listH=a=>'<ul class="lc-list">'+a.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul>';
+    function showPhase(n){
+      const ph=PHASES.find(p=>p.n===n); if(!ph) return;
+      document.querySelectorAll(".lc-head").forEach(b=>b.classList.toggle("on",+b.dataset.n===n));
+      detail.innerHTML='<div class="lc-d-head"><span class="lc-d-num">'+String(ph.n).padStart(2,"0")+'</span><span class="lc-d-name">'+esc(ph.name)+'</span></div>'+
+        '<p class="lc-d-desc">'+esc(ph.desc)+'</p><div class="lc-cols">'+
+        '<div class="c-steps"><div class="lc-col-h"><i></i>Key steps</div>'+listH(ph.steps)+'</div>'+
+        '<div class="c-pains"><div class="lc-col-h"><i></i>Perceived pains</div>'+listH(ph.pains)+'</div>'+
+        '<div class="c-ai"><div class="lc-col-h"><i></i>AI opportunity</div>'+listH(ph.ai)+'</div></div>';
+    }
+    rail.addEventListener("click",e=>{const b=e.target.closest(".lc-head"); if(b) showPhase(+b.dataset.n);});
+    showPhase(1);
+
+    // featured
+    const fg=document.getElementById("featGrid");
+    TOOLS.filter(t=>t.featured).forEach(t=>{
+      const open=canOpen(t);
+      fg.insertAdjacentHTML("beforeend",
+        '<'+(open?'a':'div')+' class="feat"'+(open?' href="'+esc(t.url)+'" target="_blank" rel="noopener"':'')+'>'+
+          '<div class="feat-top">'+toolIcon(t.sym,46)+'<div><div class="feat-name">'+esc(t.name)+' '+tag(t.status)+'</div><div class="feat-cat">'+esc(t.category)+'</div></div></div>'+
           '<p>'+esc(t.blurb)+'</p>'+
-          '<span class="tool-open">Open '+esc(t.name)+' <span class="arw">&rarr;</span></span>'+
-          '<div class="tool-shot"><img src="'+esc(t.shot)+'" alt="'+esc(t.name)+' screenshot" /></div>'+
-        '</a>');
+          (open?'<span class="feat-open">Open '+esc(t.name)+' <span class="arw">&rarr;</span></span>':'')+
+          (t.shot?'<div class="feat-shot"><img src="'+esc(t.shot)+'" alt="'+esc(t.name)+' screenshot" /></div>':'')+
+        '</'+(open?'a':'div')+'>');
     });
 
-    // contact dialog
-    const ov=document.getElementById("ov"), need=document.getElementById("cNeed"), em=document.getElementById("cEmail"), ok=document.getElementById("cOk"), send=document.getElementById("cSend");
-    function open(){ ov.hidden=false; ok.hidden=true; send.disabled=false; send.innerHTML='Send <span class="arw">&rarr;</span>'; document.body.style.overflow="hidden"; }
+    // library
+    const grid=document.getElementById("libGrid");
+    let filter="all", query="";
+    function draw(){
+      const q=query.trim().toLowerCase();
+      const list=TOOLS.filter(t=>(filter==="all"||t.status===filter)&&(!q||(t.name+" "+t.category+" "+t.blurb).toLowerCase().includes(q)));
+      grid.innerHTML=list.length?list.map(t=>{
+        const open=canOpen(t), el=open?"a":"div";
+        return '<'+el+' class="lib-card"'+(open?' href="'+esc(t.url)+'" target="_blank" rel="noopener" aria-label="Open '+esc(t.name)+'"':'')+'>'+
+          toolIcon(t.sym,40)+'<div class="lib-name">'+esc(t.name)+' '+tag(t.status)+'</div><div class="lib-cat">'+esc(t.category)+'</div><p class="lib-desc">'+esc(t.blurb)+'</p></'+el+'>';
+      }).join(""):'<div class="lib-empty">No tools match that filter yet.</div>';
+    }
+    document.getElementById("libTabs").addEventListener("click",e=>{const b=e.target.closest(".tab"); if(!b)return; document.querySelectorAll("#libTabs .tab").forEach(x=>x.classList.remove("on")); b.classList.add("on"); filter=b.dataset.f; draw();});
+    document.getElementById("libSearch").addEventListener("input",e=>{query=e.target.value; draw();});
+    draw();
+
+    // footer tools (live + pilot)
+    const fa=document.getElementById("footApps");
+    TOOLS.filter(t=>t.status==="live"||t.status==="pilot").forEach(t=>fa.insertAdjacentHTML("beforeend",'<a'+(canOpen(t)?' href="'+esc(t.url)+'" target="_blank" rel="noopener"':' href="#tools"')+'>'+esc(t.name)+'</a>'));
+    fa.insertAdjacentHTML("beforeend",'<a href="#tools">All tools</a>');
+
+    // dialog (two modes: conversation / tool request)
+    const ov=document.getElementById("ov"), need=document.getElementById("cNeed"), em=document.getElementById("cEmail"), ok=document.getElementById("cOk"), send=document.getElementById("cSend"), dlgT=document.getElementById("dlgT"), dlgSub=document.getElementById("dlgSub"), cNeedL=document.getElementById("cNeedL");
+    let mode="conversation";
+    function open(m){ mode=m; if(m==="tool"){ dlgT.textContent="Request a tool"; dlgSub.textContent="Describe a gap in the research workflow you'd like a tool to close."; cNeedL.innerHTML='What do you need? <span style="color:var(--of-bad)">*</span>'; need.placeholder="The problem or step you'd like a tool to solve..."; } else { dlgT.textContent="Request a conversation"; dlgSub.textContent="Tell us what you are trying to change. We read every note."; cNeedL.innerHTML='What are you working on? <span style="color:var(--of-bad)">*</span>'; need.placeholder="The change you're trying to make, and where you're stuck..."; } ov.hidden=false; ok.hidden=true; send.disabled=false; send.innerHTML='Send <span class="arw">&rarr;</span>'; document.body.style.overflow="hidden"; }
     function close(){ ov.hidden=true; document.body.style.overflow=""; }
-    document.getElementById("openContact").addEventListener("click", open);
-    document.querySelectorAll('a[href="#contact"]').forEach(a=>a.addEventListener("click", e=>{ /* allow scroll; dialog opens via button */ }));
-    document.getElementById("dlgX").addEventListener("click", close);
-    ov.addEventListener("click", e=>{ if(e.target===ov) close(); });
-    document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !ov.hidden) close(); });
-    send.addEventListener("click", ()=>{
-      if(!need.value.trim()){ need.focus(); return; }
+    document.getElementById("openContact").addEventListener("click",()=>open("conversation"));
+    document.getElementById("openReq").addEventListener("click",()=>open("tool"));
+    document.getElementById("dlgX").addEventListener("click",close);
+    ov.addEventListener("click",e=>{if(e.target===ov)close();});
+    document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!ov.hidden)close();});
+    send.addEventListener("click",()=>{
+      if(!need.value.trim()){need.focus();return;}
       send.disabled=true; send.textContent="Sending...";
       const p=[98,115,117,116,101,115,99,104], d=[111,98,115,101,114,118,101,100,102,108,111,119,46,99,111,109];
       const to=String.fromCharCode(...p)+String.fromCharCode(64)+String.fromCharCode(...d);
-      fetch("https://formsubmit.co/ajax/"+to,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
-        body:JSON.stringify({_subject:"ObservedFlow — Request a conversation",_captcha:"false",_template:"table",need:need.value.trim(),email:em.value.trim()||"(not provided)"})})
-        .then(r=>r.json()).then(()=>{ ok.hidden=false; need.value=""; em.value=""; send.textContent="Sent"; setTimeout(close,2200); })
-        .catch(()=>{ ok.textContent="Something went wrong. Please try again."; ok.style.color="var(--of-bad)"; ok.hidden=false; send.disabled=false; send.innerHTML='Send <span class="arw">&rarr;</span>'; });
+      const subj=mode==="tool"?"ObservedFlow — Tool request":"ObservedFlow — Request a conversation";
+      fetch("https://formsubmit.co/ajax/"+to,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:subj,_captcha:"false",_template:"table",message:need.value.trim(),email:em.value.trim()||"(not provided)"})})
+        .then(r=>r.json()).then(()=>{ok.hidden=false; need.value=""; em.value=""; send.textContent="Sent"; setTimeout(close,2200);})
+        .catch(()=>{ok.textContent="Something went wrong. Please try again."; ok.style.color="var(--of-bad)"; ok.hidden=false; send.disabled=false; send.innerHTML='Send <span class="arw">&rarr;</span>';});
     });
     document.getElementById("yr").textContent=new Date().getFullYear();
   })();
