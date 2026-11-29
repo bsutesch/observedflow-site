@@ -64,9 +64,9 @@ const TOOLS = [
   { name:"Sounding",  category:"AI-moderated interviews", blurb:"An AI moderator that runs research interviews and captures the conversation so the researcher can focus.", url:"https://sounding.observedflow.com", status:"pilot", sym:"sound", phase:4 },
   { name:"WorkWright", category:"AI workflow design",      blurb:"Map a workflow as it runs today, put a time and cost on every step, and show where AI belongs before anything gets built.", url:"https://workwright.observedflow.com", status:"live", sym:"route", phase:0, page:"/workwright" },
   { name:"Loupe",     category:"Usability evaluation",    blurb:"Structured PURE usability evaluation. Score problems by severity with a deterministic engine.", url:"https://loupe.observedflow.com", status:"live", sym:"loupe", phase:5},
-  { name:"Quorum",    category:"Sample sizing",           blurb:"A deterministic sample-size calculator for qualitative and quantitative research.", url:"#", status:"live", sym:"pie", phase:3},
-  { name:"Gauge",     category:"Metric scoring",          blurb:"Score standardized UX metrics — SUS, UMUX-Lite, SEQ, NPS, Raw TLX — every number computed and sourced.", url:"#", status:"live", sym:"gauge", phase:5},
-  { name:"Tempo",     category:"Task timing",             blurb:"KLM-based task timing. Predict how long a task takes from the keystroke model, not a stopwatch.", url:"#", status:"live", sym:"clock", phase:4},
+  { name:"Quorum",    category:"Sample sizing",           blurb:"A deterministic sample-size calculator for qualitative and quantitative research.", url:"#", status:"dev", sym:"pie", phase:3},
+  { name:"Gauge",     category:"Metric scoring",          blurb:"Score standardized UX metrics — SUS, UMUX-Lite, SEQ, NPS, Raw TLX — every number computed and sourced.", url:"#", status:"dev", sym:"gauge", phase:5},
+  { name:"Tempo",     category:"Task timing",             blurb:"KLM-based task timing. Predict how long a task takes from the keystroke model, not a stopwatch.", url:"#", status:"dev", sym:"clock", phase:4},
   { name:"Atlas",     category:"Research operations",     blurb:"AI-opportunity journey mapping. Map each step of a workflow, score AI fit, and surface where to invest.", url:"#", status:"dev", sym:"nodes", phase:1},
   { name:"Composite", category:"Persona builder",        blurb:"Build research-grounded personas from real participant data rather than assumptions.", url:"#", status:"dev", sym:"cards", phase:6},
   { name:"Sextant",   category:"Research advisor",        blurb:"Answer the question before the study: which method fits this question, timeline, and team?", url:"#", status:"dev", sym:"sextant", phase:2},
@@ -80,6 +80,14 @@ const TOOLS = [
   { name:"Corpus",    category:"Evidence repository",     blurb:"A shared evidence store so confidence can be computed across studies, not just within one.", url:"#", status:"planned", sym:"layers", phase:0},
   { name:"Plumb",     category:"Practice health",         blurb:"A scored health check for a research practice, from intake discipline to adoption rate.", url:"#", status:"planned", sym:"plumb", phase:0},
 ];
+
+// A tool with no link cannot be live or pilot. Without somewhere to send
+// people, "live" is a claim this page cannot back up, so it is downgraded to
+// in development. WorkWright keeps its status on the strength of its own page.
+TOOLS.forEach(t => {
+  const reachable = (t.url && t.url !== "#") || t.page;
+  if (!reachable && (t.status === "live" || t.status === "pilot")) t.status = "dev";
+});
 TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
 </script>
 
@@ -340,11 +348,13 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
       layers:'<path d="M12 3l9 4.5-9 4.5-9-4.5z"/><path d="M3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/>',
       plumb:'<path d="M6 4h12M12 4v8"/><path d="M9 12h6l-3 7z" fill="#fff" stroke="none"/>'
     };
-    const toolIcon = (sym,px) => '<span class="tool-ic" style="width:'+px+'px;height:'+px+'px"><svg width="'+Math.round(px*0.52)+'" height="'+Math.round(px*0.52)+'" viewBox="0 0 24 24">'+(SYM[sym]||'')+'</svg></span>';
+    const toolIcon = (sym,px,color) => '<span class="tool-ic" style="width:'+px+'px;height:'+px+'px'+(color?';background:'+color:'')+'"><svg width="'+Math.round(px*0.52)+'" height="'+Math.round(px*0.52)+'" viewBox="0 0 24 24">'+(SYM[sym]||'')+'</svg></span>';
     const tag = s => s==="live" ? '<span class="tag tag-live">Live</span>' : s==="pilot" ? '<span class="tag tag-pilot">Pilot</span>' : s==="dev" ? '<span class="tag tag-dev">In development</span>' : '<span class="tag tag-planned">Planned</span>';
 
     // lifecycle
-    const statusColor = s => (s==="live"||s==="pilot") ? "#2A7F4F" : s==="dev" ? "#1B1C1D" : "#8E8E8E";
+    // One colour per status, the same four the .tag- rules use, so a card's icon
+    // and its label always agree. Each carries a white glyph and clears 3:1.
+    const statusColor = s => s==="live" ? "#2A7F4F" : s==="pilot" ? "#9A5A00" : s==="dev" ? "#606162" : "#8E8E8E";
     const railIcon = (sym,px,color) => '<span class="tool-ic" style="width:'+px+'px;height:'+px+'px;background:'+color+'"><svg width="'+Math.round(px*0.52)+'" height="'+Math.round(px*0.52)+'" viewBox="0 0 24 24">'+(SYM[sym]||'')+'</svg></span>';
     const chipHTML = t => {
       const open=canOpen(t), el=open?"a":"span";
@@ -385,7 +395,7 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
       grid.innerHTML=list.length?list.map(t=>{
         const links=(t.page?'<a class="lib-lnk" href="'+esc(t.page)+'">Learn more <span class="arw">&rarr;</span></a>':'')+
           (canOpen(t)?'<a class="lib-lnk" href="'+esc(t.url)+'" target="_blank" rel="noopener">Open '+esc(t.name)+' <span class="arw">&nearr;</span></a>':'');
-        return '<div class="lib-card">'+toolIcon(t.sym,40)+'<div class="lib-name">'+esc(t.name)+' '+tag(t.status)+'</div><div class="lib-cat">'+esc(t.category)+'</div><p class="lib-desc">'+esc(t.blurb)+'</p>'+
+        return '<div class="lib-card">'+toolIcon(t.sym,40,statusColor(t.status))+'<div class="lib-name">'+esc(t.name)+' '+tag(t.status)+'</div><div class="lib-cat">'+esc(t.category)+'</div><p class="lib-desc">'+esc(t.blurb)+'</p>'+
           (links?'<div class="lib-links">'+links+'</div>':'')+'</div>';
       }).join(""):'<div class="lib-empty">No tools match that filter yet.</div>';
     }
