@@ -167,6 +167,9 @@
   .founder h3 { font-weight:700; font-size:18px; letter-spacing:-0.01em; color:var(--of-ink); margin:0; }
   .founder .role { font-weight:600; font-size:13.5px; color:var(--of-act); margin:3px 0 10px; }
   .founder p { font-size:14px; line-height:1.6; color:var(--of-quiet); margin:0; }
+  .founder .f-links { display:flex; flex-wrap:wrap; gap:6px 18px; margin-top:12px; }
+  .founder .f-links a { font-weight:600; font-size:13.5px; color:var(--of-act); display:inline-flex; align-items:center; gap:5px; }
+  .founder .f-links a:hover { text-decoration:underline; }
 
   /* contact */
   .contact-card { background:var(--of-nav); border-radius:var(--of-r-lg); padding:clamp(32px,5vw,56px); color:#fff; position:relative; overflow:hidden; }
