@@ -80,6 +80,7 @@ const TOOLS = [
   { name:"Corpus",    category:"Evidence repository",     blurb:"A shared evidence store so confidence can be computed across studies, not just within one.", url:"#", status:"planned", sym:"layers", phase:0},
   { name:"Plumb",     category:"Practice health",         blurb:"A scored health check for a research practice, from intake discipline to adoption rate.", url:"#", status:"planned", sym:"plumb", phase:0},
 ];
+TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
 </script>
 
 <link rel="stylesheet" href="/site.css" />
