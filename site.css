@@ -135,6 +135,8 @@
   .lib-links { display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:auto; padding-top:14px; }
   .lib-lnk { font-weight:600; font-size:13px; color:var(--of-act); display:inline-flex; align-items:center; gap:6px; }
   .lib-lnk:hover { text-decoration:underline; }
+  button.lib-lnk { background:none; border:0; padding:0; font-family:inherit; cursor:pointer; }
+  .lib-access { margin-top:10px; font-size:13px; font-weight:600; color:var(--of-ink); background:var(--of-paper); border-radius:var(--of-r-sm); padding:6px 10px; align-self:flex-start; }
   .lib-lnk .arw { transition:transform var(--of-dur) var(--of-ease); }
   .lib-lnk:hover .arw { transform:translateX(3px); }
   .lib-card .tool-ic { width:40px; height:40px; margin-bottom:14px; } .lib-card .tool-ic svg { width:21px; height:21px; }
