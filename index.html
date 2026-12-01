@@ -59,26 +59,11 @@ const PHASES = [
 ];
 
 const TOOLS = [
-  { name:"Ledger",    category:"Impact measurement",      blurb:"Track whether research recommendations get adopted, and turn that history into a single adoption score.", url:"https://ledger.observedflow.com", status:"live",    sym:"ledger",  phase:8 },
-  { name:"Meridian",  category:"Research intelligence",   blurb:"Job-market intelligence for UX research — benchmarks, skill gaps, and tailored application materials.", url:"https://meridian.observedflow.com/pilot", status:"pilot", sym:"compass", phase:0 },
-  { name:"Sounding",  category:"AI-moderated interviews", blurb:"An AI moderator that runs research interviews and captures the conversation so the researcher can focus.", url:"https://sounding.observedflow.com", status:"pilot", sym:"sound", phase:4 },
-  { name:"WorkWright", category:"AI workflow design",      blurb:"Map a workflow as it runs today, put a time and cost on every step, and show where AI belongs before anything gets built.", url:"https://workwright.observedflow.com", status:"live", sym:"route", phase:0, page:"/workwright" },
-  { name:"Loupe",     category:"Usability evaluation",    blurb:"Structured PURE usability evaluation. Score problems by severity with a deterministic engine.", url:"https://loupe.observedflow.com", status:"live", sym:"loupe", phase:5},
-  { name:"Quorum",    category:"Sample sizing",           blurb:"A deterministic sample-size calculator for qualitative and quantitative research.", url:"#", status:"dev", sym:"pie", phase:3},
-  { name:"Gauge",     category:"Metric scoring",          blurb:"Score standardized UX metrics — SUS, UMUX-Lite, SEQ, NPS, Raw TLX — every number computed and sourced.", url:"#", status:"dev", sym:"gauge", phase:5},
-  { name:"Tempo",     category:"Task timing",             blurb:"KLM-based task timing. Predict how long a task takes from the keystroke model, not a stopwatch.", url:"#", status:"dev", sym:"clock", phase:4},
-  { name:"Atlas",     category:"Research operations",     blurb:"AI-opportunity journey mapping. Map each step of a workflow, score AI fit, and surface where to invest.", url:"#", status:"dev", sym:"nodes", phase:1},
-  { name:"Composite", category:"Persona builder",        blurb:"Build research-grounded personas from real participant data rather than assumptions.", url:"#", status:"dev", sym:"cards", phase:6},
-  { name:"Sextant",   category:"Research advisor",        blurb:"Answer the question before the study: which method fits this question, timeline, and team?", url:"#", status:"dev", sym:"sextant", phase:2},
-  { name:"Prism",     category:"RAS visualization",       blurb:"A read-only visualization of Recommendation Adoption Score data across a research portfolio.", url:"#", status:"dev", sym:"prism", phase:8},
-  { name:"Assay",     category:"Synthesis scoring",       blurb:"Score theme confidence and recommendation severity from the evidence itself.", url:"#", status:"planned", sym:"flask", phase:6},
-  { name:"Splice",    category:"Signal reconciliation",   blurb:"Reconcile interview, survey, and behavioral signals into one dataset with computed agreement scores.", url:"#", status:"planned", sym:"splice", phase:5},
-  { name:"Docket",    category:"Intake & prioritization", blurb:"Score and prioritize incoming research requests, and name the intended impact Ledger will measure.", url:"#", status:"planned", sym:"docket", phase:1},
-  { name:"Veil",      category:"PII redaction",           blurb:"Deterministic PII detection and redaction for transcripts, with an auditable record of every change.", url:"#", status:"planned", sym:"veil", phase:5},
-  { name:"Herald",    category:"Readout & distribution",  blurb:"Generate the readout from scored recommendations and publish it everywhere findings need to live.", url:"#", status:"planned", sym:"herald", phase:7},
-  { name:"Sieve",     category:"Screener scoring",        blurb:"Score screener responses against criteria and fill quotas with ranked, defensible selections.", url:"#", status:"planned", sym:"sieve", phase:3},
-  { name:"Corpus",    category:"Evidence repository",     blurb:"A shared evidence store so confidence can be computed across studies, not just within one.", url:"#", status:"planned", sym:"layers", phase:0},
-  { name:"Plumb",     category:"Practice health",         blurb:"A scored health check for a research practice, from intake discipline to adoption rate.", url:"#", status:"planned", sym:"plumb", phase:0},
+  { name:"Ledger", access:"Free to use, no sign-in",    category:"Impact measurement",      blurb:"Track whether research recommendations get adopted, and turn that history into a single adoption score.", url:"https://ledger.observedflow.com", status:"live",    sym:"ledger",  phase:8 },
+  { name:"Meridian", access:"Pilot, by invitation",  category:"Research intelligence",   blurb:"Job-market intelligence for UX research — benchmarks, skill gaps, and tailored application materials.", url:"https://meridian.observedflow.com/pilot", status:"pilot", sym:"compass", phase:0 },
+  { name:"Sounding", access:"Pilot, by invitation",  category:"AI-moderated interviews", blurb:"An AI moderator that runs research interviews and captures the conversation so the researcher can focus.", url:"https://sounding.observedflow.com", status:"pilot", sym:"sound", phase:4 },
+  { name:"WorkWright", access:"Free demo, Solo and Team plans coming", category:"AI workflow design",      blurb:"Map a workflow as it runs today, put a time and cost on every step, and show where AI belongs before anything gets built.", url:"https://workwright.observedflow.com", status:"live", sym:"route", phase:0, page:"/workwright" },
+  { name:"Loupe", access:"Free to use, no sign-in",     category:"Usability evaluation",    blurb:"Structured PURE usability evaluation. Score problems by severity with a deterministic engine.", url:"https://loupe.observedflow.com", status:"live", sym:"loupe", phase:5},
 ];
 
 // A tool with no link cannot be live or pilot. Without somewhere to send
@@ -167,11 +152,10 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
           <div class="eyebrow">The research lifecycle</div>
           <h2>Where each tool fits in the work of a study.</h2>
         </div>
-        <p class="lc-note">These are the stages researchers commonly work through, though most studies don't touch every one. Each tool sits on the stage it supports. Select a stage to see its key steps, the pains researchers feel, and where a tool can help.</p>
+        <p class="lc-note">These are the stages researchers commonly work through, though most studies don't touch every one. Each live or pilot tool sits on the stage it supports. Select a stage to see its key steps, the pains researchers feel, and where a tool can help.</p>
         <div class="lc-legend">
-          <span><i style="background:#2A7F4F"></i>Live &amp; pilot</span>
-          <span><i style="background:#1B1C1D"></i>In development</span>
-          <span><i style="background:#8E8E8E"></i>Planned</span>
+          <span><i style="background:#2A7F4F"></i>Live</span>
+          <span><i style="background:#9A5A00"></i>Pilot</span>
         </div>
         <div class="lc-scroll">
           <div class="lc-rail" id="lcRail"><span class="lc-end l"></span><span class="lc-end r"></span></div>
@@ -193,8 +177,6 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
             <button class="tab on" data-f="all">All tools</button>
             <button class="tab" data-f="live">Live</button>
             <button class="tab" data-f="pilot">Pilot</button>
-            <button class="tab" data-f="dev">In development</button>
-            <button class="tab" data-f="planned">Planned</button>
           </div>
           <label class="lib-search">
             <svg viewBox="0 0 24 24" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
@@ -393,9 +375,11 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
       const q=query.trim().toLowerCase();
       const list=TOOLS.filter(t=>(filter==="all"||t.status===filter)&&(!q||(t.name+" "+t.category+" "+t.blurb).toLowerCase().includes(q)));
       grid.innerHTML=list.length?list.map(t=>{
+        const pilot=t.status==="pilot";
         const links=(t.page?'<a class="lib-lnk" href="'+esc(t.page)+'">Learn more <span class="arw">&rarr;</span></a>':'')+
-          (canOpen(t)?'<a class="lib-lnk" href="'+esc(t.url)+'" target="_blank" rel="noopener">Open '+esc(t.name)+' <span class="arw">&nearr;</span></a>':'');
-        return '<div class="lib-card">'+toolIcon(t.sym,40,statusColor(t.status))+'<div class="lib-name">'+esc(t.name)+' '+tag(t.status)+'</div><div class="lib-cat">'+esc(t.category)+'</div><p class="lib-desc">'+esc(t.blurb)+'</p>'+
+          (pilot?'<button type="button" class="lib-lnk lib-inv" data-tool="'+esc(t.name)+'">Request an invite <span class="arw">&rarr;</span></button>':'')+
+          (canOpen(t)?'<a class="lib-lnk" href="'+esc(t.url)+'" target="_blank" rel="noopener">'+(pilot?'Invited? Open ':'Open ')+esc(t.name)+' <span class="arw">&nearr;</span></a>':'');
+        return '<div class="lib-card">'+toolIcon(t.sym,40,statusColor(t.status))+'<div class="lib-name">'+esc(t.name)+' '+tag(t.status)+'</div><div class="lib-cat">'+esc(t.category)+'</div><p class="lib-desc">'+esc(t.blurb)+'</p>'+(t.access?'<div class="lib-access">'+esc(t.access)+'</div>':'')+
           (links?'<div class="lib-links">'+links+'</div>':'')+'</div>';
       }).join(""):'<div class="lib-empty">No tools match that filter yet.</div>';
     }
@@ -410,20 +394,21 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
 
     // dialog (two modes: conversation / tool request)
     const ov=document.getElementById("ov"), need=document.getElementById("cNeed"), em=document.getElementById("cEmail"), ok=document.getElementById("cOk"), send=document.getElementById("cSend"), dlgT=document.getElementById("dlgT"), dlgSub=document.getElementById("dlgSub"), cNeedL=document.getElementById("cNeedL");
-    let mode="conversation";
-    function open(m){ mode=m; if(m==="tool"){ dlgT.textContent="Request a tool"; dlgSub.textContent="Describe a gap in the research workflow you'd like a tool to close."; cNeedL.innerHTML='What do you need? <span style="color:var(--of-bad)">*</span>'; need.placeholder="The problem or step you'd like a tool to solve..."; } else { dlgT.textContent="Request a conversation"; dlgSub.textContent="Tell us what you are trying to change. We read every note."; cNeedL.innerHTML='What are you working on? <span style="color:var(--of-bad)">*</span>'; need.placeholder="The change you're trying to make, and where you're stuck..."; } ov.hidden=false; ok.hidden=true; send.disabled=false; send.innerHTML='Send <span class="arw">&rarr;</span>'; document.body.style.overflow="hidden"; }
+    let mode="conversation", inviteTool="";
+    function open(m,tool){ mode=m; inviteTool=tool||""; if(m==="invite"){ dlgT.textContent="Request an invite to "+inviteTool; dlgSub.textContent=inviteTool+" is in pilot. Tell us a little about yourself and we'll email you if a place opens."; cNeedL.innerHTML='Your role, and what you would use it for <span style="color:var(--of-bad)">*</span>'; need.placeholder="Your role and organization, and the work you'd use "+inviteTool+" for..."; } else if(m==="tool"){ dlgT.textContent="Request a tool"; dlgSub.textContent="Describe a gap in the research workflow you'd like a tool to close."; cNeedL.innerHTML='What do you need? <span style="color:var(--of-bad)">*</span>'; need.placeholder="The problem or step you'd like a tool to solve..."; } else { dlgT.textContent="Request a conversation"; dlgSub.textContent="Tell us what you are trying to change. We read every note."; cNeedL.innerHTML='What are you working on? <span style="color:var(--of-bad)">*</span>'; need.placeholder="The change you're trying to make, and where you're stuck..."; } ov.hidden=false; ok.hidden=true; send.disabled=false; send.innerHTML='Send <span class="arw">&rarr;</span>'; document.body.style.overflow="hidden"; }
     function close(){ ov.hidden=true; document.body.style.overflow=""; }
     document.getElementById("openContact").addEventListener("click",()=>open("conversation"));
     document.getElementById("openReq").addEventListener("click",()=>open("tool"));
+    grid.addEventListener("click",e=>{const b=e.target.closest(".lib-inv"); if(b) open("invite",b.dataset.tool);});
     document.getElementById("dlgX").addEventListener("click",close);
     ov.addEventListener("click",e=>{if(e.target===ov)close();});
     document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!ov.hidden)close();});
     send.addEventListener("click",()=>{
-      if(!need.value.trim()){need.focus();return;}
+      if(!need.value.trim()){need.focus();return;} if(mode==="invite"&&!em.value.trim()){em.focus();return;}
       send.disabled=true; send.textContent="Sending...";
       const p=[98,115,117,116,101,115,99,104], d=[111,98,115,101,114,118,101,100,102,108,111,119,46,99,111,109];
       const to=String.fromCharCode(...p)+String.fromCharCode(64)+String.fromCharCode(...d);
-      const subj=mode==="tool"?"ObservedFlow — Tool request":"ObservedFlow — Request a conversation";
+      const subj=mode==="invite"?"ObservedFlow — Pilot invite request: "+inviteTool:mode==="tool"?"ObservedFlow — Tool request":"ObservedFlow — Request a conversation";
       fetch("https://formsubmit.co/ajax/"+to,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify({_subject:subj,_captcha:"false",_template:"table",message:need.value.trim(),email:em.value.trim()||"(not provided)"})})
         .then(r=>r.json()).then(()=>{ok.hidden=false; need.value=""; em.value=""; send.textContent="Sent"; setTimeout(close,2200);})
         .catch(()=>{ok.textContent="Something went wrong. Please try again."; ok.style.color="var(--of-bad)"; ok.hidden=false; send.disabled=false; send.innerHTML='Send <span class="arw">&rarr;</span>';});
