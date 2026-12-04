@@ -154,7 +154,7 @@
   .lib-req p { font-size:15px; font-weight:600; color:var(--of-quiet); margin:0 0 14px; }
 
   /* perspectives */
-  .persp-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+  .persp-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:24px; }
   .persp { background:var(--of-card); border:1px solid var(--of-rule); border-radius:var(--of-r-lg); padding:26px; box-shadow:var(--of-shadow2); display:block; transition:border-color var(--of-dur) var(--of-ease), transform var(--of-dur) var(--of-ease); }
   a.persp:hover { border-color:var(--of-act); transform:translateY(-2px); }
   .persp .kicker { font-family:var(--of-mono); font-weight:500; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--of-dim); }
