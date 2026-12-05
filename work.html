@@ -305,6 +305,15 @@
 .mm-part .mm-bar-ctl{margin-top:0}
 .mm-tcap{margin:var(--cds-gap-lg) 0 0;font-weight:var(--cds-font-weight-medium)}
 .mm-tcap + .mm-tiles{margin-top:var(--cds-gap-sm)}
+.mm-mv ul{list-style:none;margin:0;padding:0}
+.mm-mv li{padding:10px 0 12px;border-top:1px solid var(--color-border-line)}
+.mm-mv li strong{display:block;font-size:var(--cds-font-size-body)}
+.mm-mv li q{display:block;color:var(--color-fg-muted);font-style:italic;font-size:var(--cds-font-size-caption);line-height:1.45;margin:2px 0 8px}
+.mm-mv .sh{position:relative;height:8px;border-radius:4px;background:var(--color-panel);border:1px solid var(--color-border-line)}
+.mm-mv .sh i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#B05588}
+.mm-mv .sh b{position:absolute;left:33.3%;top:-4px;bottom:-4px;width:2px;background:var(--color-fg)}
+.mm-mv .st{margin:6px 0 0;font-size:var(--cds-font-size-caption);line-height:1.5;color:var(--color-fg-muted)}
+.mm-mv .st b{color:var(--color-fg)}
 </style>
 </head>
 <body>
@@ -411,8 +420,7 @@
 <div class="mm-wrap" style="background:var(--color-bg)"><div class="mm-pos dash-skeleton" id="pos-chart" data-draw="pos" data-source="position"></div></div>
 <p class="mm-note">Dot size is the number of responsibilities that name the thing. The dashed line marks an even split, where a discipline holds a third. Things named in at least 80 responsibilities, and 5 in the discipline’s postings.</p>
 <h3 class="mm-h3">What is in “Move into”</h3>
-<p class="mm-desc">This is the work in the bottom-right corner of the map. Most of it stays with people, but the discipline does less than its even third of it today, so it is room to grow. Each quote is a real responsibility from that discipline’s postings.</p>
-<div class="mm-how"><div><h4>Share</h4>How much of this work shows up in the discipline’s postings compared with the other two, at the same posting volume. 33% is an even split, so a lower number means other disciplines do more of it.</div><div><h4>Stays with people</h4>How much of the work is in “People do the work” or “People make the call,” rather than work AI can do or draft.</div><div><h4>Is a decision</h4>How much of the work is in “People make the call.”</div></div>
+<p class="mm-desc">This is the work in the bottom-right corner of the map. Most of it stays with people, but the discipline does less than its even third of it today, so it is room to grow. Each quote is a real responsibility from that discipline’s postings. The bar under it shows how much of the work the discipline does today, and the line marks an even split of 33%.</p>
 <p class="mm-note" style="margin:0 0 var(--cds-gap-md)">Words that name who the work is with rather than the work itself, such as product, design, stakeholder or designer, are left out.</p>
 <div class="mm-mv dash-skeleton" id="move-list" data-draw="moveinto" data-source="position"></div>
 </section>
@@ -986,18 +994,21 @@ dash.draw('moveinto', (el) => {
       .sort((a, b) => b.duties - a.duties).slice(0, 15);
     const box = mk('div', 'tbl'); box.appendChild(mk('h4', null, D + ': move into'));
     if (!rs.length) { box.appendChild(mk('p', 'mm-note', 'Nothing in this group.')); el.appendChild(box); return; }
-    const tb = mk('table'), th = mk('thead'), hr = mk('tr'), cg = mk('colgroup');
-    ['k', 'n', 'n', 'n'].forEach((c) => cg.appendChild(mk('col', c))); tb.appendChild(cg);
-    [['Kind of work', ''], [MM.cap(S) + '’s share', 'n'], ['Stays with people', 'n'], ['Is a decision', 'n']].forEach(([h, c]) => hr.appendChild(mk('th', c, h)));
-    th.appendChild(hr); tb.appendChild(th);
-    const body = mk('tbody');
+    const ul = mk('ul'), C = MM.cap(S);
     rs.forEach((d) => {
-      const tr = mk('tr'), td = mk('td'); td.appendChild(mk('strong', null, d.noun));
-      if (d.example) td.appendChild(mk('q', null, d.example[0].toUpperCase() + d.example.slice(1)));
-      tr.append(td, mk('td', 'n', Math.round(d.discipline_share) + '%'), mk('td', 'n', Math.round(d.people_share) + '%'), mk('td', 'n', Math.round(d.decide_share) + '%'));
-      body.appendChild(tr);
+      const li = mk('li'), sh = Math.round(d.discipline_share), pp = Math.round(d.people_share), dc = Math.round(d.decide_share);
+      li.appendChild(mk('strong', null, d.noun));
+      if (d.example) li.appendChild(mk('q', null, d.example[0].toUpperCase() + d.example.slice(1)));
+      const bar = mk('div', 'sh'), f = mk('i'), ev = mk('b');
+      f.style.width = Math.min(100, sh) + '%'; bar.append(f, ev);
+      bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', C + ' does ' + sh + '% of this work, against an even share of 33%');
+      const st = mk('p', 'st');
+      st.append(document.createTextNode(C + ' does '), mk('b', null, sh + '%'), document.createTextNode(' of this work, where an even split would be 33%. '),
+        mk('b', null, pp + '%'), document.createTextNode(' of it stays with people, and '),
+        dc > 0 ? mk('b', null, dc + '%') : document.createTextNode('none'), document.createTextNode(dc > 0 ? ' is decisions.' : ' of it is decisions.'));
+      li.append(bar, st); ul.appendChild(li);
     });
-    tb.appendChild(body); box.appendChild(tb); el.appendChild(box);
+    box.appendChild(ul); el.appendChild(box);
   });
 });
 
