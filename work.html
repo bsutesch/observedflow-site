@@ -43,6 +43,7 @@
   @media (max-width:640px) {
     .work-body .mm-hy .seam { grid-template-columns:1fr; gap:4px; padding:8px 0; }
     .work-body .mm-hy .pay { grid-template-columns:1fr auto; row-gap:4px; padding:8px 0; }
+    .work-body .mm-hy .seam2 { grid-template-columns:minmax(64px,1fr) 2fr 34px 2fr 34px; gap:6px 8px; }
     .work-body .mm-hy .pay .v { order:1; } .work-body .mm-hy .pay .plot { grid-column:1/-1; order:2; } .work-body .mm-hy .pay .vt { grid-column:1/-1; order:3; }
     .work-body #pos-chart > div { grid-template-columns:1fr !important; }
     .work-body .mm-bar-ctl { position:static; }
@@ -167,6 +168,11 @@
 .mm-hy .seam .bar{display:flex;height:18px;border-radius:4px;overflow:hidden}
 .mm-hy .seam .bar i{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:10.5px;color:#fff;font-variant-numeric:tabular-nums}
 .mm-hy .seam .pp{color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.mm-hy .seam2{display:grid;grid-template-columns:minmax(84px,160px) minmax(0,1fr) 44px minmax(0,1fr) 44px;gap:8px 12px;align-items:center;font-size:var(--cds-font-size-caption);padding:6px 0;border-top:1px solid var(--color-border-line)}
+.mm-hy .seam2.head{border-top:0;color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);padding:0 0 2px}
+.mm-hy .seam2 .trk{height:16px;border-radius:5px;background:var(--color-panel);overflow:hidden}
+.mm-hy .seam2 .trk i{display:block;height:100%;border-radius:5px}
+.mm-hy .seam2 .pn{font-variant-numeric:tabular-nums;text-align:right;color:var(--color-fg-muted)}
 .mm-hy .key{display:flex;gap:16px;flex-wrap:wrap;font-size:var(--cds-font-size-caption);margin:0 0 8px}
 .mm-hy .key span{display:inline-flex;align-items:center;gap:6px}
 .mm-hy .key i{width:10px;height:10px;border-radius:2px}
@@ -565,15 +571,20 @@ dash.draw('hybrid', (el) => {
   };
   cols('draft', '1. AI drafts each discipline’s specialist work, and the hybrid checks it', 'Work each discipline holds today that AI can do or draft. One person who knows what good looks like in all three can check it.');
   el.append(mk('h3', 'mm-h3', '2. The hybrid owns the shared middle'),
-    mk('p', 'mm-desc', 'Work that all three disciplines name and none holds more than about half of. At least half of it stays with people, so it needs someone, and today it falls between roles. Bars show each discipline’s share, adjusted for how many postings each has.'));
-  const key = mk('div', 'key');
-  Object.entries(DC).forEach(([d, c]) => { const s = mk('span'), i = mk('i'); i.style.background = c; s.append(i, mk('span', null, d)); key.appendChild(s); });
-  el.appendChild(key);
+    mk('p', 'mm-desc', 'Work all three disciplines ask for, that no single one owns, and that mostly needs a person. The first bar is how evenly the three share it: a full bar means a near-even three-way split, a short bar means one discipline does most of it. The second is how much of it stays with people rather than something AI can draft. Long bars on both sides mark the work a hybrid is best placed to take.'));
+  const head = mk('div', 'seam2 head'), hs = mk('div', null, 'Shared across the three'), hp = mk('div', null, 'Stays with people');
+  hs.style.gridColumn = 'span 2'; hp.style.gridColumn = 'span 2';
+  head.append(mk('div', null, ''), hs, hp); el.appendChild(head);
   of('seam').forEach((r) => {
-    const row = mk('div', 'seam'), bar = mk('div', 'bar');
-    [['UX Research', r.research], ['UX Design', r.design], ['Product Management', r.product]].forEach(([d, v]) => { const i = mk('i', null, v >= 12 ? v + '%' : ''); i.style.width = v + '%'; i.style.background = DC[d]; bar.appendChild(i); });
-    row.append(mk('div', null, r.label), bar, mk('div', 'pp', r.people + '% stays with people'));
-    row.addEventListener('pointermove', (ev) => t.show(ev, [r.label + ' · ' + d3.format(',')(r.duties) + ' duties', 'Research ' + r.research + '%, design ' + r.design + '%, product ' + r.product + '%', r.people + '% stays with people, ' + r.decide + '% is decisions', '“' + r.example + '”']));
+    const mx = Math.max(+r.research, +r.design, +r.product);
+    const shared = Math.round(Math.max(0, Math.min(1, 1 - ((mx / 100) - 1 / 3) / (2 / 3))) * 100);
+    const row = mk('div', 'seam2'), trk1 = mk('div', 'trk'), f1 = mk('i'), trk2 = mk('div', 'trk'), f2 = mk('i');
+    f1.style.width = shared + '%'; f1.style.background = '#3E6B8C'; trk1.appendChild(f1);
+    f2.style.width = r.people + '%'; f2.style.background = '#7E57A3'; trk2.appendChild(f2);
+    row.append(mk('div', null, r.label), trk1, mk('div', 'pn', shared + '%'), trk2, mk('div', 'pn', r.people + '%'));
+    row.addEventListener('pointermove', (ev) => t.show(ev, [r.label + ' · ' + d3.format(',')(r.duties) + ' duties',
+      'Shared ' + shared + '% — most any one discipline does is ' + mx + '% (research ' + r.research + '%, design ' + r.design + '%, product ' + r.product + '%)',
+      r.people + '% stays with people, ' + r.decide + '% is decisions', '“' + r.example + '”']));
     row.addEventListener('pointerleave', () => t.hide());
     el.appendChild(row);
   });
