@@ -88,7 +88,7 @@
 .mm-card ul{list-style:none;margin:0;padding:0}
 .mm-card li{padding:8px 0;border-top:1px solid var(--color-border-line);font-size:var(--cds-font-size-caption);line-height:1.45}
 .mm-card li strong{display:block;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
-.mm-card li q{display:block;color:var(--color-fg-muted);font-style:italic;margin:2px 0}
+.mm-card li .rn{margin:2px 0;color:var(--color-fg-muted)}
 .mm-card li .st{color:var(--color-fg-muted)}
 .mm-lines{display:grid;gap:10px;margin:0 0 var(--cds-gap-md)}
 .mm-lines div{background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:12px 14px;line-height:1.5}
@@ -169,7 +169,7 @@
 .mm-hy .col ul{list-style:none;margin:0;padding:0}
 .mm-hy .col li{padding:7px 0;border-top:1px solid var(--color-border-line);font-size:var(--cds-font-size-caption);line-height:1.45}
 .mm-hy .col li strong{display:block;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
-.mm-hy .col li q{display:block;color:var(--color-fg-muted);font-style:italic;margin:2px 0}
+.mm-hy .col li .rn{margin:2px 0;color:var(--color-fg-muted)}
 .mm-hy .col li span{color:var(--color-fg-muted)}
 .mm-hy .seam{display:grid;grid-template-columns:minmax(130px,180px) minmax(180px,1fr) minmax(90px,130px);gap:10px;align-items:center;font-size:var(--cds-font-size-caption);padding:4px 0;position:relative}
 .mm-hy .seam .bar{display:flex;height:18px;border-radius:4px;overflow:hidden}
@@ -205,7 +205,6 @@
 .mm-mv td{padding:7px 6px;border-bottom:1px solid var(--color-border-line);vertical-align:top;overflow-wrap:anywhere}
 .mm-mv td.n,.mm-mv th.n{text-align:right;font-variant-numeric:tabular-nums}
 .mm-mv td.n{white-space:nowrap}
-.mm-mv td q{display:block;color:var(--color-fg-muted);font-style:italic;margin-top:2px}
 
 .mm-hero{padding-bottom:var(--cds-gap-md)}
 .mm-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--cds-gap-md);margin-top:var(--cds-gap-lg);min-height:130px}
@@ -289,7 +288,7 @@
 .mm-ov .cd b{font-family:var(--font-anthropic-serif);font-weight:400;font-size:1.7rem;display:block;line-height:1.1}
 .mm-ov .cd strong{display:block;font-size:var(--cds-font-size-body);margin:2px 0}
 .mm-ov .cd span{color:var(--color-fg-muted);display:block}
-.mm-ov .cd q{display:block;font-style:italic;margin-top:6px}
+.mm-ov .cd .rn{margin:6px 0 0}
 .mm-bd{min-height:260px;display:grid;gap:14px}
 .mm-bd .rw{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr);gap:14px;align-items:center}
 @media (max-width:640px){.mm-bd .rw{grid-template-columns:1fr;gap:4px}}
@@ -324,7 +323,7 @@
 .mm-role ul{list-style:none;margin:0;padding:0}
 .mm-role li{padding:7px 0;border-top:1px solid var(--color-border-line);font-size:var(--cds-font-size-caption);line-height:1.45}
 .mm-role li strong{display:block;font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium)}
-.mm-role li q{display:block;color:var(--color-fg-muted);font-style:italic;margin:2px 0}
+.mm-role li .rn{margin:2px 0;color:var(--color-fg-muted)}
 .mm-role li span{color:var(--color-fg-muted);display:block}
 .mm-skills{margin:6px 0 0;padding-left:20px;max-width:90ch}
 .mm-skills li{margin:0 0 6px;line-height:1.5}
@@ -453,25 +452,25 @@
 <p class="mm-desc">The strongest version of the hybrid starts from research, because research is the discipline AI changes most. Half of its responsibilities are work AI can draft, which frees the time, and employers already blur the line, since about one research posting in five reads like a design or product posting. This role keeps research’s spine, borrows the design and product work that serves it, and hands the drafting to AI. It runs the evidence end to end, from the first interview to the roadmap vote. Every quote is a real responsibility from the postings.</p>
 <div class="mm-role">
 <div class="rc"><h4>Kept from research</h4><ul>
-<li><strong>Hands-on fieldwork</strong><q>Moderate interviews and focus groups</q><span>The sessions stay with the person. AI preps the guides and takes the notes.</span></li>
-<li><strong>Research direction</strong><q>Define research roadmaps and influence build decisions</q><span>52% of research strategy work is decisions, and it goes with about 10% higher pay in research postings.</span></li>
-<li><strong>Recommendations</strong><q>Develop insights and recommendations from research findings</q><span>The lead owns what the evidence says and stands behind it.</span></li>
+<li><strong>Hands-on fieldwork</strong><p class="rn">Moderate interviews and focus groups</p><span>The sessions stay with the person. AI preps the guides and takes the notes.</span></li>
+<li><strong>Research direction</strong><p class="rn">Define research roadmaps and influence build decisions</p><span>52% of research strategy work is decisions, and it goes with about 10% higher pay in research postings.</span></li>
+<li><strong>Recommendations</strong><p class="rn">Develop insights and recommendations from research findings</p><span>The lead owns what the evidence says and stands behind it.</span></li>
 </ul></div>
 <div class="rc"><h4>Added from design</h4><ul>
-<li><strong>Workshops</strong><q>Facilitate workshops with stakeholders</q><span>78% of workshop work stays with people, and most of it sits in design today.</span></li>
-<li><strong>Quick prototypes</strong><q>Prototype concepts quickly, including in code</q><span>Enough prototyping to make a finding testable before a team commits. AI writes the first pass.</span></li>
+<li><strong>Workshops</strong><p class="rn">Facilitate workshops with stakeholders</p><span>78% of workshop work stays with people, and most of it sits in design today.</span></li>
+<li><strong>Quick prototypes</strong><p class="rn">Prototype concepts quickly, including in code</p><span>Enough prototyping to make a finding testable before a team commits. AI writes the first pass.</span></li>
 <li><strong>Left with designers</strong><span>Design’s craft and design strategy. Research postings that ask for design strategy lean about 6% lower pay.</span></li>
 </ul></div>
 <div class="rc"><h4>Added from product</h4><ul>
-<li><strong>A seat in roadmap decisions</strong><q>Prioritize product roadmap</q><span>85% of roadmap work stays with people and 61% is decisions, yet research holds about 6% of it today.</span></li>
-<li><strong>Success measures</strong><q>Define success metrics and be accountable for them</q><span>Define the measure, then let AI track it.</span></li>
-<li><strong>Experiments</strong><q>Run quantitative experiments and A/B tests</q><span>Experiments go with about 4.5% higher pay across the three disciplines.</span></li>
+<li><strong>A seat in roadmap decisions</strong><p class="rn">Prioritize product roadmap</p><span>85% of roadmap work stays with people and 61% is decisions, yet research holds about 6% of it today.</span></li>
+<li><strong>Success measures</strong><p class="rn">Define success metrics and be accountable for them</p><span>Define the measure, then let AI track it.</span></li>
+<li><strong>Experiments</strong><p class="rn">Run quantitative experiments and A/B tests</p><span>Experiments go with about 4.5% higher pay across the three disciplines.</span></li>
 <li><strong>Left with product</strong><span>The final product calls. 71% of product vision responsibilities are decisions product owns.</span></li>
 </ul></div>
 <div class="rc"><h4>Handed to AI, checked by the lead</h4><ul>
-<li><strong>Analysis and synthesis drafts</strong><q>Synthesize research findings</q></li>
-<li><strong>Behavior and survey analysis</strong><q>Analyze user behavior</q></li>
-<li><strong>Logistics and tracking</strong><q>Manage participant recruitment logistics</q><span>About half of research responsibilities are work of this kind. The lead owns the quality of every draft.</span></li>
+<li><strong>Analysis and synthesis drafts</strong><p class="rn">Synthesize research findings</p></li>
+<li><strong>Behavior and survey analysis</strong><p class="rn">Analyze user behavior</p></li>
+<li><strong>Logistics and tracking</strong><p class="rn">Manage participant recruitment logistics</p><span>About half of research responsibilities are work of this kind. The lead owns the quality of every draft.</span></li>
 </ul></div>
 </div>
 <h3 class="mm-h3">The skills that carry it</h3>
@@ -751,7 +750,7 @@ dash.draw('overall', (el) => {
     const e = ex.find((x) => x.group === r.group), cd = mk('div', 'cd'); cd.style.borderTopColor = c;
     const b = mk('b', null, r.share + '%'); b.style.color = c;
     cd.append(b, mk('strong', null, MM.QL[r.group]), mk('span', null, MM.f(r.duties) + ' responsibilities. ' + MM.QD[r.group]));
-    const cq = MM.CARD[r.group] || (e && e.duty); if (cq) cd.appendChild(mk('q', null, cq));
+    const cq = MM.CARD[r.group] || (e && e.duty); if (cq) cd.appendChild(mk('p', 'rn', cq));
     cards.appendChild(cd);
   });
   el.append(big, cards);
@@ -802,7 +801,7 @@ dash.draw('story', (el) => {
       const c = MM.AC[m.label] || '#8A8F98', card = mk('div', 'mm-card'); card.style.borderLeftColor = c;
       const a = mk('p', 'act', m.label); a.style.color = c;
       const ul = mk('ul');
-      items.filter((x) => x.action === m.label).forEach((x) => { const li = mk('li'); li.append(mk('strong', null, x.label), mk('q', null, x.example), mk('span', 'st', x.stat)); ul.appendChild(li); });
+      items.filter((x) => x.action === m.label).forEach((x) => { const li = mk('li'); li.append(mk('strong', null, x.label), mk('p', 'rn', x.example), mk('span', 'st', x.stat)); ul.appendChild(li); });
       card.append(a, mk('p', 'chg', m.text), ul); cards.appendChild(card);
     });
     el.appendChild(cards);
@@ -857,7 +856,7 @@ dash.draw('hybrid', (el) => {
     Object.keys(DC).forEach((d) => {
       const c = mk('div', 'col'); c.style.borderTopColor = DC[d]; c.appendChild(mk('h4', null, 'From ' + d));
       const ul = mk('ul');
-      of(kind).filter((r) => r.discipline === d).forEach((r) => { const li = mk('li'); li.append(mk('strong', null, r.label), mk('q', null, r.example), mk('span', null, r.stat)); ul.appendChild(li); });
+      of(kind).filter((r) => r.discipline === d).forEach((r) => { const li = mk('li'); li.append(mk('strong', null, r.label), mk('p', 'rn', r.example), mk('span', null, r.stat)); ul.appendChild(li); });
       c.appendChild(ul); wrap.appendChild(c);
     });
     el.appendChild(wrap);
@@ -877,7 +876,7 @@ dash.draw('hybrid', (el) => {
     row.append(mk('div', null, r.label), trk1, mk('div', 'pn', shared + '%'), trk2, mk('div', 'pn', r.people + '%'));
     row.addEventListener('pointermove', (ev) => t.show(ev, [r.label + ' · ' + d3.format(',')(r.duties) + ' responsibilities',
       'Shared ' + shared + '%. The most any one discipline does is ' + mx + '% (research ' + r.research + '%, design ' + r.design + '%, product ' + r.product + '%)',
-      r.people + '% stays with people, ' + r.decide + '% is decisions', '“' + r.example + '”']));
+      r.people + '% stays with people, ' + r.decide + '% is decisions', r.example]));
     row.addEventListener('pointerleave', () => t.hide());
     el.appendChild(row);
   });
@@ -1031,7 +1030,7 @@ dash.draw('map', (el) => {
   node.filter((d) => d.data.kind === 'noun')
     .on('pointermove', (ev, d) => t.show(ev, [d.data.name + ' · worked on by ' + d.data.r.verb,
       d3.format(',')(+d.data.r.noun_duties) + ' responsibilities, ' + d.data.r.noun_share + '% of this action’s responsibilities',
-      d.data.r.example ? '“' + d.data.r.example + '”' : 'No short example']))
+      d.data.r.example || 'No short example']))
     .on('pointerleave', () => t.hide());
 });
 
