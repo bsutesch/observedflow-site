@@ -28,7 +28,7 @@
   .work-body .mm { max-width:none; }
   .work-body .mm-h2 { font-weight:800; letter-spacing:-0.01em; }
   .work-body .mm-story .head, .work-body .mm-hy .lead { font-weight:500; }
-  .work-body .mm-bar-ctl { top:60px; background:var(--of-bg); }
+  .work-body .mm-bar-ctl { top:70px; background:#FFFFFF; }
   .work-body .mm-short { background:#FFFFFF; }
   .work-body section[id], .work-body details[id] { scroll-margin-top:170px; }
   .work-body .mm-foot a { color:var(--of-act); }
@@ -59,7 +59,7 @@
 .mm-gloss div{border:1px solid var(--color-border-line);border-top:4px solid;border-radius:var(--cds-radius);padding:10px 12px;font-size:var(--cds-font-size-caption);line-height:1.5;color:var(--color-fg-muted)}
 .mm-gloss strong{display:block;color:var(--color-fg);font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin-bottom:2px}
 .mm-gloss em{font-style:normal;color:var(--color-fg)}
-.mm-bar-ctl{position:sticky;top:0;z-index:6;background:var(--color-bg);margin-top:var(--cds-gap-lg);padding:10px 0 12px;border-bottom:1px solid var(--color-border-line);display:flex;flex-direction:column;gap:8px}
+.mm-bar-ctl{position:sticky;top:0;z-index:6;background:var(--color-bg);margin-top:var(--cds-gap-lg);padding:12px 16px;border:1px solid var(--color-border-line);border-left:5px solid #C27C0E;border-radius:var(--cds-radius);box-shadow:0 2px 10px rgba(16,24,40,.07);display:flex;flex-direction:column;gap:8px}
 .mm-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .mm-ctl .lbl{font-size:var(--cds-font-size-caption);letter-spacing:.06em;text-transform:uppercase;color:var(--color-fg-muted);min-width:68px}
 .mm-ctl button{font:inherit;font-size:13px;font-weight:600;padding:7px 14px;min-height:36px;border-radius:9999px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);cursor:pointer;display:inline-flex;align-items:center;gap:7px}
@@ -302,7 +302,7 @@
 .mm-bd .key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:var(--cds-font-size-caption)}
 .mm-bd .key span{display:inline-flex;align-items:center;gap:6px}
 .mm-bd .key i{width:10px;height:10px;border-radius:50%}
-.mm-part .mm-bar-ctl{margin-top:0}
+.mm-part .mm-bar-ctl{margin:0 0 var(--cds-gap-lg)}
 .mm-tcap{margin:var(--cds-gap-lg) 0 0;font-weight:var(--cds-font-weight-medium)}
 .mm-tcap + .mm-tiles{margin-top:var(--cds-gap-sm)}
 .mm-mv ul{list-style:none;margin:0;padding:0}
@@ -329,6 +329,7 @@
 .mm-skills{margin:6px 0 0;padding-left:20px;max-width:90ch}
 .mm-skills li{margin:0 0 6px;line-height:1.5}
 .mm-caution{margin-top:var(--cds-gap-md);border-left:4px solid var(--color-fg);padding:10px 14px;background:var(--color-bg);border-radius:6px;line-height:1.55;max-width:90ch}
+.mm-bar-ctl .ctl-h{margin:0 0 2px;font-size:var(--cds-font-size-caption);letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:#8A5300}
 </style>
 </head>
 <body>
@@ -411,7 +412,11 @@
 <div class="mm-bd dash-skeleton" id="bydisc" data-draw="bydisc" data-source="method"></div>
 </section>
 
+<section class="mm-part" id="change">
+<div class="mm-ph"><span class="pn">4</span><div><h2 class="mm-h2" data-draw="shorth"></h2><p class="mm-desc">What the findings mean in practice: the work to hand to AI, the work to keep, and the work to move into. Pick a discipline in the buttons below for its four changes.</p></div></div>
+<aside class="mm-why2" aria-label="Why this matters"><p class="wt">Why this matters</p><ul><li>The work AI can draft is where time comes back. Taking that time well means owning the quality of what AI produces.</li><li>Each discipline’s opening is work that stays with people but that it does less than its share of today. Roadmaps are the clearest case. 85% of roadmap work stays with people and 61% of it is decisions, yet research and design each do only about 5% of it, while product does 90%.</li></ul></aside>
 <div class="mm-bar-ctl" id="controls">
+<p class="ctl-h">These buttons filter everything below <span aria-hidden="true">↓</span></p>
 <div class="mm-ctl" role="group" aria-label="Discipline">
 <span class="lbl">Discipline</span>
 <button type="button" class="mm-v" data-view="All three" aria-pressed="true">All three</button>
@@ -427,12 +432,7 @@
 <button type="button" class="mm-qb" data-q="Judgment and relationships" aria-pressed="false"><i style="background:#6F67C9"></i>People do the work</button>
 <button type="button" class="mm-qb" data-q="Decisions people own" aria-pressed="false"><i style="background:#B05588"></i>People make the call</button>
 </div>
-<p class="mm-note" style="margin:0">Everything from here down follows these buttons.</p>
 </div>
-
-<section class="mm-part" id="change">
-<div class="mm-ph"><span class="pn">4</span><div><h2 class="mm-h2" data-draw="shorth"></h2><p class="mm-desc">What the findings mean in practice: the work to hand to AI, the work to keep, and the work to move into. Pick a discipline above for its four changes.</p></div></div>
-<aside class="mm-why2" aria-label="Why this matters"><p class="wt">Why this matters</p><ul><li>The work AI can draft is where time comes back. Taking that time well means owning the quality of what AI produces.</li><li>Each discipline’s opening is work that stays with people but that it does less than its share of today. Roadmaps are the clearest case. 85% of roadmap work stays with people and 61% of it is decisions, yet research and design each do only about 5% of it, while product does 90%.</li></ul></aside>
 <div class="mm-story dash-skeleton" id="story" data-draw="story" data-source="story" aria-live="polite"></div>
 <h3 class="mm-h3" id="map" data-draw="posh"></h3>
 <div class="mm-how"><div><h4>What it shows</h4>Each dot is a kind of work. It is placed by how much of that work stays with people, and by how much of it this discipline holds compared with the other two. The four changes come from the four corners.</div><div><h4>How to read it</h4>Further right, more of the work stays with people. Higher up, more of it belongs to this discipline. Top left is work to hand to AI, top right is work to keep, bottom right is work to move into, and bottom left is work to support.</div></div>
