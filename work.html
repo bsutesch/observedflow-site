@@ -210,7 +210,7 @@
 .mm-hero{padding-bottom:var(--cds-gap-md)}
 .mm-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--cds-gap-md);margin-top:var(--cds-gap-lg);min-height:130px}
 .mm-tile{border-radius:14px;padding:18px 20px;color:#fff}
-.mm-tile b{display:block;font-family:var(--font-anthropic-serif);font-weight:400;font-size:3rem;line-height:1}
+.mm-tile b{display:block;font-family:var(--font-anthropic-serif);font-weight:400;font-size:2.6rem;line-height:1}
 .mm-tile strong{display:block;font-size:1.02rem;margin:8px 0 2px}
 .mm-tile span{font-size:var(--cds-font-size-caption);line-height:1.45;opacity:.92;display:block}
 .mm-toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--cds-gap-lg)}
@@ -303,6 +303,8 @@
 .mm-bd .key span{display:inline-flex;align-items:center;gap:6px}
 .mm-bd .key i{width:10px;height:10px;border-radius:50%}
 .mm-part .mm-bar-ctl{margin-top:0}
+.mm-tcap{margin:var(--cds-gap-lg) 0 0;font-weight:var(--cds-font-weight-medium)}
+.mm-tcap + .mm-tiles{margin-top:var(--cds-gap-sm)}
 </style>
 </head>
 <body>
@@ -341,6 +343,7 @@
 <div class="mm">
 <header class="mm-hero">
 
+<p class="mm-tcap">Every responsibility lands in one of four groups.</p>
 <div class="mm-tiles dash-skeleton" id="tiles" data-draw="tiles" data-source="method"></div>
 <nav class="mm-toc" aria-label="On this page">
 <a href="#did"><b>1</b>What we did</a><a href="#judged"><b>2</b>How a responsibility is judged</a><a href="#found"><b>3</b>What we found</a><a href="#change"><b>4</b>What should change</a><a href="#hybrid"><b>5</b>A hybrid role</a><a href="#explore"><b>6</b>Explore the data</a>
@@ -542,7 +545,8 @@ window.MM = {
   view: 'All three', quad: '', all: false, open: new Set(), q: '', ex: 1,
   Q: [['AI can do it','#0B6E69'],['People check and steer AI','#2E86DE'],['Judgment and relationships','#6F67C9'],['Decisions people own','#B05588']],
   QL: {'AI can do it': 'AI can do it', 'People check and steer AI': 'AI drafts, people check', 'Judgment and relationships': 'People do the work', 'Decisions people own': 'People make the call'},
-  QD: {'AI can do it': 'Routine work AI can carry, with a person spot-checking.', 'People check and steer AI': 'AI makes the first version and a person steers and checks it.', 'Judgment and relationships': 'Leading, designing and partnering that only goes well with a skilled person doing it.', 'Decisions people own': 'Decisions someone owns and answers for.'},
+  QD: {'AI can do it': 'Routine work AI can carry while a person checks the result.', 'People check and steer AI': 'AI makes the first version, and a person steers it and owns the result.', 'Judgment and relationships': 'Work that only goes well with a skilled person doing it.', 'Decisions people own': 'Decisions someone owns and answers for.'},
+  QT: {'AI can do it': 'Routine work AI can carry while a person checks the result, such as tracking metrics or recruiting participants.', 'People check and steer AI': 'AI makes the first version, and a person steers it and owns the result, such as writing user stories or analyzing data.', 'Judgment and relationships': 'Work that only goes well with a skilled person doing it, such as mentoring, designing or partnering with engineering.', 'Decisions people own': 'Decisions someone owns and answers for, such as setting the roadmap, prioritizing work or hiring.'},
   color(q){ const f = this.Q.find((x) => x[0] === q); return f ? f[1] : 'var(--cds-chart-muted)'; },
   tip(el){
     const t = document.createElement('div'); t.className = 'mm-tip'; t.hidden = true; el.appendChild(t);
@@ -594,13 +598,14 @@ document.querySelectorAll('#mm-q').forEach((i) => i.addEventListener('input', ()
 
 dash.draw('tiles', (el) => {
   const d = MM.ready(el, 'method'); if (!d) return;
-  const g = MM.groups(d[0], 'All three'), mk = MM.mk, r0 = (x) => Math.round(x);
-  [[r0(g[0].share) + '%', 'AI can do it', 'of responsibilities are routine work AI can carry, with a person spot-checking.', '#0B6E69'],
-   [r0(g[1].share) + '%', 'AI drafts, people check', 'of responsibilities are work where AI makes the first version and a person steers it.', '#1F6FC2'],
-   [r0(g[2].share + g[3].share) + '%', 'Stays with people', 'of responsibilities are work people do or decisions they own.', '#5A52B5']].forEach(([n, t, s, c]) => {
-    const tile = mk('div', 'mm-tile'); tile.style.background = c; tile.append(mk('b', null, n), mk('strong', null, t), mk('span', null, s)); el.appendChild(tile);
+  const mk = MM.mk, TC = ['#0B6E69', '#1F6FC2', '#5A52B5', '#9C4677'];
+  MM.groups(d[0], 'All three').forEach((r, i) => {
+    const tile = mk('div', 'mm-tile'); tile.style.background = TC[i];
+    tile.append(mk('b', null, (+r.share).toFixed(1) + '%'), mk('strong', null, MM.QL[r.group]), mk('span', null, MM.QT[r.group]));
+    el.appendChild(tile);
   });
 });
+
 
 dash.draw('steps', (el) => {
   const d = MM.ready(el, 'method'); if (!d) return;
