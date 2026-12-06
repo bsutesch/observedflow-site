@@ -628,7 +628,7 @@ window.MM = {
     const t = document.createElement('div'); t.className = 'mm-tip'; t.hidden = true; el.appendChild(t);
     return {
       show(ev, lines){
-        t.replaceChildren(...lines.map((s) => { const d = document.createElement('div'); d.textContent = s; return d; }));
+        t.replaceChildren(...lines.map((s) => { const d = document.createElement('div'); d.textContent = s ? s[0].toUpperCase() + s.slice(1) : s; return d; }));
         t.hidden = false;
         const r = el.getBoundingClientRect(); let x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 14;
         if (x + t.offsetWidth > el.clientWidth) x = Math.max(0, ev.clientX - r.left - t.offsetWidth - 14);
@@ -840,7 +840,7 @@ dash.draw('heat', (el) => {
   MM.Q.forEach(([qn, c]) => { const h = add('hd' + (MM.quad === qn ? ' sel' : '')); const i = MM.mk('i'); i.style.background = c; h.append(i, MM.mk('span', null, MM.QL[qn])); });
   add('hd', 'Total').style.justifyContent = 'flex-end';
   rows.forEach((e) => {
-    add('nm', e.thing);
+    add('nm', MM.cap(e.thing));
     MM.Q.forEach(([qn, c], i) => {
       const p = e.sh[i], cell = add('c' + (MM.quad && MM.quad !== qn ? ' dim' : ''), p >= 0.5 ? Math.round(p) + '%' : ''), a = Math.min(1, p / 70);
       cell.style.background = p > 0 ? d3.color(c).copy({opacity: 0.08 + 0.92 * a}).formatRgb() : 'var(--color-panel)';
@@ -946,7 +946,7 @@ dash.draw('ptable', (el) => {
       const sy = mk('div', 'sy', r.symbol); sy.style.color = c;
       const sb = mk('div', 'sb'), tot = (+r.ai) + (+r.steer) + (+r.judge) + (+r.decide) || 1;
       [[r.ai, MM.Q[0][1]], [r.steer, MM.Q[1][1]], [r.judge, MM.Q[2][1]], [r.decide, MM.Q[3][1]]].forEach(([v, col]) => { const i = mk('i'); i.style.width = (100 * v / tot) + '%'; i.style.background = col; sb.appendChild(i); });
-      tl.append(mk('div', 'n', d3.format(',')(r.duties)), sy, mk('div', 'vb', r.verb), sb);
+      tl.append(mk('div', 'n', d3.format(',')(r.duties)), sy, mk('div', 'vb', MM.cap(r.verb)), sb);
       tl.tabIndex = 0;
       const pct = (v) => Math.round(100 * v / tot) + '%';
       const lines = [(r.examples ? r.examples.split(' | ')[0] : r.verb),
@@ -1023,7 +1023,7 @@ dash.draw('map', (el) => {
   const label = node.append('text').attr('dy', '0.32em').attr('x', 9)
     .attr('class', (d) => d.data.kind === 'quad' ? 'q' : d.data.hit || (q && d.data.kind === 'verb' && d.data.name.includes(q)) ? 'hit' : null)
     .style('fill', (d) => d.data.kind === 'quad' || d.data.hit ? MM.color(d.data.quadrant) : null);
-  label.append('tspan').text((d) => d.data.name);
+  label.append('tspan').text((d) => MM.cap(d.data.name));
   label.filter((d) => d.data.kind === 'verb' || d.data.kind === 'noun').append('tspan').attr('class', 'cnt').attr('dx', 5)
     .text((d) => d3.format(',')(d.data.kind === 'verb' ? d.data.v.n : +d.data.r.noun_duties));
   node.filter((d) => d.data.kind === 'quad' || d.data.kind === 'root').each(function () {
@@ -1063,7 +1063,7 @@ dash.draw('moveinto', (el) => {
     const ul = mk('ul'), C = MM.cap(S);
     rs.forEach((d) => {
       const li = mk('li'), sh = Math.round(d.discipline_share), pp = Math.round(d.people_share), dc = Math.round(d.decide_share);
-      li.appendChild(mk('strong', null, d.noun));
+      li.appendChild(mk('strong', null, MM.cap(d.noun)));
       if (d.includes) li.appendChild(mk('p', 'inc', 'Also counts ' + d.includes));
       if (d.example) li.appendChild(mk('p', 'rn', d.example[0].toUpperCase() + d.example.slice(1)));
       const bar = mk('div', 'sh'), f = mk('i'), ev = mk('b');
@@ -1156,7 +1156,7 @@ dash.draw('pos', (el) => {
         if (boxes.some((o) => hit(b, o))) continue;
         if (dots.some(([px, py, pr, pd]) => pd !== d && hit(b, [px - pr, py - pr, px + pr, py + pr]))) continue;
         boxes.push(b);
-        lab.append('text').attr('x', cx + dx).attr('y', cy + 4).attr('text-anchor', anchor).text(d.noun);
+        lab.append('text').attr('x', cx + dx).attr('y', cy + 4).attr('text-anchor', anchor).text(MM.cap(d.noun));
         break;
       }
     });
