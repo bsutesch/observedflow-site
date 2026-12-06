@@ -219,7 +219,8 @@
 .mm-tile b{display:block;font-family:var(--font-anthropic-serif);font-weight:400;font-size:2.6rem;line-height:1}
 .mm-tile strong{display:block;font-size:1.02rem;margin:8px 0 2px}
 .mm-tile span{font-size:var(--cds-font-size-caption);line-height:1.45;opacity:.92;display:block}
-.mm-toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--cds-gap-lg)}
+.mm-toch{margin:var(--cds-gap-lg) 0 8px;font-size:var(--cds-font-size-caption);letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--color-fg-muted)}
+.mm-toc{display:flex;flex-wrap:wrap;gap:8px}
 .mm-toc a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;text-decoration:none;color:var(--color-fg);border:1px solid var(--color-border-line);border-radius:9999px;padding:6px 14px 6px 6px;background:var(--color-bg)}
 .mm-toc a b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--color-fg);color:var(--color-bg);font-size:12px}
 .mm-part{margin-top:var(--cds-gap-xl);padding-top:var(--cds-pad-lg);border-top:1px solid var(--color-border-line)}
@@ -392,6 +393,7 @@
 .mm-hy .shift{grid-template-columns:1fr}.mm-hy .shift .arrow{transform:rotate(90deg);height:36px}.mm-hy .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 /* Executive summary */
+.mm-exec{margin-top:var(--cds-gap-xl);padding-top:var(--cds-pad-lg);border-top:1px solid var(--color-border-line)}
 .mm-exec .ex-k{margin:0;font-size:var(--cds-font-size-caption);letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--color-fg-muted)}
 .mm-exec .ex-h{margin:.25em 0 .3em;font-family:var(--font-anthropic-serif);font-weight:500;font-size:1.9rem;line-height:1.2;max-width:34ch}
 .mm-exec .ex-sub{margin:0 0 var(--cds-gap-md);color:var(--color-fg-muted);max-width:80ch}
@@ -443,14 +445,7 @@
 <div class="mm">
 <header class="mm-hero">
 
-<p class="mm-tcap">Every responsibility lands in one of four groups.</p>
-<div class="mm-tiles dash-skeleton" id="tiles" data-draw="tiles" data-source="method"></div>
-<nav class="mm-toc" aria-label="On this page">
-<a href="#did"><b>1</b>What we did</a><a href="#judged"><b>2</b>How a responsibility is judged</a><a href="#found"><b>3</b>What we found</a><a href="#change"><b>4</b>What should change</a><a href="#hybrid"><b>5</b>A hybrid role</a><a href="#explore"><b>6</b>Explore the data</a>
-</nav>
-</header>
-
-<section class="mm-part mm-exec" id="exec" aria-label="Executive summary">
+<section class="mm-exec" id="exec" aria-label="Executive summary">
 <p class="ex-k">Executive summary</p>
 <h2 class="ex-h">AI redraws who makes the first draft. People keep the judgment and the decisions.</h2>
 <p class="ex-sub">Five findings from 45,154 responsibilities in 9,884 job postings for UX research, UX design and product management, June to December 2026.</p>
@@ -462,6 +457,15 @@
 <article class="ex-card" style="--ac:#1F2328"><b>1 in 5</b><h3>The disciplines are blurring into a hybrid</h3><p>One research posting in five already reads like a design or product posting. One person who directs AI can follow the evidence from the first interview to the roadmap decision. Part 5 builds that role from the data.</p></article>
 </div>
 </section>
+
+<p class="mm-tcap">Every responsibility lands in one of four groups.</p>
+<div class="mm-tiles dash-skeleton" id="tiles" data-draw="tiles" data-source="method"></div>
+<p class="mm-toch" id="toc-h">The six parts of this page. Jump to any one.</p>
+<nav class="mm-toc" aria-labelledby="toc-h">
+<a href="#did"><b>1</b>What we did</a><a href="#judged"><b>2</b>How a responsibility is judged</a><a href="#found"><b>3</b>What we found</a><a href="#change"><b>4</b>What should change</a><a href="#hybrid"><b>5</b>A hybrid role</a><a href="#explore"><b>6</b>Explore the data</a>
+</nav>
+</header>
+
 
 <section class="mm-part" id="did">
 <div class="mm-ph"><span class="pn">1</span><div><h2 class="mm-h2">What we did</h2><p class="mm-desc">Five steps, run the same way on every posting.</p></div></div>
