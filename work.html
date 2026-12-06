@@ -341,6 +341,13 @@
 .mm-mv .mv-more{margin-top:10px;font:inherit;font-size:13px;font-weight:600;padding:7px 14px;min-height:36px;border-radius:9999px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);cursor:pointer}
 .mm-mv .mv-more:hover{background:var(--color-panel)}
 .mm-ov .cd .rn .exl{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--color-fg-muted);font-weight:600}
+.mm-ov .barwrap,.mm-bd .barwrap{position:relative;padding-top:17px}
+.mm-ov .olab,.mm-bd .olab{position:absolute;top:0;font-size:11px;font-weight:700;white-space:nowrap;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+.mm-ov .olab.l0,.mm-bd .olab.l0{left:0;transform:none}
+.mm-ov .olab.l1,.mm-bd .olab.l1{right:0;transform:none}
+.mm-ov .olab::after,.mm-bd .olab::after{content:'';position:absolute;left:50%;top:14px;width:1px;height:4px;background:currentColor}
+.mm-ov .olab.l0::after,.mm-bd .olab.l0::after{left:6px}
+.mm-ov .olab.l1::after,.mm-bd .olab.l1::after{left:auto;right:6px}
 </style>
 </head>
 <body>
@@ -656,6 +663,13 @@ MM.ready = (el, ...names) => {
   return gs.every((g) => g.status === 'ok') ? gs.map((g) => g.data) : null;
 };
 MM.CARD = {'Judgment and relationships': 'Mentor junior designers', 'Decisions people own': 'Prioritize product roadmap'};
+// a segment too narrow to hold its number gets it above the bar, on a short stem
+MM.overLabel = (mk, share, start, color) => {
+  const mid = start + share / 2, lab = mk('span', 'olab', (+share).toFixed(1) + '%');
+  lab.style.color = color;
+  if (mid < 6) lab.classList.add('l0'); else if (mid > 94) lab.classList.add('l1'); else lab.style.left = mid + '%';
+  return lab;
+};
 MM.mvAll = new Set();
 MM.groups = (rows, view) => rows.filter((r) => r.kind === 'group' && r.view === view).sort((a, b) => a.order - b.order);
 
@@ -754,17 +768,20 @@ dash.draw('amount', (el) => {
 dash.draw('overall', (el) => {
   const d = MM.ready(el, 'method'); if (!d) return;
   const g = MM.groups(d[0], 'All three'), mk = MM.mk, ex = d[0].filter((r) => r.kind === 'example');
-  const big = mk('div', 'big'), cards = mk('div', 'cards');
+  const big = mk('div', 'big'), cards = mk('div', 'cards'), bw = mk('div', 'barwrap');
   big.setAttribute('role', 'img'); big.setAttribute('aria-label', g.map((r) => MM.QL[r.group] + ' ' + r.share + '%').join(', '));
+  let cum = 0; const minSh = el.clientWidth < 700 ? 13 : 4;
   g.forEach((r, i) => {
-    const c = MM.Q[i][1], seg = mk('div', null, r.share >= 6 ? Math.round(r.share) + '%' : ''); seg.style.width = r.share + '%'; seg.style.background = c; big.appendChild(seg);
+    const c = MM.Q[i][1], wide = r.share >= minSh, seg = mk('div', null, wide ? Math.round(r.share) + '%' : ''); seg.style.width = r.share + '%'; seg.style.background = c; big.appendChild(seg);
+    if (!wide) bw.appendChild(MM.overLabel(mk, r.share, cum, c));
+    cum += r.share;
     const e = ex.find((x) => x.group === r.group), cd = mk('div', 'cd'); cd.style.borderTopColor = c;
     const b = mk('b', null, r.share + '%'); b.style.color = c;
     cd.append(b, mk('strong', null, MM.QL[r.group]), mk('span', null, MM.f(r.duties) + ' responsibilities. ' + MM.QD[r.group]));
     const cq = MM.CARD[r.group] || (e && e.duty); if (cq) { const ex1 = mk('p', 'rn'); ex1.append(mk('span', 'exl', 'Example'), document.createTextNode(cq)); cd.appendChild(ex1); }
     cards.appendChild(cd);
   });
-  el.append(big, cards);
+  bw.appendChild(big); el.append(bw, cards);
 });
 
 dash.draw('bydisc', (el) => {
@@ -772,18 +789,25 @@ dash.draw('bydisc', (el) => {
   const mk = MM.mk, key = mk('div', 'key');
   MM.Q.forEach(([qn, c]) => { const s = mk('span'), i = mk('i'); i.style.background = c; s.append(i, mk('span', null, MM.QL[qn])); key.appendChild(s); });
   el.appendChild(key);
+  const minSh = el.clientWidth < 700 ? 13 : 4;
   const take = {
     'UX Research': (g) => ['Most work AI can draft. ', g[1].share + '% of research responsibilities are work AI can draft, the highest of the three, and only ' + g[3].share + '% are decisions.'],
     'UX Design': (g) => ['Most work people do. ', g[2].share + '% of design responsibilities are work people do, the highest of the three.'],
     'Product Management': (g) => ['Most decisions. ', g[3].share + '% of product responsibilities are decisions people own, about ' + Math.round(g[3].share / MM.groups(d[0], 'UX Research')[3].share) + ' times research.']
   };
   ['UX Research', 'UX Design', 'Product Management'].forEach((v) => {
-    const g = MM.groups(d[0], v), row = mk('div', 'rw'), l = mk('div'), r = mk('div'), bar = mk('div', 'bar');
+    const g = MM.groups(d[0], v), row = mk('div', 'rw'), l = mk('div'), r = mk('div'), bar = mk('div', 'bar'), bw = mk('div', 'barwrap');
+    let cum = 0;
     l.append(mk('strong', null, v), mk('span', 'sub', MM.f(d3.sum(g, (x) => x.duties)) + ' responsibilities'));
     bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', v + ': ' + g.map((x) => MM.QL[x.group] + ' ' + x.share + '%').join(', '));
-    g.forEach((x, i) => { const seg = mk('div', null, x.share >= 5 ? Math.round(x.share) + '%' : ''); seg.style.width = x.share + '%'; seg.style.background = MM.Q[i][1]; seg.title = MM.QL[x.group] + ' ' + x.share + '%'; bar.appendChild(seg); });
+    g.forEach((x, i) => {
+      const wide = x.share >= minSh, seg = mk('div', null, wide ? Math.round(x.share) + '%' : '');
+      seg.style.width = x.share + '%'; seg.style.background = MM.Q[i][1]; seg.title = MM.QL[x.group] + ' ' + x.share + '%'; bar.appendChild(seg);
+      if (!wide) bw.appendChild(MM.overLabel(mk, x.share, cum, MM.Q[i][1]));
+      cum += x.share;
+    });
     const t = take[v](g), tk = mk('div', 'take'); tk.append(mk('b', null, t[0]), document.createTextNode(t[1]));
-    r.append(bar, tk); row.append(l, r); el.appendChild(row);
+    bw.appendChild(bar); r.append(bw, tk); row.append(l, r); el.appendChild(row);
   });
 });
 
