@@ -400,6 +400,21 @@
 @media (max-width:640px){.mm-hy .mid{grid-template-columns:1fr auto}.mm-hy .mid .trk{grid-column:1/-1;order:3}.mm-hy .mid.head div:nth-child(2){display:none}
 .mm-hy .ct,.mm-hy .tiles,.mm-hy .cbars,.mm-hy .pz,.mm-hy .leave{margin-left:0}.mm-part .chh h3{font-size:1.25rem}.mm-hy .pz{padding:16px 14px 14px}.mm-hy .pz .nm{font-size:1.5rem}
 .mm-hy .shift{grid-template-columns:1fr}.mm-hy .shift .arrow{transform:rotate(90deg);height:36px}.mm-hy .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Executive summary */
+.mm-exec .ex-k{margin:0;font-size:var(--cds-font-size-caption);letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--color-fg-muted)}
+.mm-exec .ex-h{margin:.25em 0 .3em;font-family:var(--font-anthropic-serif);font-weight:500;font-size:1.9rem;line-height:1.2;max-width:34ch}
+.mm-exec .ex-sub{margin:0 0 var(--cds-gap-md);color:var(--color-fg-muted);max-width:80ch}
+.ex-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cds-gap-md)}
+.ex-card{background:var(--color-bg);border:1px solid var(--color-border-line);border-top:4px solid var(--ac,var(--color-fg));border-radius:var(--cds-radius);padding:16px 18px 14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.ex-card b{display:block;font-family:var(--font-anthropic-serif);font-weight:500;font-size:2.6rem;line-height:1;color:var(--ac,var(--color-fg));font-variant-numeric:tabular-nums}
+.ex-card h3{margin:6px 0 4px;font-size:1.05rem}
+.ex-card p{margin:0;font-size:var(--cds-font-size-caption);line-height:1.55;color:var(--color-fg-muted)}
+.ex-card.lead{grid-column:1/-1;display:flex;gap:22px;align-items:center}
+.ex-card.lead b{font-size:3.4rem;flex:none}
+.ex-card.lead h3{margin-top:0;font-size:1.15rem}
+.ex-card.lead p{font-size:var(--cds-font-size-body);max-width:88ch}
+@media (max-width:760px){.ex-grid{grid-template-columns:1fr}.ex-card.lead{flex-direction:column;align-items:flex-start;gap:6px}.ex-card.lead b{font-size:2.8rem}.mm-exec .ex-h{font-size:1.45rem}}
 </style>
 </head>
 <body>
@@ -444,6 +459,19 @@
 <a href="#did"><b>1</b>What we did</a><a href="#judged"><b>2</b>How a responsibility is judged</a><a href="#found"><b>3</b>What we found</a><a href="#change"><b>4</b>What should change</a><a href="#hybrid"><b>5</b>A hybrid role</a><a href="#explore"><b>6</b>Explore the data</a>
 </nav>
 </header>
+
+<section class="mm-part mm-exec" id="exec" aria-label="Executive summary">
+<p class="ex-k">Executive summary</p>
+<h2 class="ex-h">AI redraws who makes the first draft. People keep the judgment and the decisions.</h2>
+<p class="ex-sub">Five findings from 45,154 responsibilities in 9,884 job postings for UX research, UX design and product management, June to December 2026.</p>
+<div class="ex-grid">
+<article class="ex-card lead" style="--ac:#2E86DE"><b>36.8%</b><div><h3>The shift is the first draft, not the job</h3><p>AI can carry only 2.1% of responsibilities on its own, and that work is upkeep. The big block is the 36.8% AI drafts while a person checks and answers for it. The capacity question is who reviews AI&rsquo;s work, not who AI replaces.</p></div></article>
+<article class="ex-card" style="--ac:#C46A1C"><b>53%</b><h3>Research feels it first</h3><p>More than half of research responsibilities are work AI can draft, against 38% in product and 31% in design. Research teams get time back soonest and need a plan for where it goes.</p></article>
+<article class="ex-card" style="--ac:#B05588"><b>1 in 10</b><h3>Decisions stay scarce, and product holds them</h3><p>10.5% of responsibilities are decisions someone answers for. They are 19% of product&rsquo;s work, 5% of research&rsquo;s and 6% of design&rsquo;s. Moving research and design closer to decisions is the clearest opening.</p></article>
+<article class="ex-card" style="--ac:#0B6E69"><b>+6.3%</b><h3>Pay already points the way</h3><p>AI product work goes with 6.3% higher pay, the only clear premium in more than one discipline. Strategy pays more in each discipline, and execution craft such as wireframes leans lower.</p></article>
+<article class="ex-card" style="--ac:#1F2328"><b>1 in 5</b><h3>The disciplines are blurring into a hybrid</h3><p>One research posting in five already reads like a design or product posting. One person who directs AI can follow the evidence from the first interview to the roadmap decision. Part 5 builds that role from the data.</p></article>
+</div>
+</section>
 
 <section class="mm-part" id="did">
 <div class="mm-ph"><span class="pn">1</span><div><h2 class="mm-h2">What we did</h2><p class="mm-desc">Five steps, run the same way on every posting.</p></div></div>
