@@ -473,6 +473,9 @@
 .mm-mk .pp{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .mm-mk .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 32px;max-width:none}
 .mm-mk .chh{margin-top:var(--cds-gap-lg)}
+
+.mm-ov .big div.sm{font-size:12px;font-weight:700;font-family:var(--font-anthropic-sans)}
+.mm-bd .bar div.sm{font-size:10px}
 </style>
 </head>
 <body>
@@ -810,6 +813,20 @@ MM.ready = (el, ...names) => {
 };
 MM.CARD = {'Judgment and relationships': 'Mentor junior designers', 'Decisions people own': 'Prioritize product roadmap'};
 // a segment too narrow to hold its number gets it above the bar, on a short stem
+// a label belongs inside its segment when it fits there; the segment shrinks one step before the label moves out
+MM.fitSegs = (bar) => {
+  const c = MM.ctx || (MM.ctx = document.createElement('canvas').getContext('2d')), out = [];
+  Array.prototype.forEach.call(bar.children, (seg, i) => {
+    const txt = seg.textContent; if (!txt) return;
+    const room = seg.getBoundingClientRect().width - 4;
+    const fits = () => { const cs = getComputedStyle(seg); c.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily; return c.measureText(txt).width <= room; };
+    if (fits()) return;
+    seg.classList.add('sm');
+    if (fits()) return;
+    seg.classList.remove('sm'); seg.textContent = ''; out.push(i);
+  });
+  return out;
+};
 MM.overLabel = (mk, share, start, color) => {
   const mid = start + share / 2, lab = mk('span', 'olab', Math.round(share) + '%');
   lab.style.color = color;
@@ -902,11 +919,10 @@ dash.draw('overall', (el) => {
   const g = MM.groups(d[0], 'All three'), mk = MM.mk, ex = d[0].filter((r) => r.kind === 'example');
   const big = mk('div', 'big'), cards = mk('div', 'cards'), bw = mk('div', 'barwrap');
   big.setAttribute('role', 'img'); big.setAttribute('aria-label', g.map((r) => MM.QL[r.group] + ' ' + r.share + '%').join(', '));
-  let cum = 0; const minSh = el.clientWidth < 700 ? 13 : 4;
+  let cum = 0; const starts = [];
   g.forEach((r, i) => {
-    const c = MM.Q[i][1], wide = r.share >= minSh, seg = mk('div', null, wide ? Math.round(r.share) + '%' : ''); seg.style.width = r.share + '%'; seg.style.background = c; big.appendChild(seg);
-    if (!wide) bw.appendChild(MM.overLabel(mk, r.share, cum, c));
-    cum += r.share;
+    const c = MM.Q[i][1], seg = mk('div', null, Math.round(r.share) + '%'); seg.style.width = r.share + '%'; seg.style.background = c; big.appendChild(seg);
+    starts.push(cum); cum += r.share;
     const e = ex.find((x) => x.group === r.group), cd = mk('div', 'cd'); cd.style.borderTopColor = c;
     const b = mk('b', null, r.share + '%'); b.style.color = c;
     cd.append(b, mk('strong', null, MM.QL[r.group]), mk('span', null, MM.f(r.duties) + ' responsibilities. ' + MM.QD[r.group]));
@@ -914,6 +930,7 @@ dash.draw('overall', (el) => {
     cards.appendChild(cd);
   });
   bw.appendChild(big); el.append(bw, cards);
+  MM.fitSegs(big).forEach((i) => bw.appendChild(MM.overLabel(mk, g[i].share, starts[i], MM.Q[i][1])));
 });
 
 dash.draw('bydisc', (el) => {
@@ -921,7 +938,6 @@ dash.draw('bydisc', (el) => {
   const mk = MM.mk, key = mk('div', 'key');
   MM.Q.forEach(([qn, c]) => { const s = mk('span'), i = mk('i'); i.style.background = c; s.append(i, mk('span', null, MM.QL[qn])); key.appendChild(s); });
   el.appendChild(key);
-  const minSh = el.clientWidth < 700 ? 13 : 4;
   const take = {
     'UX Research': (g) => ['Most work AI can draft. ', g[1].share + '% of research responsibilities are work AI can draft, the highest of the three, and only ' + g[3].share + '% are decisions.'],
     'UX Design': (g) => ['Most work people do. ', g[2].share + '% of design responsibilities are work people do, the highest of the three.'],
@@ -929,17 +945,17 @@ dash.draw('bydisc', (el) => {
   };
   ['UX Research', 'UX Design', 'Product Management'].forEach((v) => {
     const g = MM.groups(d[0], v), row = mk('div', 'rw'), l = mk('div'), r = mk('div'), bar = mk('div', 'bar'), bw = mk('div', 'barwrap');
-    let cum = 0;
+    let cum = 0; const starts = [];
     l.append(mk('strong', null, v), mk('span', 'sub', MM.f(d3.sum(g, (x) => x.duties)) + ' responsibilities'));
     bar.setAttribute('role', 'img'); bar.setAttribute('aria-label', v + ': ' + g.map((x) => MM.QL[x.group] + ' ' + x.share + '%').join(', '));
     g.forEach((x, i) => {
-      const wide = x.share >= minSh, seg = mk('div', null, wide ? Math.round(x.share) + '%' : '');
+      const seg = mk('div', null, Math.round(x.share) + '%');
       seg.style.width = x.share + '%'; seg.style.background = MM.Q[i][1]; seg.title = MM.QL[x.group] + ' ' + x.share + '%'; bar.appendChild(seg);
-      if (!wide) bw.appendChild(MM.overLabel(mk, x.share, cum, MM.Q[i][1]));
-      cum += x.share;
+      starts.push(cum); cum += x.share;
     });
     const t = take[v](g), tk = mk('div', 'take'); tk.append(mk('b', null, t[0]), document.createTextNode(t[1]));
     bw.appendChild(bar); r.append(bw, tk); row.append(l, r); el.appendChild(row);
+    MM.fitSegs(bar).forEach((i) => bw.appendChild(MM.overLabel(mk, g[i].share, starts[i], MM.Q[i][1])));
   });
 });
 
@@ -990,9 +1006,10 @@ dash.draw('heat', (el) => {
   MM.Q.forEach(([qn, c]) => { const h = add('hd' + (MM.quad === qn ? ' sel' : '')); const i = MM.mk('i'); i.style.background = c; h.append(i, MM.mk('span', null, MM.QL[qn])); });
   add('hd', 'Total').style.justifyContent = 'flex-end';
   rows.forEach((e) => {
-    const nm = add('nm', MM.cap(e.thing));
-    nm.addEventListener('pointermove', (ev) => t.show(ev, [MM.cap(e.thing) + ' \u00b7 ' + MM.f(e.duties) + ' responsibilities',
-      'Most often: ' + e.verbs].concat((e.examples || '').split(' | ').filter(Boolean))));
+    const nm = add('nm', MM.cap(e.thing)), exs = (e.examples || '').split(' | ').filter(Boolean);
+    nm.addEventListener('pointermove', (ev) => t.show(ev, [exs[0] || MM.cap(e.thing),
+      MM.cap(e.thing) + ' \u00b7 ' + MM.f(e.duties) + ' responsibilities',
+      'Most often: ' + e.verbs].concat(exs.slice(1))));
     nm.addEventListener('pointerleave', () => t.hide());
     MM.Q.forEach(([qn, c], i) => {
       const p = e.sh[i], cell = add('c' + (MM.quad && MM.quad !== qn ? ' dim' : ''), p >= 0.5 ? Math.round(p) + '%' : ''), a = Math.min(1, p / 70);
