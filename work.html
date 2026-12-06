@@ -476,6 +476,19 @@
 
 .mm-ov .big div.sm{font-size:12px;font-weight:700;font-family:var(--font-anthropic-sans)}
 .mm-bd .bar div.sm{font-size:10px}
+
+.mm-pt .splits{border-top:1px solid var(--color-border-line);padding-top:var(--cds-gap-md)}
+.mm-pt .sh3{margin:0 0 4px;font-size:var(--cds-font-size-body);font-weight:700}
+.mm-pt .splits .cap{margin:0 0 12px;max-width:80ch;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.5}
+.mm-pt .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.mm-pt .scard{border:1px solid var(--color-border-line);border-left:4px solid;border-radius:var(--cds-radius);padding:10px 12px;background:var(--color-bg)}
+.mm-pt .sx1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.mm-pt .sx1 b{font-size:var(--cds-font-size-body)}
+.mm-pt .sx1 span{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.mm-pt .sbar{display:flex;height:6px;border-radius:3px;overflow:hidden;margin:8px 0}
+.mm-pt .sbar i{display:block;height:100%}
+.mm-pt .sl div{font-size:var(--cds-font-size-caption);line-height:1.45;font-variant-numeric:tabular-nums}
+.mm-pt .sex{margin:6px 0 0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.4}
 </style>
 </head>
 <body>
@@ -1421,6 +1434,43 @@ dash.draw('ptable', (el) => {
   a.append(panel(MM.Q[0][0], MM.Q[0][1]), panel(MM.Q[1][0], MM.Q[1][1]));
   b.append(panel(MM.Q[2][0], MM.Q[2][1]), panel(MM.Q[3][0], MM.Q[3][1]));
   el.append(a, b);
+  // actions whose responsibilities do not agree: the dashed tiles, drawn out with their real split
+  const sp = rows.filter((r) => r.purity < 60).sort((a, b) => b.duties - a.duties);
+  if (sp.length) {
+    const K = ['ai', 'steer', 'judge', 'decide'];
+    const share = (r) => K.map((k, i) => ({i: i, p: 100 * (+r[k]) / (+r.duties)})).sort((a, b) => b.p - a.p);
+    const band = mk('div', 'splits');
+    const pairs = {};
+    sp.forEach((r) => { const s = share(r), key = [s[0].i, s[1].i].sort().join('-'); pairs[key] = (pairs[key] || 0) + 1; });
+    const top = Object.keys(pairs).sort((a, b) => pairs[b] - pairs[a])[0], most = pairs[top];
+    const WORD = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven'];
+    let note = sp.length + ' of the ' + rows.length + ' actions here have no group above 60%, so each one carries a dashed edge above.';
+    if (most > 1) {
+      const ab = top.split('-').map((i) => MM.QL[MM.Q[+i][0]]);
+      note += ' ' + (WORD[most] || most) + ' of them split between ' + ab[0] + ' and ' + ab[1] + ', where what the action works on decides the group.';
+    }
+    band.append(mk('h4', 'sh3', 'Actions that belong to two groups'), mk('p', 'cap', note));
+    const grid = mk('div', 'sgrid');
+    sp.forEach((r) => {
+      const s = share(r), card = mk('div', 'scard');
+      card.style.borderLeftColor = MM.Q[s[0].i][1];
+      const hd = mk('div', 'sx1');
+      hd.append(mk('b', null, r.verb), mk('span', null, MM.f(r.duties)));
+      const bar = mk('div', 'sbar');
+      K.forEach((k, i) => { const seg = mk('i'); seg.style.width = (100 * (+r[k]) / (+r.duties)) + '%'; seg.style.background = MM.Q[i][1]; bar.appendChild(seg); });
+      bar.setAttribute('role', 'img');
+      bar.setAttribute('aria-label', s.map((x) => MM.QL[MM.Q[x.i][0]] + ' ' + Math.round(x.p) + '%').join(', '));
+      const lines = mk('div', 'sl');
+      s.slice(0, 2).forEach((x) => lines.appendChild(mk('div', null, MM.QL[MM.Q[x.i][0]] + ' ' + Math.round(x.p) + '%')));
+      card.append(hd, bar, lines);
+      const ex = (r.examples || '').split(' | ').filter(Boolean)[0];
+      if (ex) card.appendChild(mk('p', 'sex', ex));
+      grid.appendChild(card);
+    });
+    band.appendChild(grid);
+    el.appendChild(band);
+  }
+
 });
 
 dash.draw('map', (el) => {
