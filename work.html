@@ -329,7 +329,7 @@
 .mm-skills li{margin:0 0 6px;line-height:1.5}
 .mm-caution{margin-top:var(--cds-gap-md);border-left:4px solid var(--color-fg);padding:10px 14px;background:var(--color-bg);border-radius:6px;line-height:1.55;max-width:90ch}
 .mm-bar-ctl .ctl-h{margin:0 0 2px;font-size:var(--cds-font-size-caption);letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:#8A5300}
-.mm-pos .mm-tip div:first-child{font-weight:700}
+.mm-tip div:first-child{font-weight:700}
 </style>
 </head>
 <body>
@@ -874,9 +874,10 @@ dash.draw('hybrid', (el) => {
     f1.style.width = shared + '%'; f1.style.background = '#3E6B8C'; trk1.appendChild(f1);
     f2.style.width = r.people + '%'; f2.style.background = '#7E57A3'; trk2.appendChild(f2);
     row.append(mk('div', null, r.label), trk1, mk('div', 'pn', shared + '%'), trk2, mk('div', 'pn', r.people + '%'));
-    row.addEventListener('pointermove', (ev) => t.show(ev, [r.label + ' · ' + d3.format(',')(r.duties) + ' responsibilities',
+    row.addEventListener('pointermove', (ev) => t.show(ev, [r.example || r.label,
+      r.label + ' · ' + d3.format(',')(r.duties) + ' responsibilities',
       'Shared ' + shared + '%. The most any one discipline does is ' + mx + '% (research ' + r.research + '%, design ' + r.design + '%, product ' + r.product + '%)',
-      r.people + '% stays with people, ' + r.decide + '% is decisions', r.example]));
+      r.people + '% stays with people, ' + r.decide + '% is decisions']));
     row.addEventListener('pointerleave', () => t.hide());
     el.appendChild(row);
   });
@@ -934,9 +935,10 @@ dash.draw('ptable', (el) => {
       tl.append(mk('div', 'n', d3.format(',')(r.duties)), sy, mk('div', 'vb', r.verb), sb);
       tl.tabIndex = 0;
       const pct = (v) => Math.round(100 * v / tot) + '%';
-      const lines = [r.verb + ' · ' + MM.QL[qn], d3.format(',')(r.duties) + ' responsibilities, ' + r.purity + '% of them in this group' + (r.purity < 60 ? ', so it spans groups' : ''),
+      const lines = [(r.examples ? r.examples.split(' | ')[0] : r.verb),
+        r.verb + ' · ' + MM.QL[qn], d3.format(',')(r.duties) + ' responsibilities, ' + r.purity + '% of them in this group' + (r.purity < 60 ? ', so it spans groups' : ''),
         'Split: AI can do ' + pct(r.ai) + ', drafts ' + pct(r.steer) + ', people do ' + pct(r.judge) + ', call ' + pct(r.decide),
-        'AI can do about ' + r.ai_later + '% of this work as AI use matures'].concat(r.examples ? ['For example: ' + r.examples.split(' | ').join('; ')] : []);
+        'AI can do about ' + r.ai_later + '% of this work as AI use matures'];
       tl.setAttribute('aria-label', lines.join('. '));
       tl.addEventListener('pointermove', (ev) => t.show(ev, lines));
       tl.addEventListener('pointerleave', () => t.hide());
@@ -1025,9 +1027,9 @@ dash.draw('map', (el) => {
     .on('pointermove', (ev, d) => t.show(ev, [d.data.name + ' · ' + MM.QL[d.data.quadrant], d3.format(',')(d.data.v.n) + ' responsibilities · AI can do ' + d.data.v.ai + '% as AI use matures', d.data.open ? 'Select to close' : 'Select to open the ' + d.data.v.nouns.length + ' things it works on']))
     .on('pointerleave', () => t.hide());
   node.filter((d) => d.data.kind === 'noun')
-    .on('pointermove', (ev, d) => t.show(ev, [d.data.name + ' · worked on by ' + d.data.r.verb,
-      d3.format(',')(+d.data.r.noun_duties) + ' responsibilities, ' + d.data.r.noun_share + '% of this action’s responsibilities',
-      d.data.r.example || 'No short example']))
+    .on('pointermove', (ev, d) => t.show(ev, (d.data.r.example ? [d.data.r.example] : []).concat([
+      d.data.name + ' · worked on by ' + d.data.r.verb,
+      d3.format(',')(+d.data.r.noun_duties) + ' responsibilities, ' + d.data.r.noun_share + '% of this action’s responsibilities'])))
     .on('pointerleave', () => t.hide());
 });
 
