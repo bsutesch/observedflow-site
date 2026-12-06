@@ -901,10 +901,7 @@ dash.draw('hybrid', (el) => {
       const tag = r.verdict + (MM.view === 'All three' && r.disciplines_up > 0 ? ' · higher in ' + r.disciplines_up + ' of 3' : '');
       row.append(lab, plot, mk('div', 'v', sg(r.pay_pct)), mk('div', 'vt', tag));
       row.addEventListener('pointermove', (ev) => t.show(ev, [r.responsibility + ' · ' + MM.QL[r.group] + ' (' + r.group_share + '% of its responsibilities)',
-        'Pay ' + sg(r.pay_pct) + ', 90% interval ' + r.pay_lo + '% to ' + r.pay_hi + '%',
-        'Held up in ' + r.lasso_share + '% of 300 reruns on random halves of the postings',
-        'In ' + r.share + '% of these postings, ' + f0(r.with_salary) + ' of them with a salary',
-        'Clearly higher pay in ' + r.disciplines_up + ' of the 3 disciplines, clearly lower in ' + r.disciplines_down]));
+        'Pay ' + sg(r.pay_pct) + ', 90% interval ' + r.pay_lo + '% to ' + r.pay_hi + '%']));
       row.addEventListener('pointerleave', () => t.hide());
       el.appendChild(row);
     });
