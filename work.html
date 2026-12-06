@@ -521,10 +521,10 @@
 <h2 class="ex-h">Research changes most of the three disciplines. Most of that change is AI writing the first draft, while judgment and decisions stay with people.</h2>
 <p class="ex-sub">Five findings from 45,154 responsibilities in 9,884 job postings for UX research, UX design and product management, June to December 2026.</p>
 <div class="ex-grid">
-<article class="ex-card lead" style="--ac:#2E86DE"><b>36.8%</b><div><h3>Most of AI&rsquo;s share is drafting work</h3><p>AI can carry only 2.1% of responsibilities on its own, and most of that is upkeep. The far bigger block is the 36.8% AI can draft while a person checks it and answers for it, so the scarce skill becomes reviewing AI&rsquo;s work well.</p></div></article>
+<article class="ex-card lead" style="--ac:#2E86DE"><b>37%</b><div><h3>Most of AI&rsquo;s share is drafting work</h3><p>AI can carry only 2% of responsibilities on its own, and most of that is upkeep. The far bigger block is the 37% AI can draft while a person checks it and answers for it, so the scarce skill becomes reviewing AI&rsquo;s work well.</p></div></article>
 <article class="ex-card" style="--ac:#C46A1C"><b>53%</b><h3>Research changes most</h3><p>More than half of research responsibilities are work AI can draft, against 38% in product and 31% in design, so research teams get time back soonest and need a plan for where it goes.</p></article>
-<article class="ex-card" style="--ac:#B05588"><b>1 in 10</b><h3>Decisions stay scarce, and product holds them</h3><p>10.5% of responsibilities are decisions someone answers for. They are 19% of product&rsquo;s work, 5% of research&rsquo;s and 6% of design&rsquo;s. Moving research and design closer to decisions is the clearest opening.</p></article>
-<article class="ex-card" style="--ac:#0B6E69"><b>+6.3%</b><h3>Pay favors strategy and AI product work</h3><p>AI product work goes with 6.3% higher pay, the only clear premium in more than one discipline. Strategy pays more in each discipline, and execution craft such as wireframes leans lower.</p></article>
+<article class="ex-card" style="--ac:#B05588"><b>1 in 10</b><h3>Decisions stay scarce, and product holds them</h3><p>10% of responsibilities are decisions someone answers for. They are 19% of product&rsquo;s work, 5% of research&rsquo;s and 6% of design&rsquo;s. Moving research and design closer to decisions is the clearest opening.</p></article>
+<article class="ex-card" style="--ac:#0B6E69"><b>+6%</b><h3>Pay favors strategy and AI product work</h3><p>AI product work goes with 6% higher pay, the only clear premium in more than one discipline. Strategy pays more in each discipline, and execution craft such as wireframes leans lower.</p></article>
 <article class="ex-card" style="--ac:#1F2328"><b>1 in 5</b><h3>The three disciplines are starting to blur</h3><p>One research posting in five already reads like a design or product posting, and one person who directs AI can follow the evidence from the first interview to the roadmap decision. Part 5 describes that role, the Product Insight Lead.</p></article>
 </div>
 </section>
@@ -786,6 +786,15 @@ window.MM = {
 };
 MM.mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 MM.f = d3.format(',');
+// the four group shares as whole numbers that still add to 100
+MM.pcs = (vals) => {
+  const n = vals.map((v) => +v || 0), fl = n.map(Math.floor), out = fl.slice();
+  let left = Math.round(n.reduce((a, b) => a + b, 0)) - fl.reduce((a, b) => a + b, 0);
+  const rem = (i) => Math.round((n[i] - fl[i]) * 1e6) / 1e6;
+  n.map((v, i) => i).sort((a, b) => rem(b) - rem(a) || n[b] - n[a] || a - b)
+    .forEach((i) => { if (left > 0) { out[i] += 1; left -= 1; } });
+  return out;
+};
 MM.disc = () => MM.view === 'All three' ? 'UX Research' : MM.view;
 MM.short = {'UX Research': 'research', 'UX Design': 'design', 'Product Management': 'product'};
 MM.others = {'UX Research': 'design and product', 'UX Design': 'research and product', 'Product Management': 'research and design'};
@@ -802,7 +811,7 @@ MM.ready = (el, ...names) => {
 MM.CARD = {'Judgment and relationships': 'Mentor junior designers', 'Decisions people own': 'Prioritize product roadmap'};
 // a segment too narrow to hold its number gets it above the bar, on a short stem
 MM.overLabel = (mk, share, start, color) => {
-  const mid = start + share / 2, lab = mk('span', 'olab', (+share).toFixed(1) + '%');
+  const mid = start + share / 2, lab = mk('span', 'olab', Math.round(share) + '%');
   lab.style.color = color;
   if (mid < 6) lab.classList.add('l0'); else if (mid > 94) lab.classList.add('l1'); else lab.style.left = mid + '%';
   return lab;
@@ -828,9 +837,10 @@ document.querySelectorAll('#mm-q').forEach((i) => i.addEventListener('input', ()
 dash.draw('tiles', (el) => {
   const d = MM.ready(el, 'method'); if (!d) return;
   const mk = MM.mk, TC = ['#0B6E69', '#1F6FC2', '#5A52B5', '#9C4677'];
-  MM.groups(d[0], 'All three').forEach((r, i) => {
+  const gt = MM.groups(d[0], 'All three'), pct = MM.pcs(gt.map((r) => r.share));
+  gt.forEach((r, i) => {
     const tile = mk('div', 'mm-tile'); tile.style.background = TC[i];
-    tile.append(mk('b', null, (+r.share).toFixed(1) + '%'), mk('strong', null, MM.QL[r.group]), mk('span', null, MM.QT[r.group]));
+    tile.append(mk('b', null, pct[i] + '%'), mk('strong', null, MM.QL[r.group]), mk('span', null, MM.QT[r.group]));
     el.appendChild(tile);
   });
 });
