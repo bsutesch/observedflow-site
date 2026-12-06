@@ -341,9 +341,10 @@
 /* Part 5: one argument in five steps, the persona at step 3, the evidence folded underneath */
 .mm-hy .ch{margin:0 0 var(--cds-gap-lg);padding-top:var(--cds-gap-md);border-top:1px solid var(--color-border-line)}
 .mm-hy .ch:first-child{border-top:0;padding-top:0}
-.mm-hy .chh{display:flex;gap:12px;align-items:flex-start;margin:0 0 6px}
-.mm-hy .chh .cn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--color-fg);color:var(--color-bg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;margin-top:2px}
-.mm-hy .chh h3{margin:0;font-family:var(--font-anthropic-serif);font-size:1.5rem;line-height:1.25;font-weight:500;max-width:36ch}
+.mm-part .chh{display:flex;gap:12px;align-items:flex-start;margin:0 0 6px}
+.mm-part > .chh{margin-top:var(--cds-gap-lg)}
+.mm-part .chh .cn{flex:none;width:30px;height:30px;border-radius:50%;background:var(--color-fg);color:var(--color-bg);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;margin-top:2px}
+.mm-part .chh h3{margin:0;font-family:var(--font-anthropic-serif);font-size:1.5rem;line-height:1.25;font-weight:500;max-width:36ch}
 .mm-hy .ct{margin:0 0 var(--cds-gap-md) 42px;max-width:78ch;line-height:1.6}
 .mm-hy .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 0 42px;max-width:860px}
 .mm-hy .ch .tile{background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:12px 14px}
@@ -397,7 +398,7 @@
 .mm-hy .mid.sep{display:block;border-top:2px solid var(--color-border-line);margin-top:8px;padding-top:10px;color:var(--color-fg-muted);font-weight:600}
 .mm-hy .mid.con .nm{color:var(--color-fg-muted)}
 @media (max-width:640px){.mm-hy .mid{grid-template-columns:1fr auto}.mm-hy .mid .trk{grid-column:1/-1;order:3}.mm-hy .mid.head div:nth-child(2){display:none}
-.mm-hy .ct,.mm-hy .tiles,.mm-hy .cbars,.mm-hy .pz,.mm-hy .leave{margin-left:0}.mm-hy .chh h3{font-size:1.25rem}.mm-hy .pz{padding:16px 14px 14px}.mm-hy .pz .nm{font-size:1.5rem}
+.mm-hy .ct,.mm-hy .tiles,.mm-hy .cbars,.mm-hy .pz,.mm-hy .leave{margin-left:0}.mm-part .chh h3{font-size:1.25rem}.mm-hy .pz{padding:16px 14px 14px}.mm-hy .pz .nm{font-size:1.5rem}
 .mm-hy .shift{grid-template-columns:1fr}.mm-hy .shift .arrow{transform:rotate(90deg);height:36px}.mm-hy .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
@@ -453,7 +454,7 @@
 <section class="mm-part" id="judged">
 <div class="mm-ph"><span class="pn">2</span><div><h2 class="mm-h2">How each responsibility is judged</h2><p class="mm-desc">The WorkWright engine takes four readings of every responsibility. Those readings say how well AI fits the work, and three questions then place it in one of four groups.</p></div></div>
 <aside class="mm-why2" aria-label="Why this matters"><p class="wt">Why this matters</p><ul><li>The group depends on the work, not the job title. The same action can land in different groups depending on what it acts on and whether someone answers for it.</li><li>No group is handed to AI completely. Even in “AI can do it,” a person still does about half the work as AI use matures.</li><li>The engine reads the action, not the research method, so it cannot tell an interview from a survey. That is why this page keeps hands-on fieldwork out of the work to hand to AI.</li></ul></aside>
-<h3 class="mm-h3">The four readings</h3>
+<h3 class="mm-h3">Four readings tell the engine what the work is</h3>
 <div class="mm-reads">
 <div><span class="ic">1</span><strong>The kind of action</strong>Is the action repetitive, mixed or judgment work? Tracking is repetitive. Writing is mixed. Mentoring is judgment.</div>
 <div><span class="ic">2</span><strong>The stage of the work</strong>Is it gathering, reviewing, doing or deciding? Deciding weighs more than gathering.</div>
@@ -463,10 +464,10 @@
 <h3 class="mm-h3">See it on real responsibilities</h3>
 <p class="mm-desc">Pick a responsibility from the postings to see how it was read and where it landed.</p>
 <div class="mm-ex dash-skeleton" id="example" data-draw="example" data-source="method"></div>
-<h3 class="mm-h3">From reading to group</h3>
-<p class="mm-desc">Three questions, asked in order, place every responsibility. The percentages are the share of all responsibilities that end up in each group.</p>
+<h3 class="mm-h3">Three questions place each responsibility in a group</h3>
+<p class="mm-desc">Asked in order, each question either places the responsibility or passes it on. The percentages are the share of all responsibilities that end up in each group.</p>
 <div class="mm-path dash-skeleton" id="path" data-draw="path" data-source="method"></div>
-<h3 class="mm-h3">What each group means for AI</h3>
+<h3 class="mm-h3">The group sets how much AI can do</h3>
 <p class="mm-desc">How much of the work in each group AI can do, now and as AI use matures. The engine sets these estimates by how well AI fits the work. “People do the work” mixes several levels, so its bars are averages. Even in the first group, a person still does about half.</p>
 <div class="mm-amt dash-skeleton" id="amount" data-draw="amount" data-source="method"></div>
 </section>
@@ -474,7 +475,8 @@
 <section class="mm-part" id="found">
 <div class="mm-ph"><span class="pn">3</span><div><h2 class="mm-h2">What we found</h2><p class="mm-desc">How the 45,154 responsibilities split across the four groups, first for all three disciplines and then for each one.</p></div></div>
 <aside class="mm-why2" aria-label="Why this matters"><p class="wt">Why this matters</p><ul><li>Only 2.1% of responsibilities are work AI can carry, and 36.8% are work AI drafts while people check. AI changes who makes the first draft far more than it removes work.</li><li>The other 61% stays with people. For most people the change is checking and steering what AI drafts, not handing the work over.</li><li>Each discipline is affected differently. Half of research is work AI can draft (50.3%), most of design is work people do (63.4%), and product holds the most decisions (19.0%).</li></ul></aside>
-<h3 class="mm-h3">All three disciplines together</h3>
+<h3 class="mm-h3">AI mostly changes who makes the first draft</h3>
+<p class="mm-desc">All three disciplines together. Only 2.1% of responsibilities are work AI can carry alone, while 36.8% are work AI drafts and people check.</p>
 <div class="mm-ov dash-skeleton" id="overall" data-draw="overall" data-source="method"></div>
 <h3 class="mm-h3">Each discipline has its own center</h3>
 <p class="mm-desc">The same four groups, split by discipline. Research has the most work AI can draft. Design has the most work people do. Product has the most decisions.</p>
@@ -502,12 +504,13 @@
 <button type="button" class="mm-qb" data-q="Decisions people own" aria-pressed="false"><i style="background:#B05588"></i>People make the call</button>
 </div>
 </div>
+<div class="chh"><span class="cn">1</span><h3>The changes to make</h3></div>
 <div class="mm-story dash-skeleton" id="story" data-draw="story" data-source="story" aria-live="polite"></div>
-<h3 class="mm-h3" id="map" data-draw="posh"></h3>
+<div class="chh"><span class="cn">2</span><h3 id="map" data-draw="posh"></h3></div>
 <div class="mm-how"><div><h4>What it shows</h4>Each dot gathers the responsibilities about one subject, such as roadmap or wireframe. It is placed by how much of that work stays with people, and by how much of it this discipline holds compared with the other two. The four changes come from the four corners.</div><div><h4>How to read it</h4>Further right, more of the work stays with people. Higher up, more of it belongs to this discipline. Top left is work to hand to AI, top right is work to keep, bottom right is work to move into, and bottom left is work to support. The dashed arrow shows the move the page recommends, away from work AI can draft and toward work that stays with people.</div></div>
 <div class="mm-wrap" style="background:var(--color-bg)"><div class="mm-pos dash-skeleton" id="pos-chart" data-draw="pos" data-source="position"></div></div>
 <p class="mm-note">Dot size is the number of responsibilities that name the subject. The dashed line marks an even split, where a discipline holds a third. Subjects named in at least 80 responsibilities, and 5 in the discipline’s postings.</p>
-<h3 class="mm-h3">What is in “Move into”</h3>
+<div class="chh"><span class="cn">3</span><h3>What is in “Move into”</h3></div>
 <p class="mm-desc">The work in the bottom-right corner of the map. Most of it stays with people, but the discipline does less than an even third of it today, so it is room to grow. Each list starts with the 10 subjects named most often, each with a real responsibility from that discipline’s postings.</p>
 <p class="mm-note" style="margin:0 0 var(--cds-gap-md)">The bar is the discipline’s share of the work today, and the line marks an even split of 33%. Near-duplicates such as roadmap and product roadmap are counted together. Words that name who the work is with, such as product, design or stakeholder, are left out.</p>
 <div class="mm-mv dash-skeleton" id="move-list" data-draw="moveinto" data-source="position"></div>
@@ -515,6 +518,7 @@
 
 <section class="mm-part" id="hybrid">
 <div class="mm-ph"><span class="pn">5</span><div><h2 class="mm-h2">A hybrid role: The Insight Lead</h2><p class="mm-desc">If AI drafts much of each discipline’s specialist work, one person can cover ground that takes several people today. The data makes that case in five steps, and the evidence for each step is at the end.</p></div></div>
+<aside class="mm-why2" aria-label="Why this matters"><p class="wt">Why this matters</p><ul><li>AI frees the most time in research, so the strongest hybrid starts there: one person who follows the evidence from the first interview to the roadmap decision.</li><li>Employers already pay for the destination. Research strategy goes with about 10% higher pay and AI product work about 6%, the only clear premium in more than one discipline.</li><li>It is a proposal built from the data, not a title to search for yet. Only 12.8% of research postings ask for AI work today, and borrowed breadth without a thread paid no better than chance.</li></ul></aside>
 <div class="mm-hy dash-skeleton" id="hybrid-view" data-draw="hybrid" data-source="hybrid"></div>
 </section>
 
