@@ -59,11 +59,11 @@ const PHASES = [
 ];
 
 const TOOLS = [
-  { name:"Ledger", access:"Free to use, no sign-in",    category:"Impact measurement",      blurb:"Track whether research recommendations get adopted, and turn that history into a single adoption score.", url:"https://ledger.observedflow.com", status:"live",    sym:"ledger",  phase:8 },
-  { name:"Meridian", access:"Pilot, by invitation",  category:"Research intelligence",   blurb:"Job-market intelligence for UX research — benchmarks, skill gaps, and tailored application materials.", url:"https://meridian.observedflow.com/pilot", status:"pilot", sym:"compass", phase:0 },
-  { name:"Sounding", access:"Pilot, by invitation",  category:"AI-moderated interviews", blurb:"An AI moderator that runs research interviews and captures the conversation so the researcher can focus.", url:"https://sounding.observedflow.com", status:"pilot", sym:"sound", phase:4 },
-  { name:"WorkWright", access:"Free demo, Solo and Team plans coming", category:"AI workflow design",      blurb:"Map a workflow as it runs today, put a time and cost on every step, and show where AI belongs before anything gets built.", url:"https://workwright.observedflow.com", status:"live", sym:"route", phase:0, page:"/workwright" },
-  { name:"Loupe", access:"Free to use, no sign-in",     category:"Usability evaluation",    blurb:"Structured PURE usability evaluation. Score problems by severity with a deterministic engine.", url:"https://loupe.observedflow.com", status:"live", sym:"loupe", phase:5},
+  { name:"Ledger", access:"Free to use, no sign-in",    category:"Impact measurement",      blurb:"Track whether research recommendations get adopted, and turn that history into a single adoption score.", url:"https://ledger.observedflow.com", status:"live",    sym:"ledger",  phase:8, page:"/ledger" },
+  { name:"Meridian", access:"Pilot, by invitation",  category:"Research intelligence",   blurb:"Job-market intelligence for UX research — benchmarks, skill gaps, and tailored application materials.", url:"https://meridian.observedflow.com/pilot", status:"pilot", sym:"compass", phase:0, page:"/meridian" },
+  { name:"Sounding", access:"Pilot, by invitation",  category:"AI-moderated interviews", blurb:"An AI moderator that runs research interviews and captures the conversation so the researcher can focus.", url:"https://sounding.observedflow.com", status:"pilot", sym:"sound", phase:4, page:"/sounding" },
+  { name:"WorkWright", access:"Free demo and one workflow. Solo and Team by request", category:"AI workflow design",      blurb:"Map a workflow as it runs today, put a time and cost on every step, and show where AI belongs before anything gets built.", url:"https://workwright.observedflow.com", status:"live", sym:"route", phase:0, page:"/workwright" },
+  { name:"Loupe", access:"Free to use, no sign-in",     category:"Usability evaluation",    blurb:"Structured PURE usability evaluation. Score problems by severity with a deterministic engine.", url:"https://loupe.observedflow.com", status:"live", sym:"loupe", phase:5, page:"/loupe" },
 ];
 
 // A tool with no link cannot be live or pilot. Without somewhere to send
@@ -91,6 +91,8 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
         <a href="#services">Services</a>
         <a href="#lifecycle">Lifecycle</a>
         <a href="#tools">Tools</a>
+        <a href="/pricing">Pricing</a>
+        <a href="/workshops">Workshops</a>
         <a href="#perspectives">Perspectives</a>
         <a href="#founders">Founders</a>
       </nav>
@@ -185,6 +187,7 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
           </label>
         </div>
         <div class="lib-grid" id="libGrid"></div>
+        <p class="pg-more" style="margin-top:26px">Two of these are free and open to anyone, one is free to try, and two are in pilot. <a href="/pricing">See what each package opens <span class="arw">&rarr;</span></a></p>
         <div class="lib-req">
           <p>Don't see what you need?</p>
           <button class="btn btn-sec" id="openReq">Request a tool <span class="arw">&rarr;</span></button>
@@ -267,13 +270,13 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
           <p>Research-led consulting for better work. Research Triangle, North Carolina.</p>
         </div>
         <div class="foot-cols">
-          <div class="foot-col"><h4>Firm</h4><a href="#approach">Approach</a><a href="#services">Services</a><a href="#lifecycle">Lifecycle</a><a href="#perspectives">Perspectives</a><a href="#founders">Founders</a></div>
+          <div class="foot-col"><h4>Firm</h4><a href="#approach">Approach</a><a href="#services">Services</a><a href="#lifecycle">Lifecycle</a><a href="#perspectives">Perspectives</a><a href="#founders">Founders</a><a href="/workshops">Workshops and learning</a></div>
           <div class="foot-col" id="footApps"><h4>Tools</h4></div>
           <div class="foot-col"><h4>Contact</h4><a href="#contact">Request a conversation</a><span>Wake Forest, NC</span></div>
         </div>
       </div>
       <div class="foot-bottom">
-        <span>© <span id="yr"></span> ObservedFlow, LLC. All rights reserved. &nbsp;·&nbsp; <a href="/privacy">Privacy</a></span>
+        <span>© <span id="yr"></span> ObservedFlow, LLC. All rights reserved. &nbsp;·&nbsp; <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="/terms">Terms</a></span>
         <span>Less busywork. Better decisions.</span>
       </div>
     </div>
@@ -391,7 +394,7 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
     // footer tools (live + pilot)
     const fa=document.getElementById("footApps");
     TOOLS.filter(t=>t.status==="live"||t.status==="pilot").forEach(t=>fa.insertAdjacentHTML("beforeend",'<a'+(t.page?' href="'+esc(t.page)+'"':canOpen(t)?' href="'+esc(t.url)+'" target="_blank" rel="noopener"':' href="#tools"')+'>'+esc(t.name)+'</a>'));
-    fa.insertAdjacentHTML("beforeend",'<a href="#tools">All tools</a>');
+    fa.insertAdjacentHTML("beforeend",'<a href="/pricing">Pricing</a>');
 
     // dialog (two modes: conversation / tool request)
     const ov=document.getElementById("ov"), need=document.getElementById("cNeed"), em=document.getElementById("cEmail"), ok=document.getElementById("cOk"), send=document.getElementById("cSend"), dlgT=document.getElementById("dlgT"), dlgSub=document.getElementById("dlgSub"), cNeedL=document.getElementById("cNeedL");
