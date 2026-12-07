@@ -489,6 +489,12 @@
 .mm-pt .sbar i{display:block;height:100%}
 .mm-pt .sl div{font-size:var(--cds-font-size-caption);line-height:1.45;font-variant-numeric:tabular-nums}
 .mm-pt .sex{margin:6px 0 0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.4}
+
+.mm-pt .tile.off{background:transparent;border:1px dashed var(--color-border-line);opacity:.5;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;text-align:center}
+.mm-pt .tile.off .sy{color:var(--color-fg-muted);font-size:1.2rem;margin:0}
+.mm-pt .tile.off .vb{color:var(--color-fg-muted);max-width:100%}
+.mm-pt .tile.on{border-color:currentColor;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.mm-pt .tile .mv{position:absolute;top:0;right:0;width:0;height:0;border-left:9px solid transparent;border-top:9px solid}
 </style>
 </head>
 <body>
@@ -1401,25 +1407,45 @@ dash.draw('ptable', (el) => {
   if (g.status !== 'ok') { el.replaceChildren(); return; }
   el.replaceChildren();
   const t = MM.tip(el), mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  // the grid is always the full set of actions, so the squares stay put; the discipline decides which are lit
+  const base = g.data.filter((r) => r.view === 'All three');
+  const here = {}; g.data.filter((r) => r.view === MM.view).forEach((r) => { here[r.verb] = r; });
   const rows = g.data.filter((r) => r.view === MM.view), total = d3.sum(rows, (r) => +r.duties);
+  const all = MM.view === 'All three';
   const panel = (qn, c) => {
-    const vs = rows.filter((r) => r.quadrant === qn).sort((a, b) => b.duties - a.duties);
+    const vs = base.filter((r) => r.quadrant === qn).sort((a, b) => b.duties - a.duties);
+    const on = vs.filter((r) => here[r.verb]);
     const p = mk('div', 'pan' + (MM.quad && MM.quad !== qn ? ' dim' : '')); p.style.borderTopColor = c;
     const h = mk('div', 'ph'), s = mk('strong', null, MM.QL[qn]); s.style.color = c;
-    h.append(s, mk('span', null, vs.length + ' actions'));
+    h.append(s, mk('span', null, (all ? vs.length + ' actions' : on.length + ' of ' + vs.length + ' actions')));
     const grid = mk('div', 'tiles');
-    vs.forEach((r) => {
-      const tl = mk('div', 'tile' + (r.purity < 60 ? ' split' : ''));
+    vs.forEach((b_) => {
+      const r = here[b_.verb];
+      if (!r) {
+        const off = mk('div', 'tile off');
+        off.append(mk('div', 'sy', b_.symbol), mk('div', 'vb', MM.cap(b_.verb)));
+        off.tabIndex = 0;
+        const ol = [MM.cap(b_.verb), 'Not named in 10 or more ' + MM.view + ' responsibilities',
+          'Across all three it is ' + MM.QL[b_.quadrant].toLowerCase() + ', ' + d3.format(',')(b_.duties) + ' responsibilities'];
+        off.setAttribute('aria-label', ol.join('. '));
+        off.addEventListener('pointermove', (ev) => t.show(ev, ol));
+        off.addEventListener('pointerleave', () => t.hide());
+        grid.appendChild(off); return;
+      }
+      const moved = r.quadrant !== qn;
+      const tl = mk('div', 'tile' + (r.purity < 60 ? ' split' : '') + (all ? '' : ' on'));
       tl.style.background = d3.color(c).copy({opacity: 0.1}).formatRgb();
       if (r.purity < 60) tl.style.borderColor = c;
       const sy = mk('div', 'sy', r.symbol); sy.style.color = c;
       const sb = mk('div', 'sb'), tot = (+r.ai) + (+r.steer) + (+r.judge) + (+r.decide) || 1;
       [[r.ai, MM.Q[0][1]], [r.steer, MM.Q[1][1]], [r.judge, MM.Q[2][1]], [r.decide, MM.Q[3][1]]].forEach(([v, col]) => { const i = mk('i'); i.style.width = (100 * v / tot) + '%'; i.style.background = col; sb.appendChild(i); });
       tl.append(mk('div', 'n', d3.format(',')(r.duties)), sy, mk('div', 'vb', MM.cap(r.verb)), sb);
+      if (moved) { const fl = mk('span', 'mv'); fl.style.borderTopColor = MM.Q.filter((q) => q[0] === r.quadrant)[0][1]; tl.appendChild(fl); }
       tl.tabIndex = 0;
       const pct = (v) => Math.round(100 * v / tot) + '%';
       const lines = [(r.examples ? r.examples.split(' | ')[0] : r.verb),
-        r.verb + ' · ' + MM.QL[qn], d3.format(',')(r.duties) + ' responsibilities, ' + r.purity + '% of them in this group' + (r.purity < 60 ? ', so it spans groups' : ''),
+        r.verb + ' · ' + MM.QL[r.quadrant] + (moved ? ' in ' + MM.view + ', ' + MM.QL[qn].toLowerCase() + ' across all three' : ''),
+        d3.format(',')(r.duties) + ' responsibilities, ' + r.purity + '% of them in this group' + (r.purity < 60 ? ', so it spans groups' : ''),
         'Split: AI can do ' + pct(r.ai) + ', drafts ' + pct(r.steer) + ', people do ' + pct(r.judge) + ', call ' + pct(r.decide),
         'AI can do about ' + r.ai_later + '% of this work as AI use matures'];
       tl.setAttribute('aria-label', lines.join('. '));
@@ -1444,7 +1470,7 @@ dash.draw('ptable', (el) => {
     sp.forEach((r) => { const s = share(r), key = [s[0].i, s[1].i].sort().join('-'); pairs[key] = (pairs[key] || 0) + 1; });
     const top = Object.keys(pairs).sort((a, b) => pairs[b] - pairs[a])[0], most = pairs[top];
     const WORD = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven'];
-    let note = sp.length + ' of the ' + rows.length + ' actions here have no group above 60%, so each one carries a dashed edge above.';
+    let note = sp.length + ' of the ' + rows.length + (all ? ' actions here' : ' actions ' + MM.view + ' postings use') + ' have no group above 60%, so each one carries a dashed edge above.';
     if (most > 1) {
       const ab = top.split('-').map((i) => MM.QL[MM.Q[+i][0]]);
       note += ' ' + (WORD[most] || most) + ' of them split between ' + ab[0] + ' and ' + ab[1] + ', where what the action works on decides the group.';
