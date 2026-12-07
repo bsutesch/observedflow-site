@@ -495,6 +495,10 @@
 .mm-pt .tile.off .vb{color:var(--color-fg-muted);max-width:100%}
 .mm-pt .tile.on{border-color:currentColor;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
 .mm-pt .tile .mv{position:absolute;top:0;right:0;width:0;height:0;border-left:9px solid transparent;border-top:9px solid}
+
+.mm-take{margin:6px 0 6px;font-size:1.2rem;line-height:1.35;font-weight:600;color:var(--color-fg);max-width:56ch}
+.mm-read{margin:var(--cds-gap-md) 0 0;max-width:80ch;font-size:var(--cds-font-size-body);color:var(--color-fg-muted);line-height:1.55}
+.mm-mk .mm-fold{margin-top:var(--cds-gap-md);max-width:940px}
 </style>
 </head>
 <body>
@@ -537,6 +541,7 @@
 <nav class="mm-toc" aria-labelledby="toc-h">
 <a href="#found"><b>1</b>What we found</a><a href="#change"><b>2</b>What should change</a><a href="#hybrid"><b>3</b>A hybrid role</a><a href="#market"><b>4</b>Pay and methods</a><a href="#actions"><b>5</b>Actions to take</a><a href="#how"><b>6</b>How we know</a><a href="#explore"><b>7</b>Explore the data</a>
 </nav>
+<p class="mm-read">The executive summary below holds the five main findings. Parts 1 to 5 make the argument, part 6 shows the method, and part 7 lets you look up your own job.</p>
 <div class="mm-top">
 <section class="mm-exec" id="exec" aria-label="Executive summary">
 <p class="ex-k">Executive summary</p>
@@ -557,7 +562,7 @@
 </div>
 
 <section class="mm-part" id="found">
-<div class="mm-ph"><span class="pn">1</span><div><h2 class="mm-h2">What we found</h2><p class="mm-desc">How the 45,154 responsibilities split across the four groups, first for all three disciplines and then for each one.</p></div></div>
+<div class="mm-ph"><span class="pn">1</span><div><h2 class="mm-h2">What we found</h2><p class="mm-take">AI drafts more than a third of the work, and research changes most.</p><p class="mm-desc">How the 45,154 responsibilities split across the four groups, first for all three disciplines and then for each one.</p></div></div>
 <aside class="mm-why2" aria-label="So what?"><p class="wt">So what?</p><ul><li>Only 2.1% of responsibilities are work AI can carry, and 36.8% are work AI drafts while people check. AI changes who makes the first draft far more than it removes work.</li><li>The other 61% stays with people. For most people the change is checking and steering what AI drafts rather than handing the work over.</li><li>Each discipline is affected differently. Half of research is work AI can draft (50.3%), most of design is work people do (63.4%), and product holds the most decisions (19.0%).</li></ul></aside>
 <h3 class="mm-h3">AI mostly changes who makes the first draft</h3>
 <p class="mm-desc">All three disciplines together. Only 2.1% of responsibilities are work AI can carry alone, while 36.8% are work AI drafts and people check.</p>
@@ -571,7 +576,7 @@
 </section>
 
 <section class="mm-part" id="change">
-<div class="mm-ph"><span class="pn">2</span><div><h2 class="mm-h2" data-draw="shorth"></h2><p class="mm-desc">What the findings mean in practice: the work to hand to AI, the work to keep, and the work to move into. Pick a discipline in the buttons below for its four changes.</p></div></div>
+<div class="mm-ph"><span class="pn">2</span><div><h2 class="mm-h2" data-draw="shorth"></h2><p class="mm-take">Hand the drafting to AI, and move toward the work that stays with people.</p><p class="mm-desc">What the findings mean in practice: the work to hand to AI, the work to keep, and the work to move into. Pick a discipline in the buttons below for its four changes.</p></div></div>
 <aside class="mm-why2" aria-label="So what?"><p class="wt">So what?</p><ul><li>The work AI can draft is where time comes back. Taking that time well means owning the quality of what AI produces.</li><li>Each discipline’s opening is work that stays with people but that it does less than its share of today. Roadmaps are the clearest case. 83% of roadmap work stays with people and 57% of it is decisions, yet research does only about 5% of it and design about 4%, while product does 90%.</li></ul></aside>
 <div class="mm-bar-ctl" id="controls">
 <p class="ctl-h">These buttons filter everything below <span aria-hidden="true">↓</span></p>
@@ -591,49 +596,54 @@
 <button type="button" class="mm-qb" data-q="Decisions people own" aria-pressed="false"><i style="background:#B05588"></i>People make the call</button>
 </div>
 </div>
-<div class="chh"><span class="cn">1</span><h3>The changes to make</h3></div>
+<h3 class="mm-h3">The changes to make</h3>
 <div class="mm-story dash-skeleton" id="story" data-draw="story" data-source="story" aria-live="polite"></div>
-<div class="chh"><span class="cn">2</span><h3 id="map" data-draw="posh"></h3></div>
+<details class="mm-fold">
+<summary><h3 class="mm-h3" id="map" data-draw="posh"></h3></summary>
 <div class="mm-how"><div><h4>What it shows</h4>Each dot gathers the responsibilities about one subject, such as roadmap or wireframe. It is placed by how much of that work stays with people, and by how much of it this discipline holds compared with the other two. The four changes come from the four corners.</div><div><h4>How to read it</h4>Further right, more of the work stays with people. Higher up, more of it belongs to this discipline. Top left is work to hand to AI, top right is work to keep, bottom right is work to move into, and bottom left is work to support. The dashed arrow shows the move the page recommends, away from work AI can draft and toward work that stays with people.</div></div>
 <div class="mm-wrap" style="background:var(--color-bg)"><div class="mm-pos dash-skeleton" id="pos-chart" data-draw="pos" data-source="position"></div></div>
 <div class="mm-dlrow"><button type="button" class="mm-dl" data-target="#pos-chart" data-title-from="#map">Download image</button></div>
 <p class="mm-note">Dot size is the number of responsibilities that name the subject. The dashed line marks an even split, where a discipline holds a third. Subjects named in at least 80 responsibilities, and 5 in the discipline’s postings.</p>
 <p class="mm-sw"><b>So what?</b> The corners turn the data into choices. Top left is where to let AI draft first, and bottom right is where a discipline can grow into work that stays with people.</p>
-<div class="chh"><span class="cn">3</span><h3>What is in “Move into”</h3></div>
+</details>
+<details class="mm-fold">
+<summary><h3 class="mm-h3">What is in “Move into”</h3></summary>
 <p class="mm-desc">The work in the bottom-right corner of the map. Most of it stays with people, but the discipline does less than an even third of it today, so it is room to grow. Each list starts with the 10 subjects named most often, each with a real responsibility from that discipline’s postings.</p>
 <p class="mm-note" style="margin:0 0 var(--cds-gap-md)">The bar is the discipline’s share of the work today, and the line marks an even split of 33%. Near-duplicates such as roadmap and product roadmap are counted together. Words that name who the work is with, such as product, design or stakeholder, are left out.</p>
 <div class="mm-mv dash-skeleton" id="move-list" data-draw="moveinto" data-source="position"></div>
 <div class="mm-dlrow"><button type="button" class="mm-dl" data-target="#move-list" data-title="What is in “Move into”">Download image</button></div>
 <p class="mm-sw"><b>So what?</b> These are the openings. Each subject is work that stays with people where this discipline does less than its share today, so skill built here keeps its value as AI use matures.</p>
+</details>
 </section>
 
 <section class="mm-part" id="hybrid">
-<div class="mm-ph"><span class="pn">3</span><div><h2 class="mm-h2">The Product Insight Lead, a hybrid role</h2><p class="mm-desc">If AI drafts much of each discipline’s specialist work, one person can cover ground that takes several people today. The data makes that case in five steps, and the evidence for each step is at the end.</p></div></div>
+<div class="mm-ph"><span class="pn">3</span><div><h2 class="mm-h2">The Product Insight Lead, a hybrid role</h2><p class="mm-take">The time AI frees points to one role that follows the evidence to the decision.</p><p class="mm-desc">If AI drafts much of each discipline’s specialist work, one person can cover ground that takes several people today. The data makes that case in five steps, and the evidence for each step is at the end.</p></div></div>
 <aside class="mm-why2" aria-label="So what?"><p class="wt">So what?</p><ul><li>AI frees the most time in research, so the strongest hybrid starts there, with one person who follows the evidence from the first interview to the roadmap decision.</li><li>Employers already pay for the destination. Research strategy goes with about 10% higher pay and AI product work about 6%, the only clear premium in more than one discipline.</li><li>The role is a proposal built from the data rather than a common job title. Only 12.8% of research postings ask for AI work today, and borrowed breadth without a thread paid no better than chance.</li></ul></aside>
 <div class="mm-hy dash-skeleton" id="hybrid-view" data-draw="hybrid" data-source="hybrid"></div>
 </section>
 
 <section class="mm-part" id="market">
-<div class="mm-ph"><span class="pn">4</span><div><h2 class="mm-h2">What the market asks and pays</h2><p class="mm-desc">The same postings also say what each level pays, which methods employers ask for and where the jobs are. These figures use every posting, including those with no list of responsibilities.</p></div></div>
+<div class="mm-ph"><span class="pn">4</span><div><h2 class="mm-h2">What the market asks and pays</h2><p class="mm-take">Level moves pay more than any single skill.</p><p class="mm-desc">The same postings also say what each level pays, which methods employers ask for and where the jobs are. These figures use every posting, including those with no list of responsibilities.</p></div></div>
 <aside class="mm-why2" aria-label="So what?"><p class="wt">So what?</p><ul><li>Posted pay rises steadily with level, and the difference between levels is larger than the pay link for any single responsibility.</li><li>The methods employers ask for most are ones where AI can draft much of the work, such as usability tests, surveys and interviews, which makes the judgment around them the part to protect.</li><li>Research postings mention AI less often than design or product postings do, so AI fluency can still set a research candidate apart.</li></ul></aside>
 <div class="mm-mk dash-skeleton" id="market-view" data-draw="market" data-source="market"></div>
 </section>
 
 <section class="mm-part" id="actions">
-<div class="mm-ph"><span class="pn">5</span><div><h2 class="mm-h2">Actions to take</h2><p class="mm-desc">What the findings mean for the people doing this work. Five moves for each discipline, every figure from the data above, and what the career ladder looks like once AI holds the drafting.</p></div></div>
+<div class="mm-ph"><span class="pn">5</span><div><h2 class="mm-h2">Actions to take</h2><p class="mm-take">Five moves for each discipline, each tied to a finding above.</p><p class="mm-desc">What the findings mean for the people doing this work. Five moves for each discipline, every figure from the data above, and what the career ladder looks like once AI holds the drafting.</p></div></div>
 <aside class="mm-why2" aria-label="So what?"><p class="wt">So what?</p><ul><li>The responsibilities with the strongest pay links are directional ones such as AI product work, strategy, experiments and leading end to end, while execution lists lean lower in all three disciplines.</li><li>AI reaches the bottom of the career ladder first, with 73% of entry-level research work draftable against 35% at manager level, so the way juniors learn the craft has to change.</li><li>Pay figures show what employers who list a responsibility tend to pay. They do not show that adding it raises pay.</li></ul></aside>
 <div class="mm-act dash-skeleton" id="actions-view" data-draw="actions" data-source="actions"></div>
 <aside class="mm-cta" aria-label="Score your own job description"><div><p class="ck">Paid service</p><h3>Score your own job description in Meridian</h3><p>This page scores the market. Meridian, ObservedFlow&rsquo;s job-market tool, scores a single job description the same way, so you can see how your own role splits across the four groups.</p></div><a class="cb" href="https://www.observedflow.com/#tools">See Meridian</a></aside>
 </section>
 
 <section class="mm-part" id="how">
-<div class="mm-ph"><span class="pn">6</span><div><h2 class="mm-h2">How we know</h2><p class="mm-desc">The steps behind every figure on this page, and how the engine judges a single responsibility.</p></div></div>
+<div class="mm-ph"><span class="pn">6</span><div><h2 class="mm-h2">How we know</h2><p class="mm-take">Every responsibility was scored the same way, by the same steps.</p><p class="mm-desc">The steps behind every figure on this page, and how the engine judges a single responsibility.</p></div></div>
 <aside class="mm-why2" aria-label="So what?"><p class="wt">So what?</p><ul><li>Nothing was sorted by hand. The same steps ran on all 45,154 responsibilities, so every figure on this page can be traced and repeated.</li><li>The page counts what employers ask for in their postings. That is close to what people do, but not the same, and it is a snapshot of June to December 2026.</li></ul></aside>
 <h3 class="mm-h3" id="did">What we did</h3>
 <p class="mm-desc">Five steps, run the same way on every posting.</p>
 <div class="mm-steps dash-skeleton" id="steps" data-draw="steps" data-source="method"></div>
 <div class="mm-dlrow"><button type="button" class="mm-dl" data-target="#steps" data-title="What we did">Download image</button></div>
-<h3 class="mm-h3" id="judged">How each responsibility is judged</h3>
+<details class="mm-fold">
+<summary><h3 class="mm-h3" id="judged">How each responsibility is judged</h3></summary>
 <p class="mm-desc">The WorkWright engine takes four readings of every responsibility. Those readings say how well AI fits the work, and three questions then place it in one of four groups.</p>
 <h3 class="mm-h3">Four readings tell the engine what the work is</h3>
 <div class="mm-reads">
@@ -649,10 +659,11 @@
 <p class="mm-desc">Asked in order, each question either places the responsibility or passes it on. The percentages are the share of all responsibilities that end up in each group.</p>
 <div class="mm-path dash-skeleton" id="path" data-draw="path" data-source="method"></div>
 <div class="mm-dlrow"><button type="button" class="mm-dl" data-target="#path" data-title="Three questions place each responsibility in a group">Download image</button></div>
+</details>
 </section>
 
 <section class="mm-part" id="explore">
-<div class="mm-ph"><span class="pn">7</span><div><h2 class="mm-h2">Explore the data</h2><p class="mm-desc">Three views of the data behind the page. Open one to check a claim against the actions and subjects behind it, or to look up the actions in your own job description.</p></div></div>
+<div class="mm-ph"><span class="pn">7</span><div><h2 class="mm-h2">Explore the data</h2><p class="mm-take">Look up the actions and subjects in your own job.</p><p class="mm-desc">Three views of the data behind the page. Open one to check a claim against the actions and subjects behind it, or to look up the actions in your own job description.</p></div></div>
 <div class="mm-bar-ctl" id="controls2">
 <p class="ctl-h">These buttons filter the three views below <span aria-hidden="true">↓</span></p>
 <div class="mm-ctl" role="group" aria-label="Discipline">
@@ -1336,16 +1347,18 @@ dash.draw('market', (el) => {
       row.append(mk('div', 'nm', r.tier), trk, mk('div', 'pp', '$' + r.median + 'k')); b1.appendChild(row);
     });
   });
-  el.append(head(1, 'Posted pay rises with level'), b1, MM.dlRow(b1, 'Posted pay rises with level'));
+  el.append(mk('h3', 'mm-h3', 'Posted pay rises with level'), b1, MM.dlRow(b1, 'Posted pay rises with level'));
   el.appendChild(MM.sw('Moving up a level usually goes with a far larger pay difference than any single responsibility on this page, where the clearest link is 6.3% for AI product work.'));
 
+  MM.fo = MM.fo || {};
+  const fold = (key, title, nodes) => { const d = mk('details', 'mm-fold'), sm = mk('summary'); sm.appendChild(mk('h3', 'mm-h3', title)); d.appendChild(sm); nodes.forEach((x) => d.appendChild(x)); d.open = !!MM.fo[key]; d.addEventListener('toggle', () => { MM.fo[key] = d.open; }); return d; };
   // 2. methods, research only
   let n = 2;
   if (views.includes('UX Research')) {
     const b2 = mk('div', 'blk');
     b2.appendChild(mk('p', 'cap', 'Share of research postings that name each method'));
     of('method', 'UX Research').forEach((r) => b2.appendChild(bar(r.label, r.share, DC['UX Research'])));
-    el.append(head(n, 'The methods research postings ask for'), b2, MM.dlRow(b2, 'The methods research postings ask for')); n += 1;
+    el.appendChild(fold('methods', 'The methods research postings ask for', [b2, MM.dlRow(b2, 'The methods research postings ask for')])); n += 1;
   }
 
   // 3. where the jobs are
@@ -1364,7 +1377,7 @@ dash.draw('market', (el) => {
   const bl = of('blur')[0];
   if (bl && views.includes('UX Research')) c2.appendChild(mk('p', 'mm-note', 'About one research posting in five (' + bl.share + '%) reads like a design or product posting, and ' + bl.plain_title + '% of those carry an ordinary research title, so the title alone will not show it.'));
   b3.appendChild(c2);
-  el.append(head(n, 'Where the jobs are'), b3, MM.dlRow(b3, 'Where the jobs are'));
+  el.appendChild(fold('jobs', 'Where the jobs are', [b3, MM.dlRow(b3, 'Where the jobs are')]));
   const base = of('base', views[0])[0];
   el.appendChild(mk('p', 'mm-note', 'Pay is the midpoint of the posted range, for postings in US dollars that list one' + (views.length === 1 && base ? ' (' + MM.f(base.with_pay) + ' of ' + MM.f(base.postings) + ' ' + MM.short[views[0]] + ' postings)' : '') + '. Levels use each posting’s own seniority label, and levels with fewer than 20 postings are left out. Posting dates are missing from most postings, so this page shows no trend over time.'));
 });
