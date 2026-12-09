@@ -24,35 +24,35 @@
 ============================================================================ -->
 <script>
 const PHASES = [
-  { n:1, name:"Intake", sym:"bulb", desc:"Receive, triage, and prioritize a research request before any work starts.",
+  { n:1, name:"Intake", sym:"bulb", desc:"Receive, triage, and prioritize a research request before any work starts.", how:"We agree what decision the research has to inform and what a useful answer would change.",
     steps:["Capture the request and the decision at stake","Triage and clarify with the requester","Prioritize against the backlog","Name the intended impact"],
     pains:["Vague requests with no clear decision","No consistent way to prioritize","Intended impact rarely stated, so it can't be measured later"],
-    ai:["Deterministic RICE or impact-effort scoring with written rationale","A structured intended-impact tag that seeds Ledger"] },
-  { n:2, name:"Plan", sym:"target", desc:"Choose a method and build the plan, screener, and discussion guide.",
+    ai:["Requests scored and ranked by a fixed rule, with the reasoning written out","A structured intended-impact tag that seeds Ledger"] },
+  { n:2, name:"Plan", sym:"target", desc:"Choose a method and build the plan, screener, and discussion guide.", how:"We choose the method that fits the question, the timeline and the people available, and we say what it can't tell you.",
     steps:["Select the method for the question","Write objectives and scope","Draft screener criteria","Write the guide or survey","Share for sign-off"],
     pains:["Choosing the right method under stakeholder pressure","Combining multiple data sources in scoping"],
     ai:["A deterministic method selector from the question and constraints","Guides and objectives drafted from the intake brief"] },
-  { n:3, name:"Recruit", sym:"users", desc:"Recruit and schedule the right participants for the study.",
+  { n:3, name:"Recruit", sym:"users", desc:"Recruit and schedule the right participants for the study.", how:"We set who needs to be in the room and how many, and we screen against criteria written down in advance.",
     steps:["Build the screener","Define the target sample","Launch and screen for eligibility","Schedule, confirm, and remind"],
     pains:["Recruiting outside the internal panel is slow","Scheduling and reschedules eat time","Sample-size decisions are guesswork"],
     ai:["Deterministic sample-size calculation with written rationale","Automated eligibility scoring and reminders"] },
-  { n:4, name:"Field", sym:"chat", desc:"Run sessions and capture data, notes, and recordings.",
+  { n:4, name:"Field", sym:"chat", desc:"Run sessions and capture data, notes, and recordings.", how:"We run the sessions and capture what people said in their own words.",
     steps:["Configure the session tool","Read consent and privacy","Moderate the session","Log notes and archive recordings"],
     pains:["Moderating and note-taking at once is taxing","Late observers miss the consent script"],
     ai:["An AI moderator or live capture so the researcher can focus","Automated consent prompts and archival"] },
-  { n:5, name:"Analyze", sym:"bars", desc:"Clean, redact, and merge qualitative and quantitative data into one dataset.",
+  { n:5, name:"Analyze", sym:"bars", desc:"Clean, redact, and merge qualitative and quantitative data into one dataset.", how:"We score what we saw with methods anyone can check.",
     steps:["Transcribe and clean","Redact PII","Tag observations","Cluster into themes","Merge multi-source signals"],
     pains:["Transcript cleanup, PII redaction, and tagging take hours","Reconciling survey, behavioral, and interview signals into one story"],
     ai:["Deterministic PII detection and redaction, fully auditable","Multi-source reconciliation with agreement and confidence scores"] },
-  { n:6, name:"Synthesize", sym:"merge", desc:"Turn the data into themes and evidence-backed recommendations.",
+  { n:6, name:"Synthesize", sym:"merge", desc:"Turn the data into themes and evidence-backed recommendations.", how:"We turn evidence into findings, and we keep each finding tied to the sessions it came from.",
     steps:["Draft the theme map","Link evidence to each theme","Refine with peer review","Write recommendations with severity"],
     pains:["Synthesis quality varies by researcher, with no shared bias check","Hard to know whether themes are strong enough to defend"],
     ai:["Deterministic evidence-coverage and theme-confidence scoring","Severity scored by rule, with AI-written recommendation prose"] },
-  { n:7, name:"Deliver", sym:"send", desc:"Build and deliver the readout, then publish the findings.",
+  { n:7, name:"Deliver", sym:"send", desc:"Build and deliver the readout, then publish the findings.", how:"We write recommendations with an owner and a measure of success, so they can be tracked later.",
     steps:["Build the deck from the template","Tailor per audience","Deliver the live readout","Publish to the library"],
     pains:["Findings live in too many unsynced places","Reach depends on stakeholder pull"],
     ai:["Decks generated from scored recommendations","Cross-system publishing and distribution"] },
-  { n:8, name:"Impact", sym:"trend", desc:"Log recommendations and track whether they get adopted over time.",
+  { n:8, name:"Impact", sym:"trend", desc:"Log recommendations and track whether they get adopted over time.", how:"We go back and measure what was adopted.",
     steps:["Log recommendations into Ledger","Assign owners","Publish the project page","Track adoption and update outcomes"],
     pains:["Tracking adoption is entirely manual, with quarterly chasing","No automated way to see if anything was adopted"],
     ai:["Recommendations flow straight into Ledger","Adoption states compute the score, with automated follow-ups"] },
@@ -155,7 +155,7 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
           <div class="eyebrow">The research lifecycle</div>
           <h2>Where each tool fits in the work of a study.</h2>
         </div>
-        <p class="lc-note">These are the stages researchers commonly work through, though most studies don't touch every one. Each live or pilot tool sits on the stage it supports. Select a stage to see its key steps, the pains researchers feel, and where a tool can help.</p>
+        <p class="lc-note">These are the stages researchers commonly work through, though most studies don't touch every one. Each live or pilot tool sits on the stage it supports, and stages marked method only are ones we work through with clients but haven't published a tool for yet. Select a stage to see how we work there, its key steps, the pains researchers feel, and where AI can help.</p>
         <div class="lc-legend">
           <span><i style="background:#2A7F4F"></i>Live</span>
           <span><i style="background:#9A5A00"></i>Pilot</span>
@@ -276,7 +276,7 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
         </div>
       </div>
       <div class="foot-bottom">
-        <span>© <span id="yr"></span> ObservedFlow, LLC. All rights reserved. &nbsp;·&nbsp; <a href="/privacy">Privacy</a></span>
+        <span>© <span id="yr"></span> ObservedFlow, LLC. All rights reserved. &nbsp;·&nbsp; <a href="/privacy">Privacy</a> &nbsp;·&nbsp; <a href="/terms">Terms</a></span>
         <span>Less busywork. Better decisions.</span>
       </div>
     </div>
@@ -351,7 +351,7 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
     const rail = document.getElementById("lcRail");
     PHASES.forEach(ph=>{
       const col=document.createElement("div"); col.className="lc-col";
-      const chips=(byPhase[ph.n]||[]).map(chipHTML).join("");
+      const chips=(byPhase[ph.n]||[]).map(chipHTML).join("")||'<span class="lc-method">Method only</span>';
       col.innerHTML='<button class="lc-head" data-n="'+ph.n+'" aria-label="Show '+esc(ph.name)+' details"><span class="lc-ico">'+stageSVG(ph.sym)+'</span><span class="lc-name">'+esc(ph.name)+'</span></button><div class="lc-tools">'+chips+'</div>';
       rail.appendChild(col);
     });
@@ -364,7 +364,8 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
       const ph=PHASES.find(p=>p.n===n); if(!ph) return;
       document.querySelectorAll(".lc-head").forEach(b=>b.classList.toggle("on",+b.dataset.n===n));
       detail.innerHTML='<div class="lc-d-head"><span class="lc-d-num">'+String(ph.n).padStart(2,"0")+'</span><span class="lc-d-name">'+esc(ph.name)+'</span></div>'+
-        '<p class="lc-d-desc">'+esc(ph.desc)+'</p><div class="lc-cols">'+
+        '<p class="lc-d-desc">'+esc(ph.desc)+'</p>'+
+        '<p class="lc-d-how"><b>How we work here.</b> '+esc(ph.how||"")+' '+((byPhase[ph.n]||[]).length?(byPhase[ph.n]).map(t=>esc(t.name)+' is '+(t.status==="live"?"free to use":"in pilot")+' at this stage.').join(" "):'No tool is published for this stage yet.')+'</p><div class="lc-cols">'+
         '<div class="c-steps"><div class="lc-col-h"><i></i>Key steps</div>'+listH(ph.steps)+'</div>'+
         '<div class="c-pains"><div class="lc-col-h"><i></i>Perceived pains</div>'+listH(ph.pains)+'</div>'+
         '<div class="c-ai"><div class="lc-col-h"><i></i>AI opportunity</div>'+listH(ph.ai)+'</div></div>';

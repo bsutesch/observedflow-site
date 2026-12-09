@@ -289,3 +289,8 @@
     .pg-table th { width:42%; }
     .pg-panel { padding:6px 20px; }
   }
+
+  /* lifecycle: method-only stages and the how-we-work line */
+  .lc-method { display:inline-block; font-family:var(--of-mono); font-size:10px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:var(--of-quiet); border:1px dashed var(--of-rule2); border-radius:var(--of-r-sm); padding:6px 8px; }
+  .lc-d-how { font-size:15px; line-height:1.6; color:var(--of-ink); background:var(--of-paper); border-radius:var(--of-r-md); padding:14px 18px; margin:-8px 0 24px; max-width:90ch; }
+  .lc-d-how b { font-weight:700; }
