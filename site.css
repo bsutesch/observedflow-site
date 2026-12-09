@@ -294,3 +294,10 @@
   .lc-method { display:inline-block; font-family:var(--of-mono); font-size:10px; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; color:var(--of-quiet); border:1px dashed var(--of-rule2); border-radius:var(--of-r-sm); padding:6px 8px; }
   .lc-d-how { font-size:15px; line-height:1.6; color:var(--of-ink); background:var(--of-paper); border-radius:var(--of-r-md); padding:14px 18px; margin:-8px 0 24px; max-width:90ch; }
   .lc-d-how b { font-weight:700; }
+
+  /* service pages */
+  .price-grid.two { grid-template-columns:repeat(2,1fr); }
+  .price-from { font-size:14px; font-weight:600; color:var(--of-quiet); margin-right:4px; }
+  .card .svc-lnk { display:inline-flex; align-items:center; gap:6px; margin-top:16px; font-weight:600; font-size:14px; color:var(--of-act); }
+  .card .svc-lnk:hover { text-decoration:underline; }
+  @media (max-width:900px) { .price-grid.two { grid-template-columns:1fr; } }
