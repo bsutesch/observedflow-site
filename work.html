@@ -584,8 +584,16 @@
 .tp-bar .tp-slide{gap:6px;font-size:11px}
 .tp-bar .tp-slide input{width:110px}
 @media (max-width:640px){.tp-bar{position:static}}
-.gl-ringwrap{max-width:920px;margin:6px auto 0}
-.gl-ring{width:100%;height:auto;display:block;overflow:visible}
+.gl-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;margin:0 0 4px}
+.gl-head .tp-stat,.gl-head .tp-leg{margin:0}
+.gl-lay{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px 20px;align-items:center}
+.gl-ringwrap{display:flex;justify-content:center}
+.gl-ring{display:block;width:100%;height:auto;max-height:max(380px,calc(100vh - var(--tp-top,0px) - 190px))}
+.gl-side .gl-h{margin:0 0 8px;font-size:.9rem}
+.gl-side .gl-row{grid-template-columns:1fr;gap:3px;margin:0 0 10px}
+.gl-side .tp-leg{flex-direction:column;gap:4px}
+@media (max-width:900px){.gl-lay{grid-template-columns:1fr}.gl-ring{max-height:none}}
+.tp-bar .tp-dl{margin-left:auto;font:inherit;font-size:12.5px;font-weight:600;padding:3px 12px;min-height:28px;border-radius:9999px;border:1px solid var(--color-fg);background:var(--color-fg);color:var(--color-bg);cursor:pointer}
 </style>
 </head>
 <body>
@@ -840,9 +848,9 @@
 <label class="mm-search tp-find"><span class="lbl">Find</span><input type="search" id="tp-q" placeholder="Such as roadmap" autocomplete="off"></label>
 <label class="tp-slide"><span class="lbl">Actions</span><input type="range" id="tp-n" min="10" max="50" step="5" value="50" aria-label="Actions shown"></label>
 <label class="tp-slide"><span class="lbl">Hide weaker links</span><input type="range" id="tp-min" min="0" max="90" step="5" value="0"></label>
+<button type="button" class="mm-dl tp-dl" id="tp-dl" data-target="#topoviz">Download PNG</button>
 </div>
 <div class="mm-topo dash-skeleton" id="topoviz" data-draw="topo" data-source="topology"></div>
-<div class="mm-dlrow"><button type="button" class="mm-dl" data-target="#topoviz" data-title="How the actions relate, and the goals they serve">Download image</button></div>
 </details>
 <details class="mm-fold">
 <summary><h3 class="mm-h3" id="map-h">Each group&rsquo;s actions, and the subjects those actions work on</h3></summary>
@@ -1348,6 +1356,8 @@ document.querySelectorAll('.mm-fold').forEach((d) => d.addEventListener('toggle'
 MM.tpQ = ''; MM.tpMin = 0; MM.tpSel = '';
 MM.tpN = 50;
 MM.tpMode = 'net';
+MM.tpDlTitle = () => (MM.tpMode === 'goal' ? 'The goals the actions serve' : 'How the actions relate') + ': ' + MM.scopeName() + (MM.tpLv.size === MM.TPL.length ? '' : ', ' + MM.TPL.filter((x) => MM.tpLv.has(x)).join(', ').toLowerCase() + ' level');
+document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('#tp-dl'); if (b) b._title = MM.tpDlTitle(); }, true);
 MM.syncMode = () => { document.querySelectorAll('.tp-m').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.mode === MM.tpMode))); const w = document.getElementById('tp-min'); if (w) w.closest('label').hidden = MM.tpMode === 'goal'; };
 document.querySelectorAll('.tp-m').forEach((b) => b.addEventListener('click', () => { MM.tpMode = b.dataset.mode; MM.tpSel = ''; MM.syncMode(); dash.draw('topo'); }));
 MM.syncLv = () => { const full = MM.tpLv.size === MM.TPL.length; document.querySelectorAll('.tp-l').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.lv === '*' ? full : (!full && MM.tpLv.has(x.dataset.lv))))); };
@@ -1369,7 +1379,7 @@ text-decoration-line text-decoration-style white-space display position top left
 margin-top margin-right margin-bottom margin-left padding-top padding-right padding-bottom padding-left
 border-top-width border-right-width border-bottom-width border-left-width border-top-style border-right-style border-bottom-style border-left-style
 border-top-color border-right-color border-bottom-color border-left-color border-top-left-radius border-top-right-radius border-bottom-left-radius border-bottom-right-radius
-box-sizing flex-direction flex-wrap flex-grow flex-shrink flex-basis justify-content align-items align-self order row-gap column-gap
+box-sizing flex-direction flex-wrap flex-grow flex-shrink flex-basis justify-content align-items align-self order row-gap column-gap grid-template-columns grid-template-rows grid-column grid-row fill stroke stroke-width stroke-opacity fill-opacity opacity
 grid-template-columns grid-template-rows grid-column-start grid-column-end grid-row-start grid-row-end overflow-x overflow-y opacity transform transform-origin z-index
 vertical-align list-style-type fill stroke stroke-width stroke-dasharray stroke-linecap text-anchor dominant-baseline visibility box-shadow
 word-break overflow-wrap text-overflow font-variant-numeric`.split(/\s+/);
@@ -1444,8 +1454,8 @@ document.addEventListener('click', async (e) => {
   const node = b._node || document.querySelector(b.dataset.target); if (!node) return;
   const from = b.dataset.titleFrom && document.querySelector(b.dataset.titleFrom);
   const title = b._title || b.dataset.title || (from && from.textContent) || 'Chart';
-  b.disabled = true; b.textContent = 'Preparing the image';
-  try { await MM.png(node, title); b.textContent = 'Download image'; }
+  const label = b.textContent; b.disabled = true; b.textContent = 'Preparing the image';
+  try { await MM.png(node, title); b.textContent = label; }
   catch (err) { b.textContent = 'The image could not be made here'; }
   b.disabled = false;
 });
@@ -1894,35 +1904,11 @@ MM.GC = ['#8C6D1F', '#2F6F73', '#A4502E', '#4B5D85', '#6B7F3A'];
 MM.drawGoals = (el, tp, t, q, lv) => {
   const goals = tp.rows.filter((r) => r.t === 'g').sort((a, b) => a.i - b.i);
   const gc = {}; goals.forEach((g, i) => { gc[g.name] = MM.GC[i]; });
-  const base = tp.base, two = MM.sel.length === 2;
+  const base = tp.base, two = MM.sel.length === 2, FG = '#1F2328', MUTED = '#57606A';
   const res = MM.tpCalc(tp, MM.sel.map((x) => MM.DK[x]), ''), here = res.here;
   const shown = new Set(base.slice().sort((a, b) => ((here[b.verb] || {}).d || 0) - ((here[a.verb] || {}).d || 0)).slice(0, MM.tpN || 50).map((n) => n.verb));
-  el.appendChild(MM.mk('p', 'tp-stat', shown.size + ' actions, ' + Math.round(100 * d3.sum([...shown], (x) => (here[x] || { d: 0 }).d) / (res.total || 1)) + '% of responsibilities.'));
-  // where each discipline's work goes across the five goals
-  const views = MM.sel.length === 1 ? [MM.sel[0], 'All three'] : MM.sel.slice();
-  const bars = MM.mk('div', 'gl-bars');
-  bars.appendChild(MM.mk('h4', 'gl-h', 'Where the work goes in each discipline' + (lv ? ', ' + lv : '')));
-  views.forEach((v) => {
-    const r = MM.tpCalc(tp, v === 'All three' ? ['uxr', 'design', 'product'] : [MM.DK[v]], '');
-    const per = goals.map((g) => d3.sum(base.filter((n) => n.goal === g.name), (n) => (r.here[n.verb] || { d: 0 }).d));
-    const T = d3.sum(per) || 1;
-    const row = MM.mk('div', 'gl-row'), bar = MM.mk('div', 'gl-bar');
-    row.append(MM.mk('span', 'gl-lab', v === 'All three' ? 'All three' : v));
-    goals.forEach((g, i) => {
-      const p = 100 * per[i] / T, seg = MM.mk('span', 'gl-seg', p >= 7 ? Math.round(p) + '%' : '');
-      seg.style.width = p + '%'; seg.style.background = gc[g.name];
-      seg.addEventListener('pointermove', (ev) => t.show(ev, [g.name, Math.round(p) + '% of ' + (v === 'All three' ? 'all three disciplines' : v) + ' work' + (lv ? ', ' + lv : ''), MM.f(per[i]) + ' responsibilities']));
-      seg.addEventListener('pointerleave', () => t.hide());
-      bar.appendChild(seg);
-    });
-    row.appendChild(bar); bars.appendChild(row);
-  });
-  const gl = MM.mk('div', 'tp-leg');
-  goals.forEach((g) => { const i = MM.mk('i'); i.style.setProperty('--c', gc[g.name]); const sp = MM.mk('span'); sp.append(i, g.name); gl.appendChild(sp); });
-  bars.appendChild(gl);
-  el.appendChild(bars);
   // two disciplines: color each action by which uses it more, per 1,000 responsibilities; otherwise by its group
-  let col = (v) => MM.color(here[v].q), cmp = null;
+  let col = (v) => MM.color(here[v].q), cmp = null, legItems;
   if (two) {
     const RA = MM.tpCalc(tp, [MM.DK[MM.sel[0]]], ''), RB = MM.tpCalc(tp, [MM.DK[MM.sel[1]]], '');
     const TA = RA.total || 1, TB = RB.total || 1, la = MM.cap(MM.short[MM.sel[0]]), lb = MM.cap(MM.short[MM.sel[1]]);
@@ -1930,57 +1916,90 @@ MM.drawGoals = (el, tp, t, q, lv) => {
     const lean = (v) => Math.log2(((da(v) + 0.5) / TA) / ((db(v) + 0.5) / TB));
     col = (v) => d3.interpolateRgb(MM.TPN, lean(v) >= 0 ? MM.TPA : MM.TPB)(Math.min(1, Math.abs(lean(v)) / 2) * (da(v) + db(v) < 30 ? 0.45 : 1));
     cmp = (v) => { const s = lean(v), x = Math.pow(2, Math.abs(s)); return [la + ': ' + d3.format('.1f')(1000 * da(v) / TA) + ' per 1,000 responsibilities', lb + ': ' + d3.format('.1f')(1000 * db(v) / TB) + ' per 1,000 responsibilities', x < 1.25 ? 'About even' : 'About ' + (x < 10 ? x.toFixed(1).replace(/\.0$/, '') : Math.round(x)) + ' times as common in ' + (s > 0 ? la : lb).toLowerCase()]; };
-    const leg = MM.mk('div', 'tp-leg');
-    [[MM.TPA, 'Leans ' + la.toLowerCase()], [MM.TPN, 'About even'], [MM.TPB, 'Leans ' + lb.toLowerCase()]].forEach(([c, txt]) => { const i = MM.mk('i'); i.style.setProperty('--c', c); const sp = MM.mk('span'); sp.append(i, txt); leg.appendChild(sp); });
-    el.appendChild(leg);
-  } else {
-    const leg = MM.mk('div', 'tp-leg');
-    MM.Q.forEach(([qq, c]) => { const i = MM.mk('i'); i.style.setProperty('--c', c); const sp = MM.mk('span'); sp.append(i, MM.QL[qq]); leg.appendChild(sp); });
-    el.appendChild(leg);
-  }
-  // one card per goal, its actions packed inside, the outer circle sized by the goal's share of the work
+    legItems = [[MM.TPA, 'Leans ' + la.toLowerCase()], [MM.TPN, 'About even'], [MM.TPB, 'Leans ' + lb.toLowerCase()]];
+  } else legItems = MM.Q.map(([qq, c]) => [c, MM.QL[qq]]);
+  const leg = (items) => { const d = MM.mk('div', 'tp-leg'); items.forEach(([c, txt]) => { const i = MM.mk('i'); i.style.setProperty('--c', c); const sp = MM.mk('span'); sp.append(i, txt); d.appendChild(sp); }); return d; };
+  const head = MM.mk('div', 'gl-head');
+  head.append(MM.mk('p', 'tp-stat', MM.cap(MM.scopeName()) + (lv ? ', ' + lv : ', all levels') + '. ' + shown.size + ' actions, ' + Math.round(100 * d3.sum([...shown], (x) => (here[x] || { d: 0 }).d) / (res.total || 1)) + '% of responsibilities.'), leg(legItems));
+  el.appendChild(head);
+  const lay = MM.mk('div', 'gl-lay'), side = MM.mk('div', 'gl-side');
+  // the five goals as touching circles around a center, each sized by its share of the work
   const stats = goals.map((g) => {
     const vs = base.filter((n) => n.goal === g.name);
     return { g, vs, d: d3.sum(vs, (n) => (here[n.verb] || { d: 0 }).d), ai: d3.sum(vs, (n) => { const i = here[n.verb]; return i ? i.g[0] + i.g[1] : 0; }) };
   });
-  const T50 = d3.sum(stats, (s) => s.d) || 1, maxD = d3.max(stats, (s) => s.d) || 1;
-  // the five goals on a ring, each a circle sized by its share of the work, its actions packed inside
-  const W = 1000, H = 960, cx = W / 2, cy = 480, RMAX = 158, RING = 300;
-  const svg = d3.create('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('class', 'gl-ring').attr('role', 'img')
-    .attr('aria-label', 'The five goals arranged in a circle, each sized by its share of the work');
-  const ring = svg.append('circle').attr('cx', cx).attr('cy', cy).attr('r', RING).attr('fill', 'none').attr('stroke', 'var(--color-border-line)').attr('stroke-dasharray', '3 5');
-  const cap = svg.append('text').attr('x', cx).attr('y', cy - 8).attr('text-anchor', 'middle').attr('font-size', 17).attr('font-weight', 700).attr('fill', 'var(--color-fg)').text(MM.cap(MM.scopeName()));
-  svg.append('text').attr('x', cx).attr('y', cy + 16).attr('text-anchor', 'middle').attr('font-size', 14).attr('fill', 'var(--color-fg-muted)').text(lv ? lv : 'all levels');
+  const T50 = d3.sum(stats, (s) => s.d) || 1, maxD = d3.max(stats, (s) => s.d) || 1, RMAX = 150, n = stats.length;
+  const R = stats.map((st) => Math.max(44, RMAX * Math.sqrt(st.d / maxD)));
+  const span = (rho) => d3.sum(R, (r, i) => 2 * Math.asin(Math.min(1, (r + R[(i + 1) % n] + 1) / (2 * rho))));
+  let lo = d3.max(R, (r, i) => (r + R[(i + 1) % n] + 1) / 2), hi = 3000;
+  for (let k = 0; k < 60; k += 1) { const m = (lo + hi) / 2; if (span(m) > 2 * Math.PI) lo = m; else hi = m; }
+  const rho = hi;
+  const pos = []; let ang = -Math.PI / 2;
+  stats.forEach((st, i) => { pos.push([rho * Math.cos(ang), rho * Math.sin(ang), ang]); ang += 2 * Math.asin(Math.min(1, (R[i] + R[(i + 1) % n] + 1) / (2 * rho))); });
+  // rotate so the gap left by rounding is shared evenly
+  const off = (2 * Math.PI - (ang + Math.PI / 2)) / 2;
+  pos.forEach((p, i) => { const a2 = p[2] + off * (i / (n - 1 || 1)); p[0] = rho * Math.cos(a2); p[1] = rho * Math.sin(a2); p[2] = a2; });
+  const svg = d3.create('svg').attr('class', 'gl-ring').attr('role', 'img').attr('aria-label', 'The five goals as touching circles, each sized by its share of the work');
+  let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+  const grow = (a, b, c, d) => { x0 = Math.min(x0, a); x1 = Math.max(x1, b); y0 = Math.min(y0, c); y1 = Math.max(y1, d); };
   stats.forEach((st, k) => {
-    const ang = -Math.PI / 2 + k * 2 * Math.PI / stats.length, gx = cx + RING * Math.cos(ang), gy = cy + RING * Math.sin(ang);
-    const R = Math.max(48, RMAX * Math.sqrt(st.d / maxD)), c = gc[st.g.name];
+    const [gx, gy, a2] = pos[k], r0 = R[k], c = gc[st.g.name];
     const share = Math.round(100 * st.d / T50), ai = Math.round(100 * st.ai / (st.d || 1));
     const tip = [st.g.name, st.g.def, share + '% of the work' + (lv ? ', ' + lv : ''), 'AI drafts or does ' + ai + '% of it'];
-    svg.append('circle').attr('cx', gx).attr('cy', gy).attr('r', R).attr('fill', d3.color(c).copy({ opacity: 0.08 }).formatRgb()).attr('stroke', c).attr('stroke-width', 1.5)
+    grow(gx - r0, gx + r0, gy - r0, gy + r0);
+    svg.append('circle').attr('cx', gx).attr('cy', gy).attr('r', r0).attr('fill', d3.color(c).copy({ opacity: 0.1 }).formatRgb()).attr('stroke', c).attr('stroke-width', 2)
       .on('mousemove', (ev) => t.show(ev, tip)).on('mouseleave', t.hide);
-    // the goal's name and numbers sit above the top circle and below the others
-    const top = k === 0, lx = gx, ly = top ? gy - R - 34 : gy + R + 22, anchor = 'middle', dy0 = 0;
-    const lab = svg.append('g').style('cursor', 'default').on('mousemove', (ev) => t.show(ev, tip)).on('mouseleave', t.hide);
-    lab.append('text').attr('x', lx).attr('y', ly + dy0).attr('text-anchor', anchor).attr('font-size', 18).attr('font-weight', 700).attr('fill', c).text(st.g.name);
-    lab.append('text').attr('x', lx).attr('y', ly + dy0 + 20).attr('text-anchor', anchor).attr('font-size', 14).attr('fill', 'var(--color-fg-muted)').text(share + '% of the work · AI drafts or does ' + ai + '%');
-    const kids = st.vs.filter((n) => shown.has(n.verb) && here[n.verb] && here[n.verb].d > 0).map((n) => ({ n, value: here[n.verb].d }));
-    if (!kids.length) { svg.append('text').attr('x', gx).attr('y', gy).attr('text-anchor', 'middle').attr('dominant-baseline', 'middle').attr('font-size', 12).attr('fill', 'var(--color-fg-muted)').text('None shown'); return; }
-    const root = d3.pack().size([2 * R - 10, 2 * R - 10]).padding(2.5)(d3.hierarchy({ children: kids }).sum((d) => d.value || 0));
+    // name and numbers sit just outside the circle, pointing away from the center
+    const cs = Math.cos(a2), sn = Math.sin(a2), lx = gx + (r0 + 10) * cs, ly = gy + (r0 + 10) * sn;
+    const anchor = Math.abs(cs) < 0.35 ? 'middle' : (cs > 0 ? 'start' : 'end');
+    const l1 = st.g.name, l2 = share + '% of the work · AI ' + ai + '%';
+    const w = Math.max(l1.length * 10.2, l2.length * 7.4);
+    const yTop = sn < -0.35 ? ly - 38 : (sn > 0.35 ? ly + 6 : ly - 16);
+    const xL = anchor === 'middle' ? lx - w / 2 : (anchor === 'start' ? lx : lx - w);
+    grow(xL, xL + w, yTop, yTop + 40);
+    const lab = svg.append('g').on('mousemove', (ev) => t.show(ev, tip)).on('mouseleave', t.hide);
+    lab.append('text').attr('x', lx).attr('y', yTop + 15).attr('text-anchor', anchor).attr('font-size', 18).attr('font-weight', 700).attr('fill', c).text(l1);
+    lab.append('text').attr('x', lx).attr('y', yTop + 35).attr('text-anchor', anchor).attr('font-size', 14).attr('fill', MUTED).text(l2);
+    const kids = st.vs.filter((nd) => shown.has(nd.verb) && here[nd.verb] && here[nd.verb].d > 0).map((nd) => ({ n: nd, value: here[nd.verb].d }));
+    if (!kids.length) { svg.append('text').attr('x', gx).attr('y', gy).attr('text-anchor', 'middle').attr('dominant-baseline', 'middle').attr('font-size', 12).attr('fill', MUTED).text('None shown'); return; }
+    const root = d3.pack().size([2 * r0 - 8, 2 * r0 - 8]).padding(2)(d3.hierarchy({ children: kids }).sum((d) => d.value || 0));
     root.leaves().forEach((lf) => {
-      const n = lf.data.n, i = here[n.verb], x = gx - R + 5 + lf.x, y = gy - R + 5 + lf.y, r = lf.r;
+      const nd = lf.data.n, i = here[nd.verb], x = gx - r0 + 4 + lf.x, y = gy - r0 + 4 + lf.y, r = lf.r;
       const dim = !MM.quads.has(i.q) || (q && !(i.subs.find((p) => p[0].includes(q))));
-      const gr = svg.append('g').attr('opacity', dim ? 0.22 : 1), fill = col(n.verb);
-      gr.append('circle').attr('cx', x).attr('cy', y).attr('r', r).attr('fill', fill).attr('stroke', 'var(--color-bg)').attr('stroke-width', 1);
+      const gr = svg.append('g').attr('opacity', dim ? 0.22 : 1), fill = col(nd.verb);
+      gr.append('circle').attr('cx', x).attr('cy', y).attr('r', r).attr('fill', fill).attr('stroke', '#FFFFFF').attr('stroke-width', 1);
       const dark = two ? d3.lab(fill).l < 60 : true;
       if (r >= 8) gr.append('text').attr('x', x).attr('y', y + 0.5).attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
-        .attr('fill', dark ? '#fff' : '#1F2328').attr('font-weight', 700).attr('font-size', Math.max(8, Math.min(17, r * 0.7))).attr('pointer-events', 'none').text(n.symbol);
+        .attr('fill', dark ? '#FFFFFF' : FG).attr('font-weight', 700).attr('font-size', Math.max(8, Math.min(17, r * 0.7))).attr('pointer-events', 'none').text(nd.symbol);
       gr.on('mousemove', (ev) => {
-        const lines = [MM.cap(n.verb), n.def, st.g.name, MM.QL[i.q] + ', ' + MM.f(i.d) + ' responsibilities' + (lv ? ', ' + lv : ''), 'Works most on ' + i.top];
-        t.show(ev, cmp ? lines.concat(cmp(n.verb)) : lines);
+        const lines = [MM.cap(nd.verb), nd.def, st.g.name, MM.QL[i.q] + ', ' + MM.f(i.d) + ' responsibilities' + (lv ? ', ' + lv : ''), 'Works most on ' + i.top];
+        t.show(ev, cmp ? lines.concat(cmp(nd.verb)) : lines);
       }).on('mouseleave', t.hide);
     });
   });
-  const wrap = MM.mk('div', 'gl-ringwrap'); wrap.appendChild(svg.node()); el.appendChild(wrap);
+  const P = 8; svg.attr('viewBox', [x0 - P, y0 - P, x1 - x0 + 2 * P, y1 - y0 + 2 * P].map((v) => Math.round(v)).join(' '));
+  const wrap = MM.mk('div', 'gl-ringwrap'); wrap.appendChild(svg.node()); lay.appendChild(wrap);
+  // beside it: where each discipline's work goes across the five goals
+  const views = MM.sel.length === 1 ? [MM.sel[0], 'All three'] : MM.sel.slice();
+  side.appendChild(MM.mk('h4', 'gl-h', 'Where the work goes' + (lv ? ', ' + lv : '')));
+  views.forEach((v) => {
+    const r = MM.tpCalc(tp, v === 'All three' ? ['uxr', 'design', 'product'] : [MM.DK[v]], '');
+    const per = goals.map((g) => d3.sum(base.filter((nd) => nd.goal === g.name), (nd) => (r.here[nd.verb] || { d: 0 }).d));
+    const T = d3.sum(per) || 1;
+    const row = MM.mk('div', 'gl-row'), bar = MM.mk('div', 'gl-bar');
+    row.append(MM.mk('span', 'gl-lab', v));
+    goals.forEach((g, i) => {
+      const p = 100 * per[i] / T, seg = MM.mk('span', 'gl-seg', p >= 9 ? Math.round(p) + '%' : '');
+      seg.style.width = p + '%'; seg.style.background = gc[g.name];
+      seg.addEventListener('pointermove', (ev) => t.show(ev, [g.name, Math.round(p) + '% of ' + (v === 'All three' ? 'all three disciplines' : v) + ' work' + (lv ? ', ' + lv : ''), MM.f(per[i]) + ' responsibilities']));
+      seg.addEventListener('pointerleave', () => t.hide());
+      bar.appendChild(seg);
+    });
+    row.appendChild(bar); side.appendChild(row);
+  });
+  side.appendChild(leg(goals.map((g) => [gc[g.name], g.name])));
+  lay.appendChild(side);
+  el.appendChild(lay);
   if (!lv) el.appendChild(MM.sw('Across all three disciplines, running studies and making sense of evidence are the two families where AI does or drafts the most, 86% of the work in each. Research puts 32% of its responsibilities there, against 16% for product and 15% for design. Setting direction and working through people, where AI does the least, already hold 43% of research work, which is the ground to grow into.'));
 };
 dash.draw('topo', (el) => {
