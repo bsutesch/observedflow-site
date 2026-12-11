@@ -10,5 +10,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/perspectives",
+      "destination": "/research",
+      "permanent": true
+    }
   ]
 }
