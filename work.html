@@ -837,7 +837,7 @@
 </details>
 <details class="mm-fold">
 <summary><h3 class="mm-h3" id="topo-h">How the actions relate, and the goals they serve</h3></summary>
-<div class="mm-how"><div><h4>What it shows</h4>Up to the 50 most-used actions, which carry about 87% of all responsibilities, and the periodic table above holds all 147. The actions slider keeps the most-used ones for whatever you have selected, and every circle stays in its place. The level buttons narrow it to postings at those levels, grouped the same way as the pay section, with internships counted as entry level. Two actions are linked when they work on the same subjects, and a thicker line means more shared responsibilities. Arrange by Goals to see the five families the actions fall into, found by grouping the actions that work on the same subjects.</div><div><h4>How to read it</h4>Each circle is an action, sized by how many responsibilities use it and colored by its group. Actions that sit close together work on the same things. Point at a circle for its definition and numbers. Pick two disciplines in the bar above to set them side by side, colored by which uses an action more. The Ask list sets the view for you and answers in a sentence.</div></div>
+<div class="mm-how"><div><h4>What it shows</h4>Up to the 50 most-used actions, which carry about 87% of all responsibilities, and the periodic table above holds all 147. The actions slider keeps the most-used ones for whatever you have selected. The level buttons narrow it to postings at those levels, grouped the same way as the pay section, with internships counted as entry level. Each action sits inside the circle of its goal family, and two actions are linked when they work on the same subjects, with a thicker line for more shared responsibilities. The picture moves as it settles, pulled by those links, and you can drag any action to see what pulls on it. Arrange by Goals to see the five families the actions fall into, found by grouping the actions that work on the same subjects.</div><div><h4>How to read it</h4>Each circle is an action, sized by how many responsibilities use it and colored by its group. Actions that sit close together work on the same things. Point at a circle for its definition and numbers. Pick two disciplines in the bar above to set them side by side, colored by which uses an action more. The Ask list sets the view for you and answers in a sentence.</div></div>
 <div class="tp-bar" id="tp-bar">
 <div class="mm-ctl tp-mode" role="group" aria-label="Arrange">
 <span class="lbl">Arrange</span>
@@ -1937,6 +1937,62 @@ MM.zoomable = (node, key) => {
   node.__zm = z;
   if (MM.tpZoom[key]) sel.call(z.transform, MM.tpZoom[key]);
 };
+// the network's layout: each action is pulled toward the home of its goal family, linked actions pull on each
+// other by how many subjects they share, and the picture settles in motion so the reader sees which ties win
+MM.netPos = MM.netPos || {};
+MM.netForce = (svg, tp, W, H, nodes, links) => {
+  if (MM.netSim) MM.netSim.stop();
+  const goals = tp.rows.filter((r) => r.t === 'g').sort((a, b) => a.i - b.i);
+  const gi = {}; goals.forEach((g, i) => { gi[g.name] = i; });
+  const cx = W / 2, cy = H / 2 + 8, RX = W * 0.36, RY = H * 0.33;
+  const home = goals.map((g, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / goals.length; return [cx + RX * Math.cos(a), cy + RY * Math.sin(a)]; });
+  const hg = svg.insert('g', ':first-child').attr('class', 'net-goals');
+  const hulls = goals.map((g, i) => {
+    const c = MM.GC[i], gr = hg.append('g');
+    const circ = gr.append('circle').attr('fill', d3.color(c).copy({ opacity: 0.07 }).formatRgb()).attr('stroke', c).attr('stroke-opacity', 0.45).attr('stroke-width', 1.5);
+    const txt = gr.append('text').attr('text-anchor', 'middle').attr('font-size', 13).attr('font-weight', 700).attr('fill', c).text(g.name);
+    return { g, circ, txt, gr };
+  });
+  const N = nodes.map((o) => {
+    const k = gi[o.n.goal] || 0, p = MM.netPos[o.n.verb];
+    return Object.assign(o, { id: o.n.verb, k, x: p ? p[0] : home[k][0] + (Math.random() - 0.5) * 60, y: p ? p[1] : home[k][1] + (Math.random() - 0.5) * 60 });
+  });
+  const byId = {}; N.forEach((o) => { byId[o.id] = o; });
+  const wmax = d3.max(links, (l) => l.w) || 1;
+  const L = links.filter((l) => byId[l.a] && byId[l.b]).map((l) => Object.assign({}, l, { source: l.a, target: l.b, same: byId[l.a].k === byId[l.b].k }));
+  const place = () => {
+    N.forEach((o) => { o.x = Math.max(o.r + 6, Math.min(W - o.r - 6, o.x)); o.y = Math.max(o.r + 22, Math.min(H - o.r - 20, o.y)); o.gr.attr('transform', 'translate(' + o.x.toFixed(1) + ',' + o.y.toFixed(1) + ')'); MM.netPos[o.id] = [o.x, o.y]; });
+    L.forEach((l) => l.els.forEach((e) => e.attr('x1', l.source.x).attr('y1', l.source.y).attr('x2', l.target.x).attr('y2', l.target.y)));
+    hulls.forEach((h, i) => {
+      const m = N.filter((o) => o.k === i);
+      if (!m.length) { h.gr.attr('display', 'none'); return; }
+      h.gr.attr('display', null);
+      const mx = d3.mean(m, (o) => o.x), my = d3.mean(m, (o) => o.y);
+      const R = d3.max(m, (o) => Math.hypot(o.x - mx, o.y - my) + o.r) + 18;
+      h.circ.attr('cx', mx).attr('cy', my).attr('r', R);
+      const up = my <= cy, ty = up ? my - R - 6 : my + R + 16;
+      h.txt.attr('x', mx).attr('y', Math.max(14, Math.min(H - 4, ty)));
+    });
+  };
+  const sim = d3.forceSimulation(N)
+    .force('link', d3.forceLink(L).id((o) => o.id).distance((l) => (l.same ? 46 : 150)).strength((l) => (l.same ? 0.05 + 0.3 * Math.sqrt(l.w / wmax) : 0.003 + 0.03 * Math.sqrt(l.w / wmax))))
+    .force('x', d3.forceX((o) => home[o.k][0]).strength(0.24))
+    .force('y', d3.forceY((o) => home[o.k][1]).strength(0.24))
+    .force('charge', d3.forceManyBody().strength(-55).distanceMax(120))
+    .force('collide', d3.forceCollide((o) => o.r + 15).iterations(2))
+    .alphaDecay(0.03).on('tick', place);
+  const settled = nodes.every((o) => MM.netPos[o.n.verb]);
+  sim.alpha(settled ? 0.35 : 1);
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { sim.stop(); sim.tick(300); place(); }
+  else place();
+  // drag an action to see what pulls on it; it springs back into place when released
+  N.forEach((o) => o.gr.call(d3.drag().clickDistance(4)
+    .on('start', (ev) => { ev.sourceEvent.stopPropagation(); if (!ev.active) sim.alphaTarget(0.25).restart(); o.fx = o.x; o.fy = o.y; })
+    .on('drag', (ev) => { o.fx = ev.x; o.fy = ev.y; })
+    .on('end', (ev) => { if (!ev.active) sim.alphaTarget(0); o.fx = null; o.fy = null; })));
+  MM.netSim = sim;
+  return sim;
+};
 // size a chart so it fits on screen below the pinned bars, whatever sits above it in the panel
 MM.fitSvg = (el, node, ref) => {
   const bar = document.getElementById('tp-bar'), bh = bar && getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight + 10 : 0;
@@ -2059,7 +2115,7 @@ dash.draw('topo', (el) => {
     : (MM.sel.length === 2 ? { a: MM.sel[0], b: MM.sel[1], la: MM.cap(MM.short[MM.sel[0]]), lb: MM.cap(MM.short[MM.sel[1]]) } : null);
   const base = tp.base, P = {}; base.forEach((n) => { P[n.verb] = n; });
   const lv = MM.lvName();
-  const W = 960, H = 700;
+  const W = 980, H = 780;
   const svg = d3.create('svg').attr('viewBox', '0 0 ' + W + ' ' + H).attr('class', 'topo-svg');
   const hitIn = (i) => (q && i ? i.subs.find((p) => p[0].includes(q)) || null : null);
   const leg = MM.mk('div', 'tp-leg');
@@ -2075,6 +2131,7 @@ dash.draw('topo', (el) => {
   const pick = (gr, n) => gr.style('cursor', 'pointer')
     .on('click', (ev) => { ev.stopPropagation(); MM.tpSel = MM.tpSel === n.verb ? '' : n.verb; t.hide(); dash.draw('topo'); });
 
+  if (MM.netSim) MM.netSim.stop();
   if (MM.tpMode === 'goal') { MM.drawGoals(el, tp, t, q, lv); return; }
   if (!C) {
     // one discipline, or all three together, colored by group
@@ -2109,22 +2166,26 @@ dash.draw('topo', (el) => {
       if (sel && !near.has(n.verb)) return true;
       return false;
     };
+    const FN = [], FL = [];
     edges.forEach((e) => {
       const a = P[e.a], b = P[e.b];
-      if (!a || !b || e.w < thr || !live(here[e.a]) || !live(here[e.b]) || !shown.has(e.a) || !shown.has(e.b)) return;
-      if (sel && e.a !== sel && e.b !== sel) return;
+      if (!a || !b || !live(here[e.a]) || !live(here[e.b]) || !shown.has(e.a) || !shown.has(e.b)) return;
+      const vis = e.w >= thr && !(sel && e.a !== sel && e.b !== sel);
+      const fl = { a: e.a, b: e.b, w: e.w, els: [] }; FL.push(fl);
+      if (!vis) return;
       const dim = dimN(a) || dimN(b);
-      svg.append('line').attr('x1', a.x * W).attr('y1', a.y * H).attr('x2', b.x * W).attr('y2', b.y * H)
-        .attr('stroke', '#C3C8CF').attr('stroke-opacity', dim ? 0.12 : 0.6).attr('stroke-width', 1 + 6 * Math.sqrt(e.w / wmax));
-      svg.append('line').attr('x1', a.x * W).attr('y1', a.y * H).attr('x2', b.x * W).attr('y2', b.y * H)
+      fl.els.push(svg.append('line')
+        .attr('stroke', '#C3C8CF').attr('stroke-opacity', dim ? 0.12 : 0.6).attr('stroke-width', 1 + 6 * Math.sqrt(e.w / wmax)));
+      fl.els.push(svg.append('line')
         .attr('stroke', 'transparent').attr('stroke-width', 12)
         .on('mousemove', (ev) => t.show(ev, [MM.cap(e.a) + ' + ' + e.b, MM.f(e.w) + ' responsibilities where the two actions work on the same subjects', 'Mostly ' + res.top(e.a, e.b)]))
-        .on('mouseleave', t.hide);
+        .on('mouseleave', t.hide));
     });
     base.forEach((n) => {
       if (!shown.has(n.verb)) return;
-      const i = here[n.verb], on = live(i), r = rOf(n), x = n.x * W, y = n.y * H, dim = dimN(n);
+      const i = here[n.verb], on = live(i), r = rOf(n), x = 0, y = 0, dim = dimN(n);
       const gr = svg.append('g').attr('opacity', dim ? 0.22 : 1);
+      FN.push({ n, r, gr });
       if (on) pick(gr, n);
       gr.on('mousemove', (ev) => {
         const lines = [MM.cap(n.verb), n.def];
@@ -2143,6 +2204,7 @@ dash.draw('topo', (el) => {
       label(gr, n, x, y, r, dim, on);
     });
     svg.on('click', () => { if (MM.tpSel) { MM.tpSel = ''; dash.draw('topo'); } });
+    MM.netForce(svg, tp, W, H, FN, FL);
     el.appendChild(svg.node()); MM.fitSvg(el, svg.node()); MM.zoomable(svg.node(), 'net');
     if (sel && live(here[sel])) {
       const side = MM.mk('div', 'tp-side');
@@ -2157,7 +2219,7 @@ dash.draw('topo', (el) => {
       side.appendChild(MM.mk('div', 'tph', 'Select the circle again, or the background, to release.'));
       el.appendChild(side);
     }
-    el.appendChild(MM.sw('The actions people keep are not islands. Lead, own, drive, define and partner form one tight cluster around strategy, execution and the roadmap, so growing into one of them pulls the others closer.'));
+    if (!lv) el.appendChild(MM.sw('The actions people keep are not islands. Lead, own, drive, define and partner form one tight cluster around strategy, execution and the roadmap, so growing into one of them pulls the others closer.'));
     return;
   }
 
@@ -2220,26 +2282,29 @@ dash.draw('topo', (el) => {
     if (sel && !near.has(n.verb)) return true;
     return false;
   };
+  const FN = [], FL = [];
   L.forEach((e) => {
     const a = P[e.a], b = P[e.b];
-    if (!a || !b || e.avg < thr || !shown.has(e.a) || !shown.has(e.b)) return;
-    if (sel && e.a !== sel && e.b !== sel) return;
+    if (!a || !b || !shown.has(e.a) || !shown.has(e.b)) return;
+    const fl = { a: e.a, b: e.b, w: e.avg, els: [] }; FL.push(fl);
+    if (e.avg < thr || (sel && e.a !== sel && e.b !== sel)) return;
     const dim = dimN(a) || dimN(b);
     // links stay neutral here: a smaller group shares fewer subjects by chance, so a link's lean would mislead
-    svg.append('line').attr('x1', a.x * W).attr('y1', a.y * H).attr('x2', b.x * W).attr('y2', b.y * H)
+    fl.els.push(svg.append('line')
       .attr('stroke', '#C3C8CF').attr('stroke-opacity', dim ? 0.1 : 0.55)
-      .attr('stroke-width', 1 + 6 * Math.sqrt(e.avg / wmax));
-    svg.append('line').attr('x1', a.x * W).attr('y1', a.y * H).attr('x2', b.x * W).attr('y2', b.y * H)
+      .attr('stroke-width', 1 + 6 * Math.sqrt(e.avg / wmax)));
+    fl.els.push(svg.append('line')
       .attr('stroke', 'transparent').attr('stroke-width', 12)
       .on('mousemove', (ev) => t.show(ev, [MM.cap(e.a) + ' + ' + e.b,
         C.la + ': ' + MM.f(e.wa) + ' shared responsibilities', C.lb + ': ' + MM.f(e.wb) + ' shared responsibilities',
         'Mostly ' + e.top()]))
-      .on('mouseleave', t.hide);
+      .on('mouseleave', t.hide));
   });
   base.forEach((n) => {
     if (!shown.has(n.verb)) return;
-    const v = n.verb, da = nd(v), db = md(v), on = da + db >= 10, s = lean(da, db), r = rOf(n), x = n.x * W, y = n.y * H, dim = dimN(n);
+    const v = n.verb, da = nd(v), db = md(v), on = da + db >= 10, s = lean(da, db), r = rOf(n), x = 0, y = 0, dim = dimN(n);
     const gr = svg.append('g').attr('opacity', dim ? 0.22 : 1);
+    FN.push({ n, r, gr });
     if (on) pick(gr, n);
     gr.on('mousemove', (ev) => {
       const lines = [MM.cap(v), n.def,
@@ -2259,6 +2324,7 @@ dash.draw('topo', (el) => {
     label(gr, n, x, y, r, dim, on);
   });
   svg.on('click', () => { if (MM.tpSel) { MM.tpSel = ''; dash.draw('topo'); } });
+  MM.netForce(svg, tp, W, H, FN, FL);
   el.appendChild(svg.node()); MM.fitSvg(el, svg.node()); MM.zoomable(svg.node(), 'net');
   // where the two sides differ most, leaving out actions with too few responsibilities to judge
   const diff = MM.mk('div', 'tp-diff');
