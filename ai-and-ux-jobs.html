@@ -589,12 +589,29 @@
 .gl-head .tp-stat,.gl-head .tp-leg{margin:0}
 .gl-lay{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px 20px;align-items:center}
 .gl-ringwrap{display:flex;justify-content:center}
-.gl-ring{display:block;width:100%;height:auto;max-height:max(380px,calc(100vh - var(--tp-top,0px) - 190px))}
+.gl-ring{display:block;width:100%;height:auto}
 .gl-side .gl-h{margin:0 0 8px;font-size:.9rem}
 .gl-side .gl-row{grid-template-columns:1fr;gap:3px;margin:0 0 10px}
 .gl-side .tp-leg{flex-direction:column;gap:4px}
 @media (max-width:900px){.gl-lay{grid-template-columns:1fr}.gl-ring{max-height:none}}
-.tp-bar .tp-dl{margin-left:auto;font:inherit;font-size:12.5px;font-weight:600;padding:3px 12px;min-height:28px;border-radius:9999px;border:1px solid var(--color-fg);background:var(--color-fg);color:var(--color-bg);cursor:pointer}
+.tp-bar .tp-dl{font:inherit;font-size:12.5px;font-weight:600;padding:3px 12px;min-height:28px;border-radius:9999px;border:1px solid var(--color-fg);background:var(--color-fg);color:var(--color-bg);cursor:pointer}
+/* network view: legend and count share one line, and the chart fits below the pinned bars */
+.mm-topo > .tp-leg{display:inline-flex;margin:0 16px 4px 0;vertical-align:middle}
+.mm-topo > .tp-stat{display:inline-block;margin:0 0 4px;vertical-align:middle}
+.mm-topo .topo-svg{margin:0 auto}
+.mm-topo > .tp-side{position:absolute;top:44px;right:12px;width:290px;max-height:calc(100% - 60px);overflow:auto;margin:0;background:var(--color-bg);box-shadow:0 6px 20px rgba(16,24,40,.12);z-index:3}
+@media (max-width:900px){.mm-topo .topo-svg,.gl-ring{max-height:none!important}.mm-topo > .tp-side{position:static;width:auto;box-shadow:none}}
+.tp-zoom{display:inline-flex;border:1px solid var(--color-border-line);border-radius:9999px;overflow:hidden}
+.tp-zoom .tp-z{font:inherit;font-size:14px;font-weight:700;min-width:32px;min-height:28px;padding:0 10px;border:0;border-right:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg);cursor:pointer}
+.tp-zoom .tp-z:last-child{border-right:0}
+.tp-zoom .tp-z0{font-size:12px;font-weight:600}
+.tp-zoom .tp-z:hover{background:var(--color-panel,#F6F8FA)}
+.topo-svg.zoomed,.gl-ring.zoomed{cursor:grab}
+.topo-svg.zoomed:active,.gl-ring.zoomed:active{cursor:grabbing}
+.tp-tools{display:inline-flex;align-items:center;gap:8px;margin-left:auto}
+.tp-bar select{max-width:210px}
+.tp-bar .mm-search input{width:140px}
+.tp-bar .tp-slide input{width:90px}
 </style>
 </head>
 <body>
@@ -837,7 +854,8 @@
 <label class="mm-search tp-find"><span class="lbl">Find</span><input type="search" id="tp-q" placeholder="Such as roadmap" autocomplete="off"></label>
 <label class="tp-slide"><span class="lbl">Actions</span><input type="range" id="tp-n" min="10" max="50" step="5" value="50" aria-label="Actions shown"></label>
 <label class="tp-slide"><span class="lbl">Hide weaker links</span><input type="range" id="tp-min" min="0" max="90" step="5" value="0"></label>
-<button type="button" class="mm-dl tp-dl" id="tp-dl" data-target="#topoviz">Download PNG</button>
+<span class="tp-tools"><span class="tp-zoom" role="group" aria-label="Zoom"><button type="button" class="tp-z" data-z="0.7" aria-label="Zoom out" title="Zoom out">&minus;</button><button type="button" class="tp-z" data-z="1.4" aria-label="Zoom in" title="Zoom in">+</button><button type="button" class="tp-z tp-z0" data-z="0" title="Back to the full view">Reset</button></span>
+<button type="button" class="mm-dl tp-dl" id="tp-dl" data-target="#topoviz">Download PNG</button></span>
 </div>
 <div class="mm-topo dash-skeleton" id="topoviz" data-draw="topo" data-source="topology"></div>
 </details>
@@ -1281,6 +1299,13 @@ document.querySelectorAll('.mm-fold').forEach((d) => d.addEventListener('toggle'
 MM.tpQ = ''; MM.tpMin = 0; MM.tpSel = '';
 MM.tpN = 50;
 MM.tpMode = 'net';
+// zoom buttons act on whichever chart is showing
+MM.zoomBy = (k) => {
+  const node = document.querySelector('#topoviz svg.topo-svg, #topoviz svg.gl-ring'); if (!node || !node.__zm) return;
+  const s = d3.select(node).transition().duration(250);
+  if (k === 0) s.call(node.__zm.transform, d3.zoomIdentity); else s.call(node.__zm.scaleBy, k);
+};
+document.querySelectorAll('.tp-z').forEach((b) => b.addEventListener('click', () => MM.zoomBy(Number(b.dataset.z))));
 MM.tpDlTitle = () => (MM.tpMode === 'goal' ? 'The goals the actions serve' : 'How the actions relate') + ': ' + MM.scopeName() + (MM.tpLv.size === MM.TPL.length ? '' : ', ' + MM.TPL.filter((x) => MM.tpLv.has(x)).join(', ').toLowerCase() + ' level');
 document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('#tp-dl'); if (b) b._title = MM.tpDlTitle(); }, true);
 MM.syncMode = () => { document.querySelectorAll('.tp-m').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.mode === MM.tpMode))); const w = document.getElementById('tp-min'); if (w) w.closest('label').hidden = MM.tpMode === 'goal'; };
@@ -1824,6 +1849,25 @@ MM.tpCalc = (tp, discs, sg) => {
   tp.cache.set(key, res);
   return res;
 };
+// zoom: wrap a chart's contents in one group and let the zoom buttons (or ctrl/cmd + scroll, or dragging once zoomed) move it
+MM.tpZoom = MM.tpZoom || {};
+MM.zoomable = (node, key) => {
+  const sel = d3.select(node), vb = (node.getAttribute('viewBox') || '0 0 100 100').split(/\s+/).map(Number);
+  const g = sel.append('g').attr('class', 'zm');
+  [...node.childNodes].forEach((c) => { if (c !== g.node() && c.nodeName !== 'defs') g.node().appendChild(c); });
+  const z = d3.zoom().scaleExtent([1, 6]).translateExtent([[vb[0], vb[1]], [vb[0] + vb[2], vb[1] + vb[3]]]).extent([[vb[0], vb[1]], [vb[0] + vb[2], vb[1] + vb[3]]])
+    .filter((ev) => ev.type === 'wheel' ? (ev.ctrlKey || ev.metaKey) : (!ev.button && (ev.type !== 'mousedown' || d3.zoomTransform(node).k > 1)))
+    .on('zoom', (ev) => { g.attr('transform', ev.transform); MM.tpZoom[key] = ev.transform; node.classList.toggle('zoomed', ev.transform.k > 1.01); });
+  sel.call(z).on('dblclick.zoom', null);
+  node.__zm = z;
+  if (MM.tpZoom[key]) sel.call(z.transform, MM.tpZoom[key]);
+};
+// size a chart so it fits on screen below the pinned bars, whatever sits above it in the panel
+MM.fitSvg = (el, node, ref) => {
+  const bar = document.getElementById('tp-bar'), bh = bar && getComputedStyle(bar).position === 'sticky' ? bar.offsetHeight + 10 : 0;
+  const above = Math.max(0, (ref || node).getBoundingClientRect().top - el.getBoundingClientRect().top);
+  node.style.maxHeight = 'max(240px, calc(100vh - var(--tp-top, 0px) - ' + Math.round(bh + above + 40) + 'px))';
+};
 // ---- the goals arrangement: the same actions, grouped into the five families the clustering found ----
 MM.GC = ['#8C6D1F', '#2F6F73', '#A4502E', '#4B5D85', '#6B7F3A'];
 MM.drawGoals = (el, tp, t, q, lv) => {
@@ -1925,6 +1969,8 @@ MM.drawGoals = (el, tp, t, q, lv) => {
   side.appendChild(leg(goals.map((g) => [gc[g.name], g.name])));
   lay.appendChild(side);
   el.appendChild(lay);
+  MM.fitSvg(el, svg.node(), lay);
+  MM.zoomable(svg.node(), 'goal');
   if (!lv) el.appendChild(MM.sw('Across all three disciplines, running studies and making sense of evidence are the two families where AI does or drafts the most, 86% of the work in each. Research puts 32% of its responsibilities there, against 16% for product and 15% for design. Setting direction and working through people, where AI does the least, already hold 43% of research work, which is the ground to grow into.'));
 };
 dash.draw('topo', (el) => {
@@ -2022,7 +2068,7 @@ dash.draw('topo', (el) => {
       label(gr, n, x, y, r, dim, on);
     });
     svg.on('click', () => { if (MM.tpSel) { MM.tpSel = ''; dash.draw('topo'); } });
-    el.appendChild(svg.node());
+    el.appendChild(svg.node()); MM.fitSvg(el, svg.node()); MM.zoomable(svg.node(), 'net');
     if (sel && live(here[sel])) {
       const side = MM.mk('div', 'tp-side');
       const links = edges.filter((e) => (e.a === sel || e.b === sel) && shown.has(e.a) && shown.has(e.b)).sort((a, b) => b.w - a.w).slice(0, 8);
@@ -2138,7 +2184,7 @@ dash.draw('topo', (el) => {
     label(gr, n, x, y, r, dim, on);
   });
   svg.on('click', () => { if (MM.tpSel) { MM.tpSel = ''; dash.draw('topo'); } });
-  el.appendChild(svg.node());
+  el.appendChild(svg.node()); MM.fitSvg(el, svg.node()); MM.zoomable(svg.node(), 'net');
   // where the two sides differ most, leaving out actions with too few responsibilities to judge
   const diff = MM.mk('div', 'tp-diff');
   const colOf = (title, list, side) => {
