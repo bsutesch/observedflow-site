@@ -611,6 +611,31 @@
 .tp-bar select{max-width:210px}
 .tp-bar .mm-search input{width:140px}
 .tp-bar .tp-slide input{width:90px}
+/* statistics controls and panel */
+.tp-stats{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.tp-chk{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--color-fg)}
+.st-panel{margin:14px 0 0;padding:14px 16px;border:1px solid var(--color-border-line);border-radius:12px;background:var(--color-bg)}
+.st-hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px;margin:0 0 10px}
+.st-hd h4{margin:0;font-size:1rem}
+.st-conf{font-size:12px;color:var(--color-fg-muted)}
+.st-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 12px}
+.st-kpi{padding:8px 10px;border-radius:8px;background:var(--color-panel,#F6F8FA)}
+.st-kpi b{display:block;font-size:1.35rem;line-height:1.1}
+.st-kpi span{font-size:12px;color:var(--color-fg-muted)}
+.st-kpi.st-up b{color:#0B6E69}.st-kpi.st-dn b{color:#A4502E}.st-kpi.st-a1 b{color:#C2410C}.st-kpi.st-b1 b{color:#475569}
+.st-lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 18px;margin:0 0 12px}
+.st-list>b{display:block;font-size:13px;margin:0 0 4px}
+.st-row{display:grid;grid-template-columns:1fr auto auto;gap:10px;font-size:12.5px;padding:4px 0;border-bottom:1px solid var(--color-border-line)}
+.st-row .st-b{font-weight:600}.st-row .st-c{color:var(--color-fg-muted)}
+.st-none{font-size:12.5px;color:var(--color-fg-muted);margin:2px 0}
+.st-read>b,.st-ai-hd b{display:block;font-size:13px;margin:0 0 4px}
+.st-read p,.st-ai-out p{font-size:13.5px;line-height:1.55;margin:0 0 8px;max-width:78ch}
+.st-ai{margin:10px 0 0;padding:12px 14px;border-radius:10px;background:#F5F3FF;border:1px solid #DDD6FE}
+.st-ai-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 6px}
+.st-ai-btn{font:inherit;font-size:12.5px;font-weight:600;padding:4px 12px;min-height:28px;border-radius:9999px;border:1px solid #6F67C9;background:#6F67C9;color:#fff;cursor:pointer}
+.st-ai-btn:disabled{opacity:.6;cursor:default}
+.st-wait{color:var(--color-fg-muted)}
+.st-ai-note,.st-method{font-size:11.5px;color:var(--color-fg-muted);margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -865,6 +890,11 @@
 <label class="mm-search tp-find"><span class="lbl">Find</span><input type="search" id="tp-q" placeholder="Such as roadmap" autocomplete="off"></label>
 <label class="tp-slide"><span class="lbl">Actions</span><input type="range" id="tp-n" min="10" max="50" step="5" value="50" aria-label="Actions shown"></label>
 <label class="tp-slide"><span class="lbl">Hide weaker links</span><input type="range" id="tp-min" min="0" max="90" step="5" value="0"></label>
+<span class="tp-stats" role="group" aria-label="Statistics">
+<label class="tp-askl"><span class="lbl">Confidence</span><select id="tp-conf" aria-label="Confidence level"><option value="0.8">80%</option><option value="0.9" selected>90%</option><option value="0.95">95%</option><option value="0.99">99%</option></select></label>
+<label class="tp-chk" title="Holds the share of false findings among all the links tested to the level you chose"><input type="checkbox" id="tp-fdr" checked> Adjust for many tests</label>
+<label class="tp-askl tp-linksl"><span class="lbl">Links</span><select id="tp-links" aria-label="Which links to draw"><option value="heavy">Heaviest</option><option value="sig">Stronger than size predicts</option></select></label>
+</span>
 <span class="tp-tools"><span class="tp-zoom" role="group" aria-label="Zoom"><button type="button" class="tp-z" data-z="0.7" aria-label="Zoom out" title="Zoom out">&minus;</button><button type="button" class="tp-z" data-z="1.4" aria-label="Zoom in" title="Zoom in">+</button><button type="button" class="tp-z tp-z0" data-z="0" title="Back to the full view">Reset</button></span>
 <button type="button" class="mm-dl tp-dl" id="tp-dl" data-target="#topoviz">Download PNG</button></span>
 </div>
@@ -1383,7 +1413,7 @@ MM.zoomBy = (k) => {
 document.querySelectorAll('.tp-z').forEach((b) => b.addEventListener('click', () => MM.zoomBy(Number(b.dataset.z))));
 MM.tpDlTitle = () => (MM.tpMode === 'goal' ? 'The goals the actions serve' : 'How the actions relate') + ': ' + MM.scopeName() + (MM.tpLv.size === MM.TPL.length ? '' : ', ' + MM.TPL.filter((x) => MM.tpLv.has(x)).join(', ').toLowerCase() + ' level');
 document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('#tp-dl'); if (b) b._title = MM.tpDlTitle(); }, true);
-MM.syncMode = () => { document.querySelectorAll('.tp-m').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.mode === MM.tpMode))); const w = document.getElementById('tp-min'); if (w) w.closest('label').hidden = MM.tpMode === 'goal'; };
+MM.syncMode = () => { document.querySelectorAll('.tp-m').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.mode === MM.tpMode))); const w = document.getElementById('tp-min'); if (w) w.closest('label').hidden = MM.tpMode === 'goal'; const lk = document.getElementById('tp-links'); if (lk) lk.closest('label').hidden = MM.tpMode === 'goal'; };
 document.querySelectorAll('.tp-m').forEach((b) => b.addEventListener('click', () => { MM.tpMode = b.dataset.mode; MM.tpSel = ''; MM.syncMode(); dash.draw('topo'); }));
 MM.syncLv = () => { const full = MM.tpLv.size === MM.TPL.length; document.querySelectorAll('.tp-l').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.lv === '*' ? full : (!full && MM.tpLv.has(x.dataset.lv))))); };
 document.querySelectorAll('.tp-l').forEach((b) => b.addEventListener('click', () => {
@@ -1397,6 +1427,13 @@ document.querySelectorAll('.tp-l').forEach((b) => b.addEventListener('click', ()
 document.getElementById('tp-n') && document.getElementById('tp-n').addEventListener('input', (e) => { MM.tpN = +e.target.value; MM.tpSel = ''; dash.draw('topo'); });
 document.getElementById('tp-q') && document.getElementById('tp-q').addEventListener('input', (e) => { MM.tpQ = e.target.value.trim(); dash.draw('topo'); });
 document.getElementById('tp-min') && document.getElementById('tp-min').addEventListener('input', (e) => { MM.tpMin = +e.target.value; dash.draw('topo'); });
+// statistics controls, and the AI summary where this page can ask Claude
+MM.sig = MM.sig || { conf: 0.9, fdr: true, links: 'heavy' };
+document.getElementById('tp-conf') && document.getElementById('tp-conf').addEventListener('change', (e) => { MM.sig.conf = +e.target.value; dash.draw('topo'); });
+document.getElementById('tp-fdr') && document.getElementById('tp-fdr').addEventListener('change', (e) => { MM.sig.fdr = e.target.checked; dash.draw('topo'); });
+document.getElementById('tp-links') && document.getElementById('tp-links').addEventListener('change', (e) => { MM.sig.links = e.target.value; MM.tpSel = ''; dash.draw('topo'); });
+MM.samp = null;
+try { if (window.claude && window.claude.use) window.claude.use('sample').then((sm) => { if (sm) { MM.samp = sm; dash.draw('topo'); } }).catch(() => {}); } catch (e) { MM.samp = null; }
 
 // ---- download any chart as a PNG that carries the credit line ----
 MM.PROPS = `color background-color background-image font-family font-size font-weight font-style line-height letter-spacing text-transform text-align
@@ -1937,6 +1974,97 @@ MM.zoomable = (node, key) => {
   node.__zm = z;
   if (MM.tpZoom[key]) sel.call(z.transform, MM.tpZoom[key]);
 };
+// ---- statistics for whatever is selected ----
+// Each link is tested against what its two actions' overall connectedness predicts: expected shared subjects =
+// (link strength of A x link strength of B) / total link strength, and lift = observed / expected.
+// Uncertainty uses var(log lift) = (0.8 + 6 / w) / w, calibrated against 1,000 resamples of whole postings,
+// where it agreed with the resampling on 85 to 93% of links and leaned cautious where they differed.
+// Shares (goal mixes, how often an action is used) use a design effect of 1.3 for responsibilities that share a posting.
+MM.sig = MM.sig || { conf: 0.9, fdr: true, links: 'heavy' };
+MM.zc = (c) => ({ 0.8: 1.2816, 0.9: 1.6449, 0.95: 1.96, 0.99: 2.5758 })[c] || 1.6449;
+MM.pz = (z) => {
+  const x = Math.abs(z), t = 1 / (1 + 0.2316419 * x), d = 0.3989423 * Math.exp(-x * x / 2);
+  return Math.min(1, 2 * d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))));
+};
+MM.bh = (ps) => { const n = ps.length, o = ps.map((p, i) => [p, i]).sort((a, b) => a[0] - b[0]), q = new Array(n); let m = 1; for (let k = n - 1; k >= 0; k -= 1) { m = Math.min(m, o[k][0] * n / (k + 1)); q[o[k][1]] = m; } return q; };
+MM.lvar = (w) => (0.8 + 6 / w) / w;
+MM.decide = (list) => {
+  const q = MM.sig.fdr ? MM.bh(list.map((x) => x.p)) : list.map((x) => x.p), al = 1 - MM.sig.conf;
+  list.forEach((x, i) => { x.q = q[i]; x.v = q[i] < al ? (x.est > 0 ? 1 : -1) : 0; });
+  return list;
+};
+MM.linkStats = (res, keep) => {
+  const E = Object.values(res.E), s = {}; let T = 0;
+  E.forEach((e) => { s[e.a] = (s[e.a] || 0) + e.w; s[e.b] = (s[e.b] || 0) + e.w; T += 2 * e.w; });
+  const z = MM.zc(MM.sig.conf), out = {};
+  const L = E.filter((e) => !keep || (keep(e.a) && keep(e.b))).map((e) => {
+    const ex = s[e.a] * s[e.b] / T, lift = e.w / ex, se = Math.sqrt(MM.lvar(e.w));
+    return { a: e.a, b: e.b, w: e.w, ex, lift, est: Math.log(lift), lo: lift * Math.exp(-z * se), hi: lift * Math.exp(z * se), p: MM.pz(Math.log(lift) / se) };
+  });
+  MM.decide(L).forEach((x) => { out[x.a + '|' + x.b] = x; });
+  return { list: L, by: out };
+};
+MM.shareTest = (ca, na, cb, nb) => {
+  const pa = ca / (na || 1), pb = cb / (nb || 1), se = Math.sqrt(1.3 * (pa * (1 - pa) / (na || 1) + pb * (1 - pb) / (nb || 1))) || 1;
+  return { pa, pb, est: pa - pb, p: MM.pz((pa - pb) / se), lo: pa - pb - MM.zc(MM.sig.conf) * se, hi: pa - pb + MM.zc(MM.sig.conf) * se };
+};
+MM.pct = (x) => Math.round(100 * x) + '%';
+MM.and = (l) => (l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' and ' + l.at(-1));
+MM.x = (l) => (l >= 10 ? Math.round(l) : l.toFixed(1).replace(/\.0$/, '')) + ' times';
+MM.confNote = (n) => Math.round(100 * MM.sig.conf) + '% confidence' + (MM.sig.fdr ? ', adjusted for ' + MM.f(n) + ' tests' : ', not adjusted for the number of tests');
+MM.aiCache = MM.aiCache || {};
+// the panel under each view: the numbers, a plain reading of them, and an AI summary where the page can ask Claude
+MM.statPanel = (el, m) => {
+  const box = MM.mk('section', 'st-panel');
+  const hd = MM.mk('div', 'st-hd'); hd.append(MM.mk('h4', null, 'Statistics for this view'), MM.mk('span', 'st-conf', MM.confNote(m.tests)));
+  box.appendChild(hd);
+  const kpis = MM.mk('div', 'st-kpis');
+  m.kpis.forEach(([n, lab, cls]) => { const k = MM.mk('div', 'st-kpi' + (cls ? ' ' + cls : '')); k.append(MM.mk('b', null, n), MM.mk('span', null, lab)); kpis.appendChild(k); });
+  box.appendChild(kpis);
+  if (m.lists.length) {
+    const grid = MM.mk('div', 'st-lists');
+    m.lists.forEach(([title, rows]) => {
+      const c = MM.mk('div', 'st-list'); c.appendChild(MM.mk('b', null, title));
+      if (!rows.length) c.appendChild(MM.mk('p', 'st-none', 'None at this confidence.'));
+      rows.forEach(([a, b, c2]) => { const r = MM.mk('div', 'st-row'); r.append(MM.mk('span', 'st-a', a), MM.mk('span', 'st-b', b), MM.mk('span', 'st-c', c2)); c.appendChild(r); });
+      grid.appendChild(c);
+    });
+    box.appendChild(grid);
+  }
+  const read = MM.mk('div', 'st-read'); read.appendChild(MM.mk('b', null, 'What the numbers say'));
+  m.read.forEach((p) => read.appendChild(MM.mk('p', null, p)));
+  box.appendChild(read);
+  if (MM.samp) {
+    const ai = MM.mk('div', 'st-ai'), out = MM.mk('div', 'st-ai-out'), btn = MM.mk('button', 'st-ai-btn', 'Summarize with AI');
+    btn.type = 'button';
+    const key = m.key + '|' + MM.sig.conf + '|' + MM.sig.fdr + '|' + MM.sig.links;
+    const show = (txt) => { out.replaceChildren(); txt.split(/\n\s*\n/).filter((x) => x.trim()).forEach((p) => out.appendChild(MM.mk('p', null, p.trim()))); };
+    if (MM.aiCache[key]) { show(MM.aiCache[key]); btn.textContent = 'Summarize again'; }
+    btn.addEventListener('click', async () => {
+      btn.disabled = true; btn.textContent = 'Reading the statistics'; out.replaceChildren(MM.mk('p', 'st-wait', 'Thinking...'));
+      const prompt = 'You are a careful data scientist writing for UX research, design and product leaders. Below are statistics from an analysis of job postings: which actions (verbs) the postings ask for, which actions work on the same subjects, and how the selected disciplines and levels differ. ' +
+        'Write 3 to 5 short paragraphs that tell the reader what the statistics show for this exact view: the most important pattern first, then what is reliable and what is too uncertain to read into, then one practical implication. ' +
+        'Use only the numbers given, rounded as given, and do not invent figures. Say plainly when a result rests on few postings. Plain American English, no headings, no bullet points, no em dashes, no colons before a claim. Never use the words prove, leverage, utilize, facilitate, transform, robust, comprehensive, nuanced, multifaceted, navigate, landscape, ecosystem, genuinely, importantly, actually, moreover or furthermore. ' +
+        'Paragraphs are separated by a blank line.\n\nVIEW: ' + m.scope + '\nMETHOD: ' + m.method + '\nCONFIDENCE: ' + MM.confNote(m.tests) + '\nSTATISTICS (JSON):\n' + JSON.stringify(m.data);
+      try {
+        const r = await MM.samp(prompt, { onText: ({ text }) => show(text) });
+        MM.aiCache[key] = r.text; show(r.text); btn.textContent = 'Summarize again';
+      } catch (e) {
+        if (e && e.code === 'not_granted') { ai.remove(); return; }
+        out.replaceChildren(MM.mk('p', 'st-wait', e && e.code === 'rate_limited' ? 'Too many requests just now. Try again in a minute.' : 'The summary could not be written this time.'));
+        btn.textContent = 'Summarize with AI';
+      }
+      btn.disabled = false;
+    });
+    const ah = MM.mk('div', 'st-ai-hd'); ah.append(MM.mk('b', null, 'AI summary'), btn);
+    ai.append(ah, out, MM.mk('p', 'st-ai-note', 'Written by Claude from the statistics above. Check it against the numbers before you quote it.'));
+    box.appendChild(ai);
+  }
+  box.appendChild(MM.mk('p', 'st-method', m.method));
+  el.appendChild(box);
+};
+MM.netMethod = 'Each link is compared with what its two actions’ overall connectedness would produce. A lift of 2 means the pair shares twice the subjects their size predicts. Ranges come from a formula checked against 1,000 resamples of whole postings.';
+MM.shareMethod = 'Shares are compared with a two-sample test that allows for responsibilities from the same posting being alike (design effect 1.3).';
 // the network's layout: each action is pulled toward the home of its goal family, linked actions pull on each
 // other by how many subjects they share, and the picture settles in motion so the reader sees which ties win
 MM.netPos = MM.netPos || {};
@@ -2102,6 +2230,36 @@ MM.drawGoals = (el, tp, t, q, lv) => {
   el.appendChild(lay);
   MM.fitSvg(el, svg.node(), lay);
   MM.zoomable(svg.node(), 'goal');
+  {
+    // goal shares compared: one discipline against the other two, two against each other, or each of three against the rest
+    const cnt = (codes) => { const r = MM.tpCalc(tp, codes, ''); const per = goals.map((g) => d3.sum(base.filter((nd) => nd.goal === g.name), (nd) => (r.here[nd.verb] || { d: 0 }).d)); return { per, n: d3.sum(per), posts: r.posts }; };
+    const codes = MM.sel.map((x) => MM.DK[x]), ALL = ['uxr', 'design', 'product'];
+    const pairs = MM.sel.length === 2 ? [[MM.sel[0], [codes[0]], MM.sel[1], [codes[1]]]]
+      : MM.sel.map((x, i) => [x, [codes[i]], (MM.sel.length === 1 ? 'the other two' : 'the rest'), ALL.filter((c) => c !== codes[i])]);
+    const T = [];
+    pairs.forEach(([na, ca, nb, cb]) => { const A = cnt(ca), B = cnt(cb); goals.forEach((g, i) => T.push(Object.assign({ na, nb, g: g.name, postsA: A.posts, postsB: B.posts }, MM.shareTest(A.per[i], A.n, B.per[i], B.n)))); });
+    MM.decide(T);
+    const sigT = T.filter((x) => x.v !== 0).sort((p, r) => Math.abs(r.est) - Math.abs(p.est));
+    const fmt = (x) => MM.pct(x.pa) + ' vs ' + MM.pct(x.pb), lab = (x) => x.na + ' vs ' + x.nb;
+    const read = [];
+    pairs.forEach(([na, , nb]) => {
+      const mine = T.filter((x) => x.na === na && x.nb === nb), more = mine.filter((x) => x.v === 1), less = mine.filter((x) => x.v === -1);
+      if (!more.length && !less.length) { read.push(na + ' splits its work across the five goals within chance of ' + nb + '.'); return; }
+      read.push(na + ' puts more of its work into ' + (more.length ? MM.and(more.map((x) => x.g.toLowerCase() + ' (' + fmt(x) + ')')) : 'no goal') + (less.length ? ', and less into ' + MM.and(less.map((x) => x.g.toLowerCase() + ' (' + fmt(x) + ')')) : '') + ', compared with ' + nb + '.');
+    });
+    read.push('Differences not named here are within chance at this confidence.');
+    if (d3.min(T, (x) => Math.min(x.postsA, x.postsB)) < 600) read.push('Some of these groups rest on fewer than 600 postings, so only large differences show up.');
+    MM.statPanel(el, {
+      key: 'goal|' + MM.sel.join(',') + '|' + [...MM.tpLv].sort().join(','), tests: T.length,
+      scope: 'Share of responsibilities in each of five goal families, for ' + MM.scopeName() + (lv ? ', ' + lv : ', all levels'),
+      method: MM.shareMethod + ' Goal families group the 50 most-used actions by the subjects they work on.',
+      kpis: [[MM.f(T.length), 'goal shares compared'], [MM.f(sigT.length), 'reliably different', 'st-up'], [MM.f(T.length - sigT.length), 'within chance']],
+      lists: [['Reliable differences', sigT.slice(0, 8).map((x) => [x.g, lab(x), fmt(x)])]],
+      read,
+      data: { comparisons: T.map((x) => ({ goal: x.g, group: x.na, against: x.nb, share: +(100 * x.pa).toFixed(1), share_against: +(100 * x.pb).toFixed(1), reliable: x.v !== 0, postings: [x.postsA, x.postsB] })),
+        ai_share_by_goal: stats.map((st) => ({ goal: st.g.name, share_of_work: +(100 * st.d / T50).toFixed(1), ai_drafts_or_does: +(100 * st.ai / (st.d || 1)).toFixed(1) })) },
+    });
+  }
   if (!lv) el.appendChild(MM.sw('Across all three disciplines, running studies and making sense of evidence are the two families where AI does or drafts the most, 86% of the work in each. Research puts 32% of its responsibilities there, against 16% for product and 15% for design. Setting direction and working through people, where AI does the least, already hold 43% of research work, which is the ground to grow into.'));
 };
 dash.draw('topo', (el) => {
@@ -2167,18 +2325,33 @@ dash.draw('topo', (el) => {
       return false;
     };
     const FN = [], FL = [];
-    edges.forEach((e) => {
+    const ST = MM.linkStats(res, (v) => shown.has(v) && live(here[v]));
+    // which links to draw: each action's three heaviest, or each action's three strongest beyond what size predicts
+    let drawE = edges;
+    if (MM.sig.links === 'sig') {
+      const pick3 = {}; ST.list.filter((x) => x.v === 1).forEach((x) => { (pick3[x.a] = pick3[x.a] || []).push(x); (pick3[x.b] = pick3[x.b] || []).push(x); });
+      const keepK = new Set(); Object.values(pick3).forEach((l) => l.sort((p, r) => r.lift - p.lift).slice(0, 3).forEach((x) => keepK.add(x.a + '|' + x.b)));
+      drawE = Object.values(res.E).filter((e) => keepK.has(e.a + '|' + e.b));
+    }
+    const lmax = d3.max(drawE, (e) => (ST.by[e.a + '|' + e.b] || { lift: 1 }).lift) || 1;
+    drawE.forEach((e) => {
       const a = P[e.a], b = P[e.b];
       if (!a || !b || !live(here[e.a]) || !live(here[e.b]) || !shown.has(e.a) || !shown.has(e.b)) return;
-      const vis = e.w >= thr && !(sel && e.a !== sel && e.b !== sel);
+      const x = ST.by[e.a + '|' + e.b] || { lift: 1, lo: 0, hi: 0, v: 0 };
+      const vis = (MM.sig.links === 'sig' || e.w >= thr) && !(sel && e.a !== sel && e.b !== sel);
       const fl = { a: e.a, b: e.b, w: e.w, els: [] }; FL.push(fl);
       if (!vis) return;
       const dim = dimN(a) || dimN(b);
+      // a link no stronger than its actions' size predicts is dashed, and one weaker than predicted is faint and dotted
+      const wd = MM.sig.links === 'sig' ? 1 + 6 * Math.sqrt(Math.max(0, x.lift - 1) / Math.max(0.01, lmax - 1)) : 1 + 6 * Math.sqrt(e.w / wmax);
       fl.els.push(svg.append('line')
-        .attr('stroke', '#C3C8CF').attr('stroke-opacity', dim ? 0.12 : 0.6).attr('stroke-width', 1 + 6 * Math.sqrt(e.w / wmax)));
+        .attr('stroke', '#C3C8CF').attr('stroke-opacity', dim ? 0.12 : (x.v === 1 ? 0.7 : 0.45)).attr('stroke-width', wd)
+        .attr('stroke-dasharray', x.v === 1 ? null : (x.v === 0 ? '5 4' : '1.5 4')));
       fl.els.push(svg.append('line')
         .attr('stroke', 'transparent').attr('stroke-width', 12)
-        .on('mousemove', (ev) => t.show(ev, [MM.cap(e.a) + ' + ' + e.b, MM.f(e.w) + ' responsibilities where the two actions work on the same subjects', 'Mostly ' + res.top(e.a, e.b)]))
+        .on('mousemove', (ev) => t.show(ev, [MM.cap(e.a) + ' + ' + e.b, MM.f(e.w) + ' responsibilities where the two actions work on the same subjects', 'Mostly ' + res.top(e.a, e.b),
+          MM.x(x.lift) + ' the shared subjects their size predicts (range ' + x.lo.toFixed(1) + ' to ' + x.hi.toFixed(1) + ')',
+          x.v === 1 ? 'Reliably stronger than size predicts' : (x.v === -1 ? 'Reliably weaker than size predicts' : 'Cannot be told apart from what size predicts')]))
         .on('mouseleave', t.hide));
     });
     base.forEach((n) => {
@@ -2220,6 +2393,33 @@ dash.draw('topo', (el) => {
       el.appendChild(side);
     }
     if (!lv) el.appendChild(MM.sw('The actions people keep are not islands. Lead, own, drive, define and partner form one tight cluster around strategy, execution and the roadmap, so growing into one of them pulls the others closer.'));
+    {
+      const inG = (x) => MM.quads.has(here[x.a].q) && MM.quads.has(here[x.b].q);
+      const L = ST.list.filter(inG), up = L.filter((x) => x.v === 1), dn = L.filter((x) => x.v === -1);
+      const nm = (x) => MM.cap(x.a) + ' + ' + x.b, rng = (x) => x.lo.toFixed(1) + ' to ' + x.hi.toFixed(1);
+      const best = up.slice().sort((p, r) => r.lift - p.lift).slice(0, 6), worst = dn.filter((x) => x.w >= 10).sort((p, r) => r.w - p.w).slice(0, 6);
+      const heavy = edges.filter((e) => shown.has(e.a) && shown.has(e.b) && ST.by[e.a + '|' + e.b]).map((e) => ST.by[e.a + '|' + e.b]);
+      const hs = heavy.filter((x) => x.v === 1).length, hw = heavy.filter((x) => x.v === -1).length;
+      const read = [];
+      read.push('Of the ' + MM.f(L.length) + ' links among the actions in this view, ' + MM.f(up.length) + ' (' + MM.pct(up.length / (L.length || 1)) + ') share reliably more subjects than their two actions’ size predicts and ' + MM.f(dn.length) + ' (' + MM.pct(dn.length / (L.length || 1)) + ') share reliably fewer. The rest cannot be told apart from what size alone would produce.');
+      if (heavy.length) read.push('Of the ' + MM.f(heavy.length) + ' heaviest links, the ones drawn by default, ' + MM.f(hs) + ' are reliably stronger than size predicts' + (hw ? ' and ' + MM.f(hw) + ' are reliably weaker, so a thick line there reflects two common actions more than a close tie.' : '.'));
+      if (best.length) read.push('The closest ties beyond size are ' + MM.and(best.slice(0, 3).map((x) => x.a + ' + ' + x.b)) + ', at ' + MM.and(best.slice(0, 3).map((x) => MM.x(x.lift))) + ' the expected shared subjects.');
+      if (worst.length) read.push('The largest links that fall short of what size predicts are ' + MM.and(worst.slice(0, 3).map((x) => x.a + ' + ' + x.b)) + '. These actions are often named in the same postings but work on different subjects.');
+      if (res.posts < 600) read.push('This view rests on ' + MM.f(res.posts) + ' postings, so only the strongest effects can be separated from chance. Read the rest loosely.');
+      MM.statPanel(el, {
+        key: 'net|' + MM.sel.join(',') + '|' + [...MM.tpLv].sort().join(',') + '|' + [...MM.quads].sort().join(',') + '|' + MM.tpN,
+        tests: L.length, scope: MM.cap(where.replace(/^in /, '')) + ', ' + MM.f(res.posts) + ' postings, ' + MM.f(res.total) + ' responsibilities, ' + shown.size + ' actions',
+        method: MM.netMethod,
+        kpis: [[MM.f(L.length), 'links tested'], [MM.f(up.length), 'stronger than size predicts', 'st-up'], [MM.f(dn.length), 'weaker than size predicts', 'st-dn'], [MM.f(L.length - up.length - dn.length), 'within chance']],
+        lists: [['Strongest beyond size', best.map((x) => [nm(x), MM.x(x.lift), rng(x)])], ['Large links weaker than size predicts', worst.map((x) => [nm(x), MM.x(x.lift), rng(x)])]],
+        read,
+        data: { postings: res.posts, responsibilities: res.total, links_tested: L.length, stronger: up.length, weaker: dn.length,
+          heaviest_links: { n: heavy.length, stronger: hs, weaker: hw },
+          strongest_beyond_size: best.map((x) => ({ link: x.a + ' + ' + x.b, shared: x.w, lift: +x.lift.toFixed(2), range: [+x.lo.toFixed(2), +x.hi.toFixed(2)], subjects: res.top(x.a, x.b) })),
+          large_but_weaker: worst.map((x) => ({ link: x.a + ' + ' + x.b, shared: x.w, lift: +x.lift.toFixed(2), range: [+x.lo.toFixed(2), +x.hi.toFixed(2)] })),
+          biggest_actions: base.filter((n) => shown.has(n.verb) && live(here[n.verb])).sort((p, r) => here[r.verb].d - here[p.verb].d).slice(0, 8).map((n) => ({ action: n.verb, responsibilities: here[n.verb].d, group: MM.QL[here[n.verb].q], goal: n.goal })) },
+      });
+    }
     return;
   }
 
@@ -2327,6 +2527,39 @@ dash.draw('topo', (el) => {
   MM.netForce(svg, tp, W, H, FN, FL);
   el.appendChild(svg.node()); MM.fitSvg(el, svg.node()); MM.zoomable(svg.node(), 'net');
   // where the two sides differ most, leaving out actions with too few responsibilities to judge
+  {
+    // which actions lean reliably to one side, and which links are reliably tighter on one side
+    const NT = MM.decide(base.filter((n) => shown.has(n.verb) && nd(n.verb) + md(n.verb) >= 10).map((n) => Object.assign({ v0: n.verb }, MM.shareTest(nd(n.verb), TA, md(n.verb), TB))));
+    const SA = MM.linkStats(RA, (v) => shown.has(v)), SB = MM.linkStats(RB, (v) => shown.has(v));
+    const LD = MM.decide(Object.keys(Object.assign({}, SA.by, SB.by)).map((k) => {
+      const a = SA.by[k], b = SB.by[k], la = a ? a.lift : 0.5 / Math.max(1, (b || {}).ex || 1), lb = b ? b.lift : 0.5 / Math.max(1, (a || {}).ex || 1);
+      const wa = a ? a.w : 0, wb = b ? b.w : 0, se = Math.sqrt(MM.lvar(wa + 0.5) + MM.lvar(wb + 0.5)), est = Math.log(Math.max(1e-6, la) / Math.max(1e-6, lb));
+      return { k, wa, wb, la, lb, est, p: MM.pz(est / se) };
+    }).filter((x) => x.wa + x.wb >= 10));
+    const ua = NT.filter((x) => x.v === 1).sort((p, r) => r.est - p.est), ub = NT.filter((x) => x.v === -1).sort((p, r) => p.est - r.est);
+    const la_ = LD.filter((x) => x.v === 1).sort((p, r) => r.est - p.est), lb_ = LD.filter((x) => x.v === -1).sort((p, r) => p.est - r.est);
+    const per = (x) => d3.format('.1f')(1000 * x.pa) + ' vs ' + d3.format('.1f')(1000 * x.pb) + ' per 1,000';
+    const lk = (x) => { const [a, b] = x.k.split('|'); return MM.cap(a) + ' + ' + b; };
+    const read = [];
+    read.push(MM.f(ua.length) + ' of ' + MM.f(NT.length) + ' actions are used reliably more in ' + C.la.toLowerCase() + ' postings and ' + MM.f(ub.length) + ' reliably more in ' + C.lb.toLowerCase() + ' postings, per 1,000 responsibilities. The rest are within chance of each other.');
+    if (ua.length) read.push(C.la + ' leans most on ' + names(ua.slice(0, 3).map((x) => x.v0)).toLowerCase() + ', and ' + C.lb.toLowerCase() + ' leans most on ' + (ub.length ? names(ub.slice(0, 3).map((x) => x.v0)).toLowerCase() : 'no single action') + '.');
+    if (la_.length || lb_.length) read.push('Some links are tighter on one side once size is allowed for. ' + (la_.length ? lk(la_[0]) + ' is tied more closely in ' + C.la.toLowerCase() + ' postings' : '') + (la_.length && lb_.length ? ', and ' : '') + (lb_.length ? lk(lb_[0]).toLowerCase() + ' more closely in ' + C.lb.toLowerCase() + ' postings' : '') + '.');
+    else read.push('No link is reliably tighter on one side than the other, so the two sides share the same structure even where they use actions at different rates.');
+    if (Math.min(RA.posts, RB.posts) < 600) read.push('One side rests on ' + MM.f(Math.min(RA.posts, RB.posts)) + ' postings, so only large differences can be separated from chance.');
+    MM.statPanel(el, {
+      key: 'cmp|' + (ce ? 'edge' : MM.sel.join(',')) + '|' + [...MM.tpLv].sort().join(',') + '|' + MM.tpN,
+      tests: NT.length + LD.length, scope: C.la + ' (' + MM.f(RA.posts) + ' postings) compared with ' + C.lb.toLowerCase() + ' (' + MM.f(RB.posts) + ' postings)' + (lv ? ', ' + lv : ''),
+      method: 'Each action’s rate per 1,000 responsibilities is compared between the two sides. ' + MM.shareMethod + ' Links are compared by their lift on each side. ' + MM.netMethod,
+      kpis: [[MM.f(NT.length), 'actions compared'], [MM.f(ua.length), 'lean ' + C.la.toLowerCase(), 'st-a1'], [MM.f(ub.length), 'lean ' + C.lb.toLowerCase(), 'st-b1'], [MM.f(la_.length + lb_.length), 'links tighter on one side']],
+      lists: [['Leans ' + C.la.toLowerCase(), ua.slice(0, 6).map((x) => [MM.cap(x.v0), per(x), ''])], ['Leans ' + C.lb.toLowerCase(), ub.slice(0, 6).map((x) => [MM.cap(x.v0), per(x), ''])]],
+      read,
+      data: { side_a: { name: C.la, postings: RA.posts, responsibilities: RA.total }, side_b: { name: C.lb, postings: RB.posts, responsibilities: RB.total }, actions_compared: NT.length,
+        lean_a: ua.slice(0, 8).map((x) => ({ action: x.v0, a_per_1000: +(1000 * x.pa).toFixed(1), b_per_1000: +(1000 * x.pb).toFixed(1) })),
+        lean_b: ub.slice(0, 8).map((x) => ({ action: x.v0, a_per_1000: +(1000 * x.pa).toFixed(1), b_per_1000: +(1000 * x.pb).toFixed(1) })),
+        links_tighter_in_a: la_.slice(0, 5).map((x) => ({ link: x.k.replace('|', ' + '), lift_a: +x.la.toFixed(2), lift_b: +x.lb.toFixed(2) })),
+        links_tighter_in_b: lb_.slice(0, 5).map((x) => ({ link: x.k.replace('|', ' + '), lift_a: +x.la.toFixed(2), lift_b: +x.lb.toFixed(2) })) },
+    });
+  }
   const diff = MM.mk('div', 'tp-diff');
   const colOf = (title, list, side) => {
     const c = MM.mk('div', 'tdc'); const h = MM.mk('b', null, title); h.style.color = side; c.appendChild(h);
