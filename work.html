@@ -570,6 +570,20 @@
 .gl-num{display:block;margin-top:6px;font-size:var(--cds-font-size-caption);font-weight:600}
 .gl-svg{width:100%;height:auto;display:block}
 @media (max-width:520px){.gl-row{grid-template-columns:1fr}}
+/* compact, sticky control bars */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mm-bar-ctl.xp-bar{flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:6px 12px}
+.xp-bar .mm-ctl,.tp-bar .mm-ctl{gap:5px}
+.xp-bar .mm-ctl .lbl,.tp-bar .lbl{min-width:0;margin-right:2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--color-fg-muted)}
+.xp-bar .mm-ctl button,.tp-bar .mm-ctl button{font-size:12.5px;padding:3px 10px;min-height:28px;gap:5px}
+.xp-bar .mm-ctl button i{width:9px;height:9px}
+.tp-bar{position:sticky;top:var(--tp-top,0px);z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin:0 0 10px;padding:6px 12px;background:var(--color-bg);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);box-shadow:0 2px 8px rgba(16,24,40,.06)}
+.tp-askl,.tp-find{display:flex;align-items:center;gap:6px}
+.tp-bar select{font:inherit;font-size:12.5px;padding:3px 8px;min-height:28px;max-width:260px;border-radius:8px;border:1px solid var(--color-border-line);background:var(--color-bg);color:var(--color-fg)}
+.tp-bar .mm-search input{font-size:12.5px;padding:3px 9px;min-height:28px;width:170px}
+.tp-bar .tp-slide{gap:6px;font-size:11px}
+.tp-bar .tp-slide input{width:110px}
+@media (max-width:640px){.tp-bar{position:static}}
 </style>
 </head>
 <body>
@@ -764,9 +778,8 @@
 <section class="mm-part" id="explore">
 <div class="mm-scene"><p class="sc-k">Chapter 7</p><p>The story so far followed our questions. This last chapter hands you the controls, so you can scope the same data to your discipline and look up the work you do all day.</p></div>
 <div class="mm-ph"><span class="pn">7</span><div><h2 class="mm-h2">Explore the data</h2><p class="mm-take">Look up the actions and subjects in your own job.</p><p class="mm-desc">Three views of the data behind the page. Open one to check a claim against the actions and subjects behind it, or to look up the actions in your own job description.</p></div></div>
-<div class="mm-bar-ctl" id="controls2">
-<p class="ctl-h">These buttons scope the four views below <span aria-hidden="true">↓</span></p>
-<p class="xp-hint">Pick one discipline to focus, two to set them side by side, or all three for the whole market. Groups combine the same way.</p>
+<div class="mm-bar-ctl xp-bar" id="controls2" aria-describedby="xp-hint" title="These buttons scope the four views below. Pick one discipline to focus, two to set them side by side, or all three. Groups combine the same way.">
+<p class="xp-hint vh" id="xp-hint">These buttons scope the four views below. Pick one discipline to focus, two to set them side by side, or all three for the whole market. Groups combine the same way.</p>
 <div class="mm-ctl" role="group" aria-label="Discipline">
 <span class="lbl">Discipline</span>
 <button type="button" class="xp-v" data-view="*" aria-pressed="false">All three</button>
@@ -798,15 +811,8 @@
 </details>
 <details class="mm-fold">
 <summary><h3 class="mm-h3" id="topo-h">How the actions relate, and the goals they serve</h3></summary>
-<div class="mm-how"><div><h4>What it shows</h4>Up to the 50 most-used actions, which carry about 87% of all responsibilities, and the periodic table above holds all 147. The actions slider keeps the most-used ones for whatever you have selected, and every circle stays in its place. The level buttons narrow it to postings at those levels, grouped the same way as the pay section, with internships counted as entry level. Two actions are linked when they work on the same subjects, and a thicker line means more shared responsibilities. Arrange by Goals to see the five families the actions fall into, found by grouping the actions that work on the same subjects.</div><div><h4>How to read it</h4>Each circle is an action, sized by how many responsibilities use it and colored by its group. Actions that sit close together work on the same things. Point at a circle for its definition and numbers. Pick two disciplines in the bar above to set them side by side, colored by which uses an action more. The questions underneath set the view for you and answer in a sentence.</div></div>
-<div class="mm-ctl tp-ask" role="group" aria-label="Questions">
-<span class="lbl">Ask</span>
-<button type="button" class="tp-a" data-ask="keep" aria-pressed="false">Which actions keep their value?</button>
-<button type="button" class="tp-a" data-ask="product" aria-pressed="false">What would research borrow from product?</button>
-<button type="button" class="tp-a" data-ask="meet" aria-pressed="false">Where do research and design meet?</button>
-<button type="button" class="tp-a" data-ask="edge" aria-pressed="false">Where is research heading?</button>
-<button type="button" class="tp-a" data-ask="core" aria-pressed="false">What do all three share?</button>
-</div>
+<div class="mm-how"><div><h4>What it shows</h4>Up to the 50 most-used actions, which carry about 87% of all responsibilities, and the periodic table above holds all 147. The actions slider keeps the most-used ones for whatever you have selected, and every circle stays in its place. The level buttons narrow it to postings at those levels, grouped the same way as the pay section, with internships counted as entry level. Two actions are linked when they work on the same subjects, and a thicker line means more shared responsibilities. Arrange by Goals to see the five families the actions fall into, found by grouping the actions that work on the same subjects.</div><div><h4>How to read it</h4>Each circle is an action, sized by how many responsibilities use it and colored by its group. Actions that sit close together work on the same things. Point at a circle for its definition and numbers. Pick two disciplines in the bar above to set them side by side, colored by which uses an action more. The Ask list sets the view for you and answers in a sentence.</div></div>
+<div class="tp-bar" id="tp-bar">
 <div class="mm-ctl tp-mode" role="group" aria-label="Arrange">
 <span class="lbl">Arrange</span>
 <button type="button" class="tp-m" data-mode="net" aria-pressed="true">Network</button>
@@ -822,9 +828,16 @@
 <button type="button" class="tp-l" data-lv="Staff and Principal" aria-pressed="false">Staff and principal</button>
 <button type="button" class="tp-l" data-lv="Manager and above" aria-pressed="false">Manager and above</button>
 </div>
-<div class="tp-ctl">
-<label class="mm-search"><span class="lbl" style="min-width:0">Find a subject</span><input type="search" id="tp-q" placeholder="Such as roadmap or team" autocomplete="off"></label>
-<label class="tp-slide"><span class="lbl">Actions shown</span><input type="range" id="tp-n" min="10" max="50" step="5" value="50"></label>
+<label class="tp-askl"><span class="lbl">Ask</span><select id="tp-ask" aria-label="Ask a question">
+<option value="">Pick a question</option>
+<option value="keep">Which actions keep their value?</option>
+<option value="product">What would research borrow from product?</option>
+<option value="meet">Where do research and design meet?</option>
+<option value="edge">Where is research heading?</option>
+<option value="core">What do all three share?</option>
+</select></label>
+<label class="mm-search tp-find"><span class="lbl">Find</span><input type="search" id="tp-q" placeholder="Such as roadmap" autocomplete="off"></label>
+<label class="tp-slide"><span class="lbl">Actions</span><input type="range" id="tp-n" min="10" max="50" step="5" value="50" aria-label="Actions shown"></label>
 <label class="tp-slide"><span class="lbl">Hide weaker links</span><input type="range" id="tp-min" min="0" max="90" step="5" value="0"></label>
 </div>
 <div class="mm-topo dash-skeleton" id="topoviz" data-draw="topo" data-source="topology"></div>
@@ -1028,7 +1041,7 @@ MM.syncXp = () => {
   const full = MM.sel.length === 3, qfull = MM.quads.size === 4;
   document.querySelectorAll('.xp-v').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.view === '*' ? full : (!full && MM.sel.includes(x.dataset.view)))));
   document.querySelectorAll('.xp-q').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.q === '*' ? qfull : (!qfull && MM.quads.has(x.dataset.q)))));
-  document.querySelectorAll('.tp-a').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.ask === MM.tpAsk)));
+  const ask = document.getElementById('tp-ask'); if (ask) ask.value = MM.tpAsk || '';
 };
 MM.clearAsk = () => { MM.tpAsk = ''; MM.tpCE = false; };
 MM.xpDraw = () => { MM.syncXp(); MM.XPV.forEach((n) => dash.draw(n)); };
@@ -1139,9 +1152,9 @@ document.querySelectorAll('.xp-q').forEach((b) => b.addEventListener('click', ()
   else MM.quads.add(q);
   MM.open = new Set(); MM.clearAsk(); MM.xpDraw();
 }));
-document.querySelectorAll('.tp-a').forEach((b) => b.addEventListener('click', () => {
-  const k = b.dataset.ask, cfg = MM.ASK[k];
-  if (MM.tpAsk === k) MM.clearAsk();
+document.querySelectorAll('#tp-ask').forEach((b) => b.addEventListener('change', () => {
+  const k = b.value, cfg = MM.ASK[k];
+  if (!cfg) MM.clearAsk();
   else {
     MM.tpAsk = k; MM.tpCE = !!cfg.ce;
     MM.sel = cfg.sel.slice(); MM.quads = new Set(cfg.quads || MM.Q.map((x) => x[0]));
@@ -1436,6 +1449,16 @@ document.addEventListener('click', async (e) => {
   catch (err) { b.textContent = 'The image could not be made here'; }
   b.disabled = false;
 });
+
+// the topology bar sticks just under the Explore bar, so both stay in view
+MM.stick = () => {
+  const c = document.getElementById('controls2'); if (!c) return;
+  const cs = getComputedStyle(c), top = parseFloat(cs.top) || 0;
+  document.documentElement.style.setProperty('--tp-top', (cs.position === 'sticky' ? top + c.offsetHeight + 6 : 0) + 'px');
+};
+MM.stick();
+if (window.ResizeObserver) { const c = document.getElementById('controls2'); if (c) new ResizeObserver(MM.stick).observe(c); }
+window.addEventListener('resize', MM.stick);
 
 dash.draw('hybrid', (el) => {
   const g = dash.data('hybrid');
