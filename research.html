@@ -116,22 +116,76 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
 
     <section class="sec" style="border-top:0" id="research-body">
       <div class="wrap">
-        <div class="persp-grid">
-          <a class="persp" href="/work">
-            <div class="kicker">Research · Interactive</div>
-            <h3>The jobs analysis</h3>
-            <p>What 45,154 duties from research, design and product postings say about where AI fits, what each discipline should change, and one role across all three.</p>
-          </a>
-          <a class="persp" href="/verbs">
-            <div class="kicker">Research · Interactive</div>
-            <h3>The verbs of the work</h3>
-            <p>We scored 45,314 duties from UX research, design and product job postings to show which verbs AI can take on and which stay with people.</p>
-          </a>
-          <a class="persp" href="https://www.nngroup.com/articles/recommendation-adoption-score/" target="_blank" rel="noopener">
-            <div class="kicker">Nielsen Norman Group</div>
-            <h3>The Recommendation Adoption Score</h3>
-            <p>A method for measuring whether research recommendations are actually adopted, and turning that into a score teams can act on.</p>
-          </a>
+        <div class="feat-list">
+          <article class="feat">
+            <a class="feat-art" href="/work" aria-label="Open the jobs analysis">
+            <svg class="feat-svg" viewBox="20 -20 440 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Circles in four colors, one for each group of work, arranged in a ring">
+              <rect x="0" y="-40" width="480" height="480" fill="#081A33"/>
+              <circle cx="240" cy="200" r="150" fill="none" stroke="#3FB8AE" stroke-opacity=".25" stroke-dasharray="3 6"/>
+              <g font-family="Inter,system-ui,sans-serif" font-weight="700" text-anchor="middle" dominant-baseline="middle" fill="#fff">
+                <circle cx="240" cy="62" r="46" fill="#2E86DE"/><text x="240" y="63" font-size="22">Co</text>
+                <circle cx="292" cy="100" r="18" fill="#2E86DE" opacity=".85"/><text x="292" y="101" font-size="11">Pl</text>
+                <circle cx="372" cy="150" r="40" fill="#2E86DE"/><text x="372" y="151" font-size="20">An</text>
+                <circle cx="404" cy="200" r="16" fill="#0B6E69"/><text x="404" y="201" font-size="10">Ga</text>
+                <circle cx="330" cy="318" r="50" fill="#6F67C9"/><text x="330" y="319" font-size="22">De</text>
+                <circle cx="388" cy="290" r="20" fill="#2E86DE" opacity=".9"/><text x="388" y="291" font-size="11">Bu</text>
+                <circle cx="146" cy="322" r="58" fill="#6F67C9"/><text x="146" y="323" font-size="24">Le</text>
+                <circle cx="210" cy="356" r="22" fill="#B05588"/><text x="210" y="357" font-size="12">Df</text>
+                <circle cx="96" cy="166" r="42" fill="#6F67C9" opacity=".9"/><text x="96" y="167" font-size="20">Pa</text>
+                <circle cx="150" cy="104" r="20" fill="#B05588"/><text x="150" y="105" font-size="11">Ow</text>
+                <circle cx="64" cy="236" r="16" fill="#0B6E69"/><text x="64" y="237" font-size="10">Tr</text>
+              </g>
+              <g font-family="Inter,system-ui,sans-serif" text-anchor="middle">
+                <text x="240" y="194" font-size="34" font-weight="800" fill="#fff">45,154</text>
+                <text x="240" y="220" font-size="13" fill="#B9C4D4">responsibilities scored</text>
+              </g>
+            </svg>
+            </a>
+            <div class="feat-body">
+              <div class="kicker">ObservedFlow research &middot; Interactive</div>
+              <h2>The jobs analysis</h2>
+              <p class="feat-meta">11,364 postings &middot; 45,154 responsibilities &middot; UX research, UX design and product management</p>
+              <p>We read job postings for three disciplines and scored every responsibility by how much of it AI can take on. The analysis shows where AI fits, what each discipline should change, and one role that spans all three.</p>
+              <ul class="feat-links">
+              <li><a href="/work#found"><span class="feat-n">01</span><span class="feat-lt"><b>What we found</b><span>Chapter 1</span></span><span class="arw">&rarr;</span></a></li>
+              <li><a href="/work#change"><span class="feat-n">02</span><span class="feat-lt"><b>What each discipline should change</b><span>Chapter 2</span></span><span class="arw">&rarr;</span></a></li>
+              <li><a href="/work#hybrid"><span class="feat-n">03</span><span class="feat-lt"><b>The Product Insight Lead, a hybrid role</b><span>Chapter 3</span></span><span class="arw">&rarr;</span></a></li>
+              </ul>
+              <div class="feat-actions"><a class="btn btn-pri" href="/work">Open the analysis <span class="arw">&rarr;</span></a><a class="btn btn-sec" href="/work#explore">Explore the data <span class="arw">&rarr;</span></a></div>
+            </div>
+          </article>
+          <article class="feat">
+            <a class="feat-art" href="https://www.nngroup.com/articles/recommendation-adoption-score/" target="_blank" rel="noopener" aria-label="Read the Recommendation Adoption Score article">
+            <svg class="feat-svg" viewBox="20 -10 440 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Three rising bars for communicated, committed and adopted recommendations">
+              <defs><linearGradient id="rasbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B6E69"/><stop offset="1" stop-color="#081A33"/></linearGradient></defs>
+              <rect x="0" y="-40" width="480" height="480" fill="url(#rasbg)"/>
+              <path d="M40 340 A200 200 0 0 1 440 340" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="20" stroke-linecap="round"/>
+              <path d="M40 340 A200 200 0 0 1 357.6 178.2" fill="none" stroke="#FBAB2C" stroke-width="20" stroke-linecap="round"/>
+              <g font-family="Inter,system-ui,sans-serif">
+                <rect x="112" y="290" width="56" height="50" rx="8" fill="#B9C4D4"/>
+                <rect x="212" y="256" width="56" height="84" rx="8" fill="#3FB8AE"/>
+                <rect x="312" y="214" width="56" height="126" rx="8" fill="#FBAB2C"/>
+                <g font-size="11.5" font-weight="600" fill="#fff" text-anchor="middle">
+                  <text x="140" y="362">Communicated</text><text x="240" y="362">Committed</text><text x="340" y="362">Adopted</text>
+                </g>
+                <text x="240" y="64" font-size="30" font-weight="800" fill="#fff" text-anchor="middle">RAS</text>
+                <text x="240" y="90" font-size="13" fill="#E9F2F1" text-anchor="middle">Recommendation Adoption Score</text>
+              </g>
+            </svg>
+            </a>
+            <div class="feat-body">
+              <div class="kicker">Nielsen Norman Group &middot; Three-part series</div>
+              <h2>The Recommendation Adoption Score</h2>
+              <p class="feat-meta">Brian Utesch and Tammi Fitzwater</p>
+              <p>A method for measuring whether research recommendations are adopted. Each recommendation is tracked from communicated to committed to adopted and weighted by its value to users, which turns adoption into a score teams can act on.</p>
+              <ul class="feat-links">
+              <li><a href="https://www.nngroup.com/articles/research-recommendation-breakage/" target="_blank" rel="noopener"><span class="feat-n">01</span><span class="feat-lt"><b>Insights Aren&rsquo;t Outcomes: Research Recommendation Breakage</b><span>Nielsen Norman Group &middot; Part 1</span></span><span class="arw">&nearr;</span></a></li>
+              <li><a href="https://www.nngroup.com/articles/recommendation-adoption-score/" target="_blank" rel="noopener"><span class="feat-n">02</span><span class="feat-lt"><b>Tracking Adoption of Research Recommendations: The Recommendation-Adoption Score</b><span>Nielsen Norman Group &middot; Part 2</span></span><span class="arw">&nearr;</span></a></li>
+              <li><a href="https://www.nngroup.com/articles/ras-research-resource-allocation/" target="_blank" rel="noopener"><span class="feat-n">03</span><span class="feat-lt"><b>Using RAS to Guide UX Research Resource Allocation and Strategy</b><span>Nielsen Norman Group &middot; Part 3</span></span><span class="arw">&nearr;</span></a></li>
+              </ul>
+              <div class="feat-actions"><a class="btn btn-pri" href="https://www.nngroup.com/articles/recommendation-adoption-score/" target="_blank" rel="noopener">Read the series <span class="arw">&nearr;</span></a><a class="btn btn-sec" href="/ledger">Score your own in Ledger <span class="arw">&rarr;</span></a></div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
