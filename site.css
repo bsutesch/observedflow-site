@@ -317,3 +317,10 @@
   .offer-price .num { font-size:22px; color:var(--of-act); letter-spacing:-0.02em; }
   .sec-head p a { color:var(--of-act); font-weight:600; }
   .pg-hero .hero-actions .btn-sec { font-size:14px; padding:9px 16px; }
+
+  /* breadcrumb on sub-pages, at the top of the dark hero */
+  .crumb { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:0 0 22px; font-size:14px; font-weight:500; color:var(--of-nav-muted); }
+  .crumb a { color:var(--of-nav-muted); text-decoration:underline; text-decoration-color:rgba(255,255,255,.3); text-underline-offset:4px; }
+  .crumb a:hover { color:#fff; }
+  .crumb .sep { opacity:.6; }
+  .crumb [aria-current] { color:#fff; }
