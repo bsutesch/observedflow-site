@@ -78,24 +78,25 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
 </script>
 
 <link rel="stylesheet" href="/site.css" />
+<script>(function(){var m={"#approach":"/approach","#services":"/services","#lifecycle":"/lifecycle","#tools":"/tools","#perspectives":"/perspectives","#who-we-are":"/who-we-are","#founders":"/who-we-are"};if(m[location.hash])location.replace(m[location.hash]);})();</script>
 </head>
 <body>
   <header class="nav">
     <div class="wrap nav-in">
-      <a class="brand" href="#top" aria-label="ObservedFlow home">
+      <a class="brand" href="/" aria-label="ObservedFlow home">
         <img src="observedflow-mark-white.png" alt="" width="30" height="30" />
         <span class="brand-rule"></span>
         <span class="brand-word"><b>Observed</b><span>Flow</span><em>LLC</em></span>
       </a>
       <nav class="nav-links">
-        <a href="#approach">Approach</a>
-        <a href="#services">Services</a>
-        <a href="#lifecycle">Lifecycle</a>
-        <a href="#tools">Tools</a>
+        <a href="/approach">Approach</a>
+        <a href="/services">Services</a>
+        <a href="/lifecycle">Lifecycle</a>
+        <a href="/tools">Tools</a>
         <a href="/pricing">Pricing</a>
         <a href="/workshops">Workshops</a>
-        <a href="#perspectives">Perspectives</a>
-        <a href="#who-we-are">Who we are</a>
+        <a href="/perspectives">Perspectives</a>
+        <a href="/who-we-are">Who we are</a>
       </nav>
       <a class="nav-cta" href="#contact">Request a conversation <span class="arw">&rarr;</span></a>
     </div>
@@ -115,130 +116,48 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
         <p class="tagline">Less busywork. Better decisions.</p>
         <div class="hero-actions">
           <a class="btn btn-pri" href="#contact">Request a conversation <span class="arw">&rarr;</span></a>
-          <a class="btn btn-sec" href="#lifecycle">See the research lifecycle</a>
+          <a class="btn btn-sec" href="/lifecycle">See the research lifecycle</a>
         </div>
       </div>
     </section>
 
-    <section class="sec" id="approach">
+    <section class="sec" id="explore">
       <div class="wrap">
         <div class="sec-head">
-          <div class="eyebrow">Approach</div>
-          <h2>We understand the work before we redesign it.</h2>
-          <p>Technology and AI are one possible answer, never the assumed one. We start with how people actually work, not how a process document says they should.</p>
-        </div>
-        <div class="approach-grid">
-          <div class="step"><div class="bar"></div><div class="step-n">01 · Understand</div><h3>Study how work happens</h3><p>We observe the real workflow, the handoffs, the workarounds, and the friction people have stopped noticing. Evidence first, opinions second.</p></div>
-          <div class="step"><div class="bar"></div><div class="step-n">02 · Design</div><h3>Find where change pays off</h3><p>We locate the steps where a better process, or the right technology, makes a measurable difference, and we leave the rest alone.</p></div>
-          <div class="step"><div class="bar"></div><div class="step-n">03 · Measure</div><h3>Confirm the change holds</h3><p>We track whether the new way of working was adopted and whether it moved the outcome, so the improvement is demonstrated, not assumed.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="services">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="eyebrow">Services</div>
-          <h2>Research, strategy, and design, brought together.</h2>
-          <p>We bring the three together to understand how work happens, find where technology can make a real difference, and measure whether the change holds.</p>
-        </div>
-        <div class="svc-grid">
-          <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><h3>Workflow research</h3><p>Field studies and interviews that map how work actually gets done, where the time goes, and what quietly breaks along the way.</p><a class="svc-lnk" href="/workflow-research">Engagements and prices <span class="arw">&rarr;</span></a></div>
-          <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div><h3>AI and automation strategy</h3><p>A clear-eyed read on where automation earns its place and where it does not, so investment goes to the work that will actually improve.</p><a class="svc-lnk" href="/ai-strategy">Engagements and prices <span class="arw">&rarr;</span></a></div>
-          <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18V8M10 18V4M16 18v-7M22 18H2"/></svg></div><h3>Impact measurement</h3><p>Methods that measure whether a change was adopted and whether it moved the outcome, built on peer-reviewed research, not anecdote.</p><a class="svc-lnk" href="/impact-measurement">Engagements and prices <span class="arw">&rarr;</span></a></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="lifecycle">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="eyebrow">The research lifecycle</div>
-          <h2>Where each tool fits in the work of a study.</h2>
-        </div>
-        <p class="lc-note">These are the stages researchers commonly work through, though most studies don't touch every one. Each live or pilot tool sits on the stage it supports, and stages marked method only are ones we work through with clients but haven't published a tool for yet. Select a stage to see how we work there, its key steps, the pains researchers feel, and where AI can help.</p>
-        <div class="lc-legend">
-          <span><i style="background:#2A7F4F"></i>Live</span>
-          <span><i style="background:#9A5A00"></i>Pilot</span>
-        </div>
-        <div class="lc-scroll">
-          <div class="lc-rail" id="lcRail"><span class="lc-end l"></span><span class="lc-end r"></span></div>
-        </div>
-        <div class="lc-across" id="lcAcross"></div>
-        <div class="lc-detail" id="lcDetail"></div>
-      </div>
-    </section>
-
-    <section class="sec" id="tools">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="eyebrow">Tools</div>
-          <h2>Software we built for the work.</h2>
-          <p>Studying the lifecycle, we build focused research tools for the steps that still run by hand. Every number they report is computed by a deterministic engine and is yours to audit; the AI writes only the words around it.</p>
-        </div>
-        <div class="lib-controls">
-          <div class="lib-tabs" id="libTabs">
-            <button class="tab on" data-f="all">All tools</button>
-            <button class="tab" data-f="live">Live</button>
-            <button class="tab" data-f="pilot">Pilot</button>
-          </div>
-          <label class="lib-search">
-            <svg viewBox="0 0 24 24" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-            <input id="libSearch" type="search" placeholder="Search tools..." aria-label="Search tools" />
-          </label>
-        </div>
-        <div class="lib-grid" id="libGrid"></div>
-        <p class="pg-more" style="margin-top:26px">Two of these are free and open to anyone, one is free to try, and two are in pilot. <a href="/pricing">See what each package opens <span class="arw">&rarr;</span></a></p>
-        <div class="lib-req">
-          <p>Don't see what you need?</p>
-          <button class="btn btn-sec" id="openReq">Request a tool <span class="arw">&rarr;</span></button>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="perspectives">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="eyebrow">Perspectives</div>
-          <h2>What we have found studying how people work.</h2>
-          <p>Published research and writing on measurement, adoption, and making work better rather than just faster.</p>
+          <div class="eyebrow">ObservedFlow</div>
+          <h2>Start where your question is.</h2>
         </div>
         <div class="persp-grid">
-          <a class="persp" href="/work">
-            <div class="kicker">Research · Interactive</div>
-            <h3>What the work is made of, and what should change</h3>
-            <p>What 45,154 duties from research, design and product postings say about where AI fits, what each discipline should change, and one role across all three.</p>
+          <a class="persp" href="/approach">
+            <div class="kicker">Approach</div>
+            <h3>We understand the work before we redesign it.</h3>
+            <p>Study how work happens, find where change pays off, and confirm the change holds.</p>
           </a>
-          <a class="persp" href="/verbs">
-            <div class="kicker">Research · Interactive</div>
-            <h3>The verbs of the work, and where AI fits</h3>
-            <p>We scored 45,314 duties from UX research, design and product job postings to show which verbs AI can take on and which stay with people.</p>
+          <a class="persp" href="/services">
+            <div class="kicker">Services</div>
+            <h3>Research, strategy, and design, brought together.</h3>
+            <p>Workflow research, AI and automation strategy, and impact measurement, each with fixed engagements and prices.</p>
           </a>
-          <a class="persp" href="https://www.nngroup.com/articles/recommendation-adoption-score/" target="_blank" rel="noopener">
-            <div class="kicker">Nielsen Norman Group</div>
-            <h3>The Recommendation Adoption Score</h3>
-            <p>A method for measuring whether research recommendations are actually adopted, and turning that into a score teams can act on.</p>
+          <a class="persp" href="/lifecycle">
+            <div class="kicker">Lifecycle</div>
+            <h3>Where each tool fits in the work of a study.</h3>
+            <p>The eight stages of a research study, with the pains, the AI opportunity and the tools at each one.</p>
           </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="who-we-are">
-      <div class="wrap">
-        <div class="sec-head">
-          <div class="eyebrow">Who we are</div><span id="founders"></span>
-          <h2>Two psychologists who study work.</h2>
-          <p>ObservedFlow is a practice of psychologists with long careers studying how people work in large organizations.</p>
-        </div>
-        <div class="founders-grid">
-          <div class="founder">
-            <img class="photo" src="brian-photo.jpg" alt="Brian Utesch" width="76" height="76" />
-            <div><h3>Brian Utesch, Ph.D.</h3><div class="role">Founder and Principal</div><p>Over two decades of UX research leadership. Co-created UMUX-Lite and invented the Recommendation Adoption Score, published through Nielsen Norman Group.</p><div class="f-links"><a href="https://brianutesch.com" target="_blank" rel="noopener">brianutesch.com <span class="arw">&nearr;</span></a><a href="https://www.linkedin.com/in/brianutesch/" target="_blank" rel="noopener">LinkedIn <span class="arw">&nearr;</span></a></div></div>
-          </div>
-          <div class="founder">
-            <img class="photo" src="tammi-photo.jpg" alt="Tammi Fitzwater" width="76" height="76" />
-            <div><h3>Tammi Fitzwater, Ph.D.</h3><div class="role">Principal</div><p>A psychologist and research leader who has spent her career studying how people work inside large organizations and turning that into better ways of working.</p><div class="f-links"><a href="https://www.linkedin.com/in/tlfitzwater/" target="_blank" rel="noopener">LinkedIn <span class="arw">&nearr;</span></a></div></div>
-          </div>
+          <a class="persp" href="/tools">
+            <div class="kicker">Tools</div>
+            <h3>Software we built for the work.</h3>
+            <p>Focused research tools for the steps that still run by hand, two of them free to anyone.</p>
+          </a>
+          <a class="persp" href="/perspectives">
+            <div class="kicker">Perspectives</div>
+            <h3>What we have found studying how people work.</h3>
+            <p>Interactive research on job postings and AI, and the Recommendation Adoption Score.</p>
+          </a>
+          <a class="persp" href="/who-we-are">
+            <div class="kicker">Who we are</div>
+            <h3>Two psychologists who study work.</h3>
+            <p>Brian Utesch and Tammi Fitzwater, with long careers studying how people work in large organizations.</p>
+          </a>
         </div>
       </div>
     </section>
@@ -263,7 +182,7 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
     <div class="wrap">
       <div class="foot-in">
         <div class="foot-brand">
-          <a class="brand" href="#top">
+          <a class="brand" href="/">
             <img src="observedflow-mark-white.png" alt="" width="30" height="30" />
             <span class="brand-rule"></span>
             <span class="brand-word"><b>Observed</b><span>Flow</span><em>LLC</em></span>
@@ -271,7 +190,7 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
           <p>Research-led consulting for better work. Research Triangle, North Carolina.</p>
         </div>
         <div class="foot-cols">
-          <div class="foot-col"><h4>Firm</h4><a href="#approach">Approach</a><a href="#services">Services</a><a href="#lifecycle">Lifecycle</a><a href="#perspectives">Perspectives</a><a href="#who-we-are">Who we are</a><a href="/workshops">Workshops and learning</a></div>
+          <div class="foot-col"><h4>Firm</h4><a href="/approach">Approach</a><a href="/services">Services</a><a href="/lifecycle">Lifecycle</a><a href="/tools">Tools</a><a href="/perspectives">Perspectives</a><a href="/who-we-are">Who we are</a><a href="/workshops">Workshops and learning</a></div>
           <div class="foot-col" id="footApps"><h4>Tools</h4></div>
           <div class="foot-col"><h4>Contact</h4><a href="#contact">Request a conversation</a><span>Wake Forest, NC</span></div>
         </div>
@@ -350,6 +269,7 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
     const byPhase = {}; const across = [];
     TOOLS.forEach(t=>{ if(t.phase===0){ across.push(t); } else if(t.phase){ (byPhase[t.phase]=byPhase[t.phase]||[]).push(t); } });
     const rail = document.getElementById("lcRail");
+    if (rail) {
     PHASES.forEach(ph=>{
       const col=document.createElement("div"); col.className="lc-col";
       const chips=(byPhase[ph.n]||[]).map(chipHTML).join("")||'<span class="lc-method">Method only</span>';
@@ -373,9 +293,11 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
     }
     rail.addEventListener("click",e=>{const b=e.target.closest(".lc-head"); if(b) showPhase(+b.dataset.n);});
     showPhase(1);
+    }
 
     // library
     const grid=document.getElementById("libGrid");
+    if (grid) {
     let filter="all", query="";
     function draw(){
       const q=query.trim().toLowerCase();
@@ -392,10 +314,11 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
     document.getElementById("libTabs").addEventListener("click",e=>{const b=e.target.closest(".tab"); if(!b)return; document.querySelectorAll("#libTabs .tab").forEach(x=>x.classList.remove("on")); b.classList.add("on"); filter=b.dataset.f; draw();});
     document.getElementById("libSearch").addEventListener("input",e=>{query=e.target.value; draw();});
     draw();
+    }
 
     // footer tools (live + pilot)
     const fa=document.getElementById("footApps");
-    TOOLS.filter(t=>t.status==="live"||t.status==="pilot").forEach(t=>fa.insertAdjacentHTML("beforeend",'<a'+(t.page?' href="'+esc(t.page)+'"':canOpen(t)?' href="'+esc(t.url)+'" target="_blank" rel="noopener"':' href="#tools"')+'>'+esc(t.name)+'</a>'));
+    TOOLS.filter(t=>t.status==="live"||t.status==="pilot").forEach(t=>fa.insertAdjacentHTML("beforeend",'<a'+(t.page?' href="'+esc(t.page)+'"':canOpen(t)?' href="'+esc(t.url)+'" target="_blank" rel="noopener"':' href="/tools"')+'>'+esc(t.name)+'</a>'));
     fa.insertAdjacentHTML("beforeend",'<a href="/pricing">Pricing</a>');
 
     // dialog (two modes: conversation / tool request)
@@ -404,8 +327,8 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
     function open(m,tool){ mode=m; inviteTool=tool||""; if(m==="invite"){ dlgT.textContent="Request an invite to "+inviteTool; dlgSub.textContent=inviteTool+" is in pilot. Tell us a little about yourself and we'll email you if a place opens."; cNeedL.innerHTML='Your role, and what you would use it for <span style="color:var(--of-bad)">*</span>'; need.placeholder="Your role and organization, and the work you'd use "+inviteTool+" for..."; } else if(m==="tool"){ dlgT.textContent="Request a tool"; dlgSub.textContent="Describe a gap in the research workflow you'd like a tool to close."; cNeedL.innerHTML='What do you need? <span style="color:var(--of-bad)">*</span>'; need.placeholder="The problem or step you'd like a tool to solve..."; } else { dlgT.textContent="Request a conversation"; dlgSub.textContent="Tell us what you are trying to change. We read every note."; cNeedL.innerHTML='What are you working on? <span style="color:var(--of-bad)">*</span>'; need.placeholder="The change you're trying to make, and where you're stuck..."; } ov.hidden=false; ok.hidden=true; send.disabled=false; send.innerHTML='Send <span class="arw">&rarr;</span>'; document.body.style.overflow="hidden"; }
     function close(){ ov.hidden=true; document.body.style.overflow=""; }
     document.getElementById("openContact").addEventListener("click",()=>open("conversation"));
-    document.getElementById("openReq").addEventListener("click",()=>open("tool"));
-    grid.addEventListener("click",e=>{const b=e.target.closest(".lib-inv"); if(b) open("invite",b.dataset.tool);});
+    const req=document.getElementById("openReq"); if(req) req.addEventListener("click",()=>open("tool"));
+    if(grid) grid.addEventListener("click",e=>{const b=e.target.closest(".lib-inv"); if(b) open("invite",b.dataset.tool);});
     document.getElementById("dlgX").addEventListener("click",close);
     ov.addEventListener("click",e=>{if(e.target===ov)close();});
     document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!ov.hidden)close();});
