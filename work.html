@@ -1432,8 +1432,20 @@ MM.sig = MM.sig || { conf: 0.9, fdr: true, links: 'heavy' };
 document.getElementById('tp-conf') && document.getElementById('tp-conf').addEventListener('change', (e) => { MM.sig.conf = +e.target.value; dash.draw('topo'); });
 document.getElementById('tp-fdr') && document.getElementById('tp-fdr').addEventListener('change', (e) => { MM.sig.fdr = e.target.checked; dash.draw('topo'); });
 document.getElementById('tp-links') && document.getElementById('tp-links').addEventListener('change', (e) => { MM.sig.links = e.target.value; MM.tpSel = ''; dash.draw('topo'); });
-MM.samp = null;
-try { if (window.claude && window.claude.use) window.claude.use('sample').then((sm) => { if (sm) { MM.samp = sm; dash.draw('topo'); } }).catch(() => {}); } catch (e) { MM.samp = null; }
+// AI summaries come from the website's own server function, which holds the key. The artifact has no such server.
+MM.aiAsk = null;
+if (!window.claude && /^https?:$/.test(location.protocol)) {
+  fetch('/api/summarize?ping=1').then((r) => (r.ok ? r.json() : null)).then((j) => {
+    if (!j || !j.ready) return;
+    MM.aiAsk = async (payload) => {
+      const r = await fetch('/api/summarize?q=' + encodeURIComponent(JSON.stringify(payload)));
+      const j2 = await r.json().catch(() => ({}));
+      if (!r.ok || !j2.text) { const e = new Error(j2.error || 'failed'); e.code = j2.error; throw e; }
+      return j2.text;
+    };
+    dash.draw('topo');
+  }).catch(() => {});
+}
 
 // ---- download any chart as a PNG that carries the credit line ----
 MM.PROPS = `color background-color background-image font-family font-size font-weight font-style line-height letter-spacing text-transform text-align
@@ -2034,24 +2046,20 @@ MM.statPanel = (el, m) => {
   const read = MM.mk('div', 'st-read'); read.appendChild(MM.mk('b', null, 'What the numbers say'));
   m.read.forEach((p) => read.appendChild(MM.mk('p', null, p)));
   box.appendChild(read);
-  if (MM.samp) {
+  if (MM.aiAsk) {
     const ai = MM.mk('div', 'st-ai'), out = MM.mk('div', 'st-ai-out'), btn = MM.mk('button', 'st-ai-btn', 'Summarize with AI');
     btn.type = 'button';
     const key = m.key + '|' + MM.sig.conf + '|' + MM.sig.fdr + '|' + MM.sig.links;
     const show = (txt) => { out.replaceChildren(); txt.split(/\n\s*\n/).filter((x) => x.trim()).forEach((p) => out.appendChild(MM.mk('p', null, p.trim()))); };
     if (MM.aiCache[key]) { show(MM.aiCache[key]); btn.textContent = 'Summarize again'; }
     btn.addEventListener('click', async () => {
-      btn.disabled = true; btn.textContent = 'Reading the statistics'; out.replaceChildren(MM.mk('p', 'st-wait', 'Thinking...'));
-      const prompt = 'You are a careful data scientist writing for UX research, design and product leaders. Below are statistics from an analysis of job postings: which actions (verbs) the postings ask for, which actions work on the same subjects, and how the selected disciplines and levels differ. ' +
-        'Write 3 to 5 short paragraphs that tell the reader what the statistics show for this exact view: the most important pattern first, then what is reliable and what is too uncertain to read into, then one practical implication. ' +
-        'Use only the numbers given, rounded as given, and do not invent figures. Say plainly when a result rests on few postings. Plain American English, no headings, no bullet points, no em dashes, no colons before a claim. Never use the words prove, leverage, utilize, facilitate, transform, robust, comprehensive, nuanced, multifaceted, navigate, landscape, ecosystem, genuinely, importantly, actually, moreover or furthermore. ' +
-        'Paragraphs are separated by a blank line.\n\nVIEW: ' + m.scope + '\nMETHOD: ' + m.method + '\nCONFIDENCE: ' + MM.confNote(m.tests) + '\nSTATISTICS (JSON):\n' + JSON.stringify(m.data);
+      btn.disabled = true; btn.textContent = 'Reading the statistics'; out.replaceChildren(MM.mk('p', 'st-wait', 'Writing a summary. This takes a few seconds.'));
       try {
-        const r = await MM.samp(prompt, { onText: ({ text }) => show(text) });
-        MM.aiCache[key] = r.text; show(r.text); btn.textContent = 'Summarize again';
+        const text = await MM.aiAsk({ scope: m.scope, method: m.methodId, conf: MM.sig.conf, fdr: MM.sig.fdr, tests: m.tests, data: m.data });
+        MM.aiCache[key] = text; show(text); btn.textContent = 'Summarize again';
       } catch (e) {
-        if (e && e.code === 'not_granted') { ai.remove(); return; }
-        out.replaceChildren(MM.mk('p', 'st-wait', e && e.code === 'rate_limited' ? 'Too many requests just now. Try again in a minute.' : 'The summary could not be written this time.'));
+        if (e && e.code === 'not_configured') { ai.remove(); return; }
+        out.replaceChildren(MM.mk('p', 'st-wait', e && e.code === 'rate_limited' ? 'Too many summaries just now. Try again in a few minutes.' : 'The summary could not be written this time.'));
         btn.textContent = 'Summarize with AI';
       }
       btn.disabled = false;
@@ -2252,7 +2260,7 @@ MM.drawGoals = (el, tp, t, q, lv) => {
     MM.statPanel(el, {
       key: 'goal|' + MM.sel.join(',') + '|' + [...MM.tpLv].sort().join(','), tests: T.length,
       scope: 'Share of responsibilities in each of five goal families, for ' + MM.scopeName() + (lv ? ', ' + lv : ', all levels'),
-      method: MM.shareMethod + ' Goal families group the 50 most-used actions by the subjects they work on.',
+      methodId: 'goals', method: MM.shareMethod + ' Goal families group the 50 most-used actions by the subjects they work on.',
       kpis: [[MM.f(T.length), 'goal shares compared'], [MM.f(sigT.length), 'reliably different', 'st-up'], [MM.f(T.length - sigT.length), 'within chance']],
       lists: [['Reliable differences', sigT.slice(0, 8).map((x) => [x.g, lab(x), fmt(x)])]],
       read,
@@ -2409,7 +2417,7 @@ dash.draw('topo', (el) => {
       MM.statPanel(el, {
         key: 'net|' + MM.sel.join(',') + '|' + [...MM.tpLv].sort().join(',') + '|' + [...MM.quads].sort().join(',') + '|' + MM.tpN,
         tests: L.length, scope: MM.cap(where.replace(/^in /, '')) + ', ' + MM.f(res.posts) + ' postings, ' + MM.f(res.total) + ' responsibilities, ' + shown.size + ' actions',
-        method: MM.netMethod,
+        methodId: 'links', method: MM.netMethod,
         kpis: [[MM.f(L.length), 'links tested'], [MM.f(up.length), 'stronger than size predicts', 'st-up'], [MM.f(dn.length), 'weaker than size predicts', 'st-dn'], [MM.f(L.length - up.length - dn.length), 'within chance']],
         lists: [['Strongest beyond size', best.map((x) => [nm(x), MM.x(x.lift), rng(x)])], ['Large links weaker than size predicts', worst.map((x) => [nm(x), MM.x(x.lift), rng(x)])]],
         read,
@@ -2549,7 +2557,7 @@ dash.draw('topo', (el) => {
     MM.statPanel(el, {
       key: 'cmp|' + (ce ? 'edge' : MM.sel.join(',')) + '|' + [...MM.tpLv].sort().join(',') + '|' + MM.tpN,
       tests: NT.length + LD.length, scope: C.la + ' (' + MM.f(RA.posts) + ' postings) compared with ' + C.lb.toLowerCase() + ' (' + MM.f(RB.posts) + ' postings)' + (lv ? ', ' + lv : ''),
-      method: 'Each action’s rate per 1,000 responsibilities is compared between the two sides. ' + MM.shareMethod + ' Links are compared by their lift on each side. ' + MM.netMethod,
+      methodId: 'compare', method: 'Each action’s rate per 1,000 responsibilities is compared between the two sides. ' + MM.shareMethod + ' Links are compared by their lift on each side. ' + MM.netMethod,
       kpis: [[MM.f(NT.length), 'actions compared'], [MM.f(ua.length), 'lean ' + C.la.toLowerCase(), 'st-a1'], [MM.f(ub.length), 'lean ' + C.lb.toLowerCase(), 'st-b1'], [MM.f(la_.length + lb_.length), 'links tighter on one side']],
       lists: [['Leans ' + C.la.toLowerCase(), ua.slice(0, 6).map((x) => [MM.cap(x.v0), per(x), ''])], ['Leans ' + C.lb.toLowerCase(), ub.slice(0, 6).map((x) => [MM.cap(x.v0), per(x), ''])]],
       read,
