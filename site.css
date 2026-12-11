@@ -324,3 +324,25 @@
   .crumb a:hover { color:#fff; }
   .crumb .sep { opacity:.6; }
   .crumb [aria-current] { color:#fff; }
+
+  /* research page: feature cards with art */
+  .feat-list { display:flex; flex-direction:column; gap:32px; }
+  .feat { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); background:var(--of-card); border:1px solid var(--of-rule); border-radius:var(--of-r-lg); overflow:hidden; box-shadow:var(--of-shadow2); }
+  .feat-art { display:block; background:var(--of-nav); }
+  .feat-svg { display:block; width:100%; height:100%; min-height:320px; object-fit:cover; transition:transform 400ms var(--of-ease); }
+  .feat-art:hover .feat-svg { transform:scale(1.02); }
+  .feat-body { padding:36px 40px; display:flex; flex-direction:column; }
+  .feat .kicker { font-family:var(--of-mono); font-weight:500; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--of-act); }
+  .feat h2 { font-weight:800; font-size:clamp(26px,2.6vw,34px); line-height:1.1; letter-spacing:-0.02em; color:var(--of-ink); margin:12px 0 8px; }
+  .feat-meta { font-size:13px; font-weight:600; color:var(--of-dim); margin:0 0 14px; }
+  .feat-body > p:not(.feat-meta) { font-size:15px; line-height:1.65; color:var(--of-quiet); margin:0 0 18px; max-width:62ch; }
+  .feat-links { list-style:none; margin:0 0 22px; padding:0; border-top:1px solid var(--of-rule); }
+  .feat-links li { border-bottom:1px solid var(--of-rule); }
+  .feat-links a { display:grid; grid-template-columns:36px 1fr auto; align-items:center; gap:12px; padding:12px 4px; color:var(--of-ink); transition:background var(--of-dur) var(--of-ease); }
+  .feat-links a:hover { background:var(--of-act-soft); }
+  .feat-links .feat-n { font-family:var(--of-mono); font-size:12px; font-weight:700; color:var(--of-act); }
+  .feat-links .feat-lt b { display:block; font-size:14.5px; font-weight:650; line-height:1.35; }
+  .feat-links .feat-lt span { display:block; font-size:12px; color:var(--of-dim); margin-top:2px; }
+  .feat-links .arw { color:var(--of-act); }
+  .feat-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:auto; }
+  @media (max-width:900px) { .feat { grid-template-columns:1fr; } .feat-svg { min-height:0; height:auto; } .feat-body { padding:26px 24px; } }
