@@ -61,7 +61,7 @@ const PHASES = [
 
 const TOOLS = [
   { name:"Ledger", access:"Free to use, no sign-in",    category:"Impact measurement",      blurb:"Track whether research recommendations get adopted, and turn that history into a single adoption score.", url:"https://ledger.observedflow.com", status:"live",    sym:"ledger",  phase:8, page:"/ledger" },
-  { name:"Meridian", access:"Pilot, by invitation",  category:"Research intelligence",   blurb:"Job-market intelligence for UX research — benchmarks, skill gaps, and tailored application materials.", url:"https://meridian.observedflow.com/pilot", status:"pilot", sym:"compass", phase:0, page:"/meridian" },
+  { name:"Meridian", access:"Market pages free with an account",  category:"Research intelligence",   blurb:"Job-market intelligence for UX research — benchmarks, skill gaps, and tailored application materials.", url:"https://meridian.observedflow.com/sign-up", open:"Create a free account", status:"live", sym:"compass", phase:0, page:"/meridian" },
   { name:"Sounding", access:"Pilot, by invitation",  category:"AI-moderated interviews", blurb:"An AI moderator that runs research interviews and captures the conversation so the researcher can focus.", url:"https://sounding.observedflow.com", status:"pilot", sym:"sound", phase:4, page:"/sounding" },
   { name:"WorkWright", access:"Free demo and one workflow. Solo and Team by request", category:"AI workflow design",      blurb:"Map a workflow as it runs today, put a time and cost on every step, and show where AI belongs before anything gets built.", url:"https://workwright.observedflow.com", status:"live", sym:"route", phase:0, page:"/workwright" },
   { name:"Loupe", access:"Free to use, no sign-in",     category:"Usability evaluation",    blurb:"Structured PURE usability evaluation. Score problems by severity with a deterministic engine.", url:"https://loupe.observedflow.com", status:"live", sym:"loupe", phase:5, page:"/loupe" },
@@ -273,7 +273,7 @@ TOOLS.sort((a,b)=>a.name.localeCompare(b.name)); // always shown A to Z
         const pilot=t.status==="pilot";
         const links=(t.page?'<a class="lib-lnk" href="'+esc(t.page)+'">Learn more <span class="arw">&rarr;</span></a>':'')+
           (pilot?'<button type="button" class="lib-lnk lib-inv" data-tool="'+esc(t.name)+'">Request an invite <span class="arw">&rarr;</span></button>':'')+
-          (canOpen(t)?'<a class="lib-lnk" href="'+esc(t.url)+'" target="_blank" rel="noopener">'+(pilot?'Invited? Open ':'Open ')+esc(t.name)+' <span class="arw">&nearr;</span></a>':'');
+          (canOpen(t)?'<a class="lib-lnk" href="'+esc(t.url)+'" target="_blank" rel="noopener">'+(t.open?esc(t.open):(pilot?'Invited? Open ':'Open ')+esc(t.name))+' <span class="arw">&nearr;</span></a>':'');
         return '<div class="lib-card">'+toolIcon(t.sym,40,statusColor(t.status))+'<div class="lib-name">'+esc(t.name)+' '+tag(t.status)+'</div><div class="lib-cat">'+esc(t.category)+'</div><p class="lib-desc">'+esc(t.blurb)+'</p>'+(t.access?'<div class="lib-access">'+esc(t.access)+'</div>':'')+
           (links?'<div class="lib-links">'+links+'</div>':'')+'</div>';
       }).join(""):'<div class="lib-empty">No tools match that filter yet.</div>';

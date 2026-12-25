@@ -183,6 +183,8 @@
   .contact-card p { font-size:17px; line-height:1.6; color:var(--of-nav-muted); margin:16px 0 28px; max-width:52ch; }
   .contact-card .btn-pri { background:var(--of-nav-kick); color:var(--of-nav); border-color:var(--of-nav-kick); }
   .contact-card .btn-pri:hover { background:#5fcabf; }
+  .contact-card .btn-sec { color:#fff; border-color:rgba(255,255,255,.4); }
+  .contact-card .btn-sec:hover { background:rgba(255,255,255,.1); }
   .contact-flow { position:absolute; bottom:-80px; right:-60px; width:340px; height:340px; opacity:.5; pointer-events:none; }
 
   /* footer */
